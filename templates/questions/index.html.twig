@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% macro actions(q) %}
+    {% if q.actions|length %}
+        <span class="discret">— {% for a in q.actions %}<a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a>{{ not loop.last ? ', ' }}{% endfor %}</span>
+    {% endif %}
+{% endmacro %}
+
+{% block title %}Questions et décisions — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Questions et décisions</h1>
+    <p class="discret">{{ nbOuvertes }} question{{ nbOuvertes > 1 ? 's' }} ouverte{{ nbOuvertes > 1 ? 's' }}, {{ decisions|length }} décision{{ decisions|length > 1 ? 's' }}.
+        <a href="#ouvertes" class="lettre">Questions ouvertes</a><a href="#decisions" class="lettre">Décisions prises</a>
+    </p>
+
+    <h2 id="ouvertes">Questions ouvertes</h2>
+    {% for groupe in ouvertes %}
+        <h3 class="groupe">{{ groupe.destinataire.libelle|capitalize }}</h3>
+        <ul class="questions">
+            {% for q in groupe.questions %}
+                <li class="texte">{{ q.texte|markdown_to_html|glossaire }} {{ _self.actions(q) }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucune question ouverte.</p>
+    {% endfor %}
+
+    <h2 id="decisions">Décisions prises</h2>
+    <table class="actions">
+        <thead><tr><th class="col-date">Date</th><th>Question</th><th>Décision</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for q in decisions %}
+            <tr>
+                <td class="col-date">{{ q.dateDecision ? q.dateDecision|date('d/m/Y') : '—' }}</td>
+                <td>{{ q.texte }}</td>
+                <td class="texte">{{ q.reponse ? q.reponse|markdown_to_html|glossaire : '—' }}</td>
+                <td>{% for a in q.actions %}<a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a>{{ not loop.last ? ', ' }}{% endfor %}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Aucune décision enregistrée.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

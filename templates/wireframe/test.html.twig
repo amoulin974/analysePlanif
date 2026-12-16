@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Test d'ergonomie — écran d'un module — La planif v2{% endblock %}
+
+{% macro refs(liste) %}{% for r in liste %}{% if r matches '/^\\d+\\.\\d+\\.\\d+$/' %}<a href="{{ path('action', {code: r}) }}">{{ r }}</a>{% elseif r matches '/^\\d+\\.\\d+$/' %}<a href="{{ path('tache', {code: r}) }}">{{ r }}</a>{% elseif r matches '/^UC-\\d+$/' %}<a href="{{ path('cas', {code: r}) }}">{{ r }}</a>{% else %}{{ r }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
+
+{% block body %}
+<main class="page page-test">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Test d'ergonomie</p>
+    <h1>{{ d.titre }}</h1>
+    <p class="discret">
+        <a href="#protocole" class="lettre">Protocole</a><a href="#taches" class="lettre">Tâches</a><a href="#questionnaire" class="lettre">Questionnaire</a><a href="#inventaire" class="lettre">Inventaire des fonctionnalités</a>
+        · Écran testé : <a href="{{ path('wireframe_module') }}">wireframe de l'écran d'un module</a>
+    </p>
+
+    <h2 id="protocole">Protocole</h2>
+    <dl class="test-dl">
+        <dt>Objectif</dt><dd>{{ d.objectif }}</dd>
+        <dt>Participants</dt><dd>{{ d.participants }}</dd>
+        <dt>Matériel</dt><dd>{{ d.materiel }}</dd>
+        <dt>Durée</dt><dd>{{ d.duree }}</dd>
+    </dl>
+    <h3>Déroulé</h3>
+    <ol>{% for e in d.deroule %}<li>{{ e }}</li>{% endfor %}</ol>
+    <h3>Consignes à lire au participant</h3>
+    <blockquote class="test-consigne">{{ d.consignes }}</blockquote>
+    <h3>Règles pour l'animateur</h3>
+    <ul>{% for r in d.regles %}<li>{{ r }}</li>{% endfor %}</ul>
+    <h3>Cotation de chaque tâche</h3>
+    <ul>{% for c in d.cotation %}<li>{{ c }}</li>{% endfor %}</ul>
+
+    <h2 id="taches">Tâches</h2>
+    <p class="discret">Les consignes disent le but, jamais la commande à utiliser. Les tâches marquées « complémentaire » se font s'il reste du temps.</p>
+    <table class="actions">
+        <thead><tr><th class="col-id">N°</th><th>Consigne</th><th>Fonctionnalités testées</th><th>Réussite si…</th><th>À observer</th></tr></thead>
+        <tbody>
+        {% for t in d.taches %}
+            <tr>
+                <td class="col-id">{{ t.num }}{% if t.optionnelle ?? false %}<br><span class="discret">complémentaire</span>{% endif %}</td>
+                <td>{{ t.consigne }}{% if t.preparation ?? false %}<br><span class="discret">Préparation : {{ t.preparation }}</span>{% endif %}</td>
+                <td>{% for f in t.fonctions %}<a href="#{{ f }}">{{ f }}</a> {{ noms[f] }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+                <td>{{ t.reussite }}</td>
+                <td>{{ t.observer ?? '' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 id="questionnaire">Questionnaire final</h2>
+    <ol>{% for q in d.questionnaire %}<li>{{ q }}</li>{% endfor %}</ol>
+
+    <h2 id="inventaire">Inventaire des fonctionnalités</h2>
+    <p class="discret">Tout ce que l'écran permet de faire, avec les actions et cas d'utilisation qui le décrivent : la liste sert au test et au développement, pour ne rien oublier. « Observée en passant » : aucune tâche ne la vise, on note si la personne la remarque.</p>
+    {% for g in d.groupes %}
+        <h3>{{ g.nom }}</h3>
+        <table class="actions">
+            <thead><tr><th class="col-id">Id</th><th>Fonctionnalité</th><th>Comment</th><th>Analyse</th><th>Tâches</th></tr></thead>
+            <tbody>
+            {% for f in g.fonctions %}
+                <tr id="{{ f.id }}">
+                    <td class="col-id">{{ f.id }}</td>
+                    <td>{{ f.nom }}</td>
+                    <td>{{ f.comment }}</td>
+                    <td>{{ _self.refs(f.refs) }}</td>
+                    <td>{% if parFonction[f.id] is defined %}{{ parFonction[f.id]|join(', ') }}{% else %}<span class="discret">observée en passant</span>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+</main>
+{% endblock %}

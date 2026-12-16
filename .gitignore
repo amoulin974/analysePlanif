@@ -1,0 +1,12 @@
+/vendor/
+/var/
+/public/bundles/
+/.env.local
+/.env.local.php
+/.env.*.local
+# base de travail (remarques, validations) : jamais dans le dépôt
+/data/*.sqlite
+/data/*.sqlite-journal
+/data/export/
+# écrit par le déploiement
+/VERSION

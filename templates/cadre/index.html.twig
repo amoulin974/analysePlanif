@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cadre du produit — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Cadre du produit</h1>
+    {% if textes['cadre-intro'] is defined %}
+        <section class="texte">{{ textes['cadre-intro']|markdown_to_html|glossaire }}</section>
+    {% endif %}
+
+    <h2 id="objectifs">Objectifs et indicateurs de réussite</h2>
+    {% if textes['objectifs-intro'] is defined %}
+        <section class="texte">{{ textes['objectifs-intro']|markdown_to_html|glossaire }}</section>
+    {% endif %}
+    <table class="actions objectifs">
+        <thead><tr><th>Objectif</th><th>Indicateur</th><th>Cible</th></tr></thead>
+        <tbody>
+        {% for o in objectifs %}
+            <tr>
+                <td><strong>{{ o.objectif }}</strong></td>
+                <td>{{ o.indicateur }}</td>
+                <td>{{ o.cible }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 id="perimetre">Périmètre</h2>
+    <section class="texte">
+        <p>La v2 minimum compte {{ compte['v1'] + compte['v2-minimum'] }} des {{ total }} actions de la story map :
+            les {{ compte['v1'] }} actions de la v1, conservées ou revues, et {{ compte['v2-minimum'] }} actions nouvelles.
+            {{ textes['perimetre-remplacement'] ?? '' }}</p>
+    </section>
+    <dl class="fiche">
+        <dt>Plus tard</dt>
+        <dd>
+            {% for a in plusTard %}
+                <a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a> {{ a.nom }}{{ not loop.last ? ' ; ' }}
+            {% else %}—{% endfor %}
+        </dd>
+        {% if textes['perimetre-retire'] is defined %}
+            <dt>Retiré</dt>
+            <dd class="texte">{{ textes['perimetre-retire']|markdown_to_html|glossaire }}</dd>
+        {% endif %}
+        {% if textes['perimetre-hors'] is defined %}
+            <dt>Hors périmètre</dt>
+            <dd class="texte">{{ textes['perimetre-hors']|markdown_to_html|glossaire }}</dd>
+        {% endif %}
+    </dl>
+    <p class="discret">Les exigences qui s'appliquent à toutes les tâches sont sur la page <a href="{{ path('exigences') }}">Exigences</a>.</p>
+</main>
+{% endblock %}

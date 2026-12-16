@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cas d'utilisation — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Cas d'utilisation</h1>
+    <p class="discret">{{ cas|length }} cas écrits. Cliquer sur un cas pour l'afficher en entier.</p>
+    {% set n = {'a-relire': 0, 'valide': 0, 'modifie': 0} %}
+    {% for e in etats %}{% set n = n|merge({(e.value): n[e.value] + 1}) %}{% endfor %}
+    <p class="discret">
+        <span class="etat etat-valide">Validé</span> {{ n['valide'] }}
+        · <span class="etat etat-modifie">Modifié depuis la validation</span> {{ n['modifie'] }}
+        · <span class="etat etat-a-relire">À relire</span> {{ n['a-relire'] }}
+    </p>
+    <p class="filtres">
+        <input type="search" id="filtre-cas" placeholder="Filtrer par numéro, titre ou action…" aria-label="Filtrer les cas d'utilisation">
+        <select id="filtre-etat" aria-label="Filtrer par état de validation">
+            <option value="">tous les états</option>
+            <option value="a-relire">à relire</option>
+            <option value="modifie">modifiés depuis la validation</option>
+            <option value="valide">validés</option>
+        </select>
+    </p>
+    <table class="actions liste-cas">
+        <thead><tr><th>Cas</th><th>Titre</th><th>État</th><th>Remarques</th><th>Acteurs</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for c in cas %}
+            {% set e = etats[c.code] %}
+            {% set rq = remarques[c.code] ?? {total: 0, ouvertes: 0} %}
+            <tr data-etat="{{ e.value }}" data-recherche="{{ (c.code ~ ' ' ~ c.titre ~ ' ' ~ (c.actions|map(a => a.code ~ ' ' ~ a.nom)|join(' ')))|lower }}">
+                <td><a href="{{ path('cas', {code: c.code}) }}"><strong>{{ c.code }}</strong></a></td>
+                <td><a href="{{ path('cas', {code: c.code}) }}">{{ c.titre }}</a></td>
+                <td><span class="etat etat-{{ e.value }}">{{ e.libelle }}</span></td>
+                <td>{% if rq.total %}<a href="{{ path('cas', {code: c.code, _fragment: 'remarques'}) }}">{{ rq.ouvertes }} ouverte{{ rq.ouvertes > 1 ? 's' }}{% if rq.total > rq.ouvertes %} <span class="discret">/ {{ rq.total }}</span>{% endif %}</a>{% else %}<span class="discret">—</span>{% endif %}</td>
+                <td class="discret">{% set ac = c.acteurs ?? '' %}{{ ac|length > 90 ? ac|slice(0, 90) ~ '…' : ac }}</td>
+                <td>{% for a in c.actions %}<a href="{{ path('action', {code: a.code}) }}" title="{{ a.nom }}">{{ a.code }}</a>{{ not loop.last ? ', ' }}{% endfor %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    const champ = document.getElementById('filtre-cas'), etat = document.getElementById('filtre-etat');
+    function filtrer() {
+        const q = champ.value.trim().toLowerCase(), e = etat.value;
+        document.querySelectorAll('.liste-cas tbody tr').forEach((tr) => {
+            tr.hidden = (q !== '' && !tr.dataset.recherche.includes(q)) || (e !== '' && tr.dataset.etat !== e);
+        });
+    }
+    [champ, etat].forEach((el) => el.addEventListener('input', filtrer));
+</script>
+{% endblock %}

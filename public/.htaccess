@@ -1,0 +1,14 @@
+# Les fichiers existants (css, charte) sont servis tels quels ; tout le reste va à index.php (Symfony).
+DirectoryIndex index.php
+Options -Indexes
+# public/charte/ est aussi l'adresse d'une page (/charte) : pas de redirection automatique vers charte/
+DirectorySlash Off
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # transmet l'en-tête d'authentification à PHP (hébergements en CGI ou FPM)
+    RewriteCond %{HTTP:Authorization} .+
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%0]
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+    RewriteRule ^ index.php [L]
+</IfModule>

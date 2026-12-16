@@ -1,0 +1,138 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Droits et rôles — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page page-droits">
+    <h1>Droits et rôles</h1>
+    <p class="discret">
+        <a href="#roles" class="lettre">Rôles</a><a href="#autorisations" class="lettre">Autorisations</a><a href="#exemple" class="lettre">Exemple d'écran</a>
+    </p>
+
+    {% if intro %}<div class="texte">{{ intro|markdown_to_html|glossaire }}</div>{% endif %}
+
+    <h2 id="roles">Rôles : les personnes à contacter</h2>
+    {% if roles %}<div class="texte">{{ roles|markdown_to_html|glossaire }}</div>{% endif %}
+
+    <h2 id="autorisations">Autorisations</h2>
+    {% if autorisations %}<div class="texte">{{ autorisations|markdown_to_html|glossaire }}</div>{% endif %}
+
+    <h2 id="exemple">Exemple d'écran : les droits d'une personne</h2>
+    <p class="discret">Wireframe cliquable, données fictives. Cocher une ligne coche tout ce qu'elle contient ; cocher Modification coche aussi Lecture ; décocher Lecture décoche aussi Modification ; décocher Modification laisse la Lecture.</p>
+
+    <div class="wf">
+        <div class="wf-entete">
+            <div class="wf-avatar">CM</div>
+            <div class="wf-ident"><strong>Camille Martin</strong><br><span class="discret">Enseignante titulaire · rattachée au département Informatique · année 2026-2027</span></div>
+            <label class="wf-admin"><input type="checkbox"> Administrateur</label>
+        </div>
+
+        <section class="wf-domaine">
+            <h3>Planification <span class="discret">— maquettes, promotions, modules, grilles, contrôles, exports</span></h3>
+            <div class="wf-arbre" data-arbre="planif"></div>
+            <div class="wf-enregistre" data-enregistre="planif"></div>
+        </section>
+
+        <section class="wf-domaine">
+            <h3>Financier <span class="discret">— services, séances réalisées, fiches, mises en paiement</span></h3>
+            <div class="wf-arbre" data-arbre="financier"></div>
+            <div class="wf-enregistre" data-enregistre="financier"></div>
+        </section>
+
+        <section class="wf-domaine wf-deduit">
+            <h3>Déduit, sans case à cocher</h3>
+            <p><strong>Modules où elle enseigne</strong> : R3.10, R5.A.13, R1.08 — modifie leur entête et leur grille tant que leurs promotions sont ouvertes.<br>
+               <strong>Rôles</strong> : responsable de la formation BUT Informatique (RF), du module R3.10 (RM) — affichés comme contact.</p>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(() => {
+    // arborescence fictive : composante › département › formation › pôle › module
+    const organisation = {l: 'IUT de Bayonne', k: 'composante', c: [
+        {l: 'Informatique', k: 'département', c: [
+            {l: 'BUT Informatique', k: 'formation', c: [
+                {l: 'Développement', k: 'pôle', c: [{l: 'R1.01', k: 'module'}, {l: 'R2.01', k: 'module'}, {l: 'R3.01', k: 'module'}]},
+                {l: 'Réseaux et systèmes', k: 'pôle', c: [{l: 'R1.03', k: 'module'}, {l: 'R3.05', k: 'module'}]}]},
+            {l: 'LP Métiers du numérique', k: 'formation', c: [
+                {l: 'Tronc commun', k: 'pôle', c: [{l: 'LP.01', k: 'module'}, {l: 'LP.02', k: 'module'}]}]}]},
+        {l: 'GIM', k: 'département', c: [{l: 'BUT GIM', k: 'formation', c: [{l: 'Mécanique', k: 'pôle', c: [{l: 'R1.04', k: 'module'}, {l: 'R2.04', k: 'module'}]}]}]},
+        {l: 'GEA', k: 'département', c: [{l: 'BUT GEA', k: 'formation', c: [{l: 'Gestion', k: 'pôle', c: [{l: 'R1.02', k: 'module'}, {l: 'R2.02', k: 'module'}]}]}]}]};
+
+    // un arbre par domaine ; le financier s'arrête à la formation
+    function copier(n, profondeurMax, id = 'n') {
+        const copie = {id, l: n.l, k: n.k};
+        if (n.c && profondeurMax > 0) copie.c = n.c.map((x, i) => copier(x, profondeurMax - 1, id + '.' + i));
+        return copie;
+    }
+    const domaines = {
+        planif: {racine: copier(organisation, 4), lecture: new Set(), modif: new Set(), ouverts: new Set(['n', 'n.0', 'n.0.0'])},
+        financier: {racine: copier(organisation, 2), lecture: new Set(), modif: new Set(), ouverts: new Set(['n', 'n.0'])},
+    };
+    const feuilles = (n) => n.c ? n.c.flatMap(feuilles) : [n.id];
+    const trouver = (n, id) => n.id === id ? n : (n.c || []).map(x => trouver(x, id)).find(Boolean);
+    const etat = (ens, n) => { const f = feuilles(n), k = f.filter(x => ens.has(x)).length; return k === 0 ? 0 : (k === f.length ? 2 : 1); };
+    const poser = (ens, n, v) => feuilles(n).forEach(x => v ? ens.add(x) : ens.delete(x));
+
+    // état de départ : lecture sur la composante, modification sur le BUT Informatique ; financier sur le BUT Informatique
+    const P = domaines.planif, F = domaines.financier;
+    poser(P.lecture, P.racine, true); poser(P.modif, trouver(P.racine, 'n.0.0'), true);
+    poser(F.lecture, trouver(F.racine, 'n.0.0'), true); poser(F.modif, trouver(F.racine, 'n.0.0'), true);
+
+    function case_(dom, n, cle, libelle) {
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        const e = etat(dom[cle], n);
+        cb.checked = e === 2; cb.indeterminate = e === 1;
+        cb.setAttribute('aria-label', libelle + ' : ' + n.l);
+        cb.addEventListener('change', () => {
+            poser(dom[cle], n, cb.checked);
+            if (cle === 'modif' && cb.checked) poser(dom.lecture, n, true);
+            if (cle === 'lecture' && !cb.checked) poser(dom.modif, n, false);
+            dessiner();
+        });
+        const td = document.createElement('span'); td.className = 'wf-case'; td.append(cb);
+        return td;
+    }
+
+    function dessinerDomaine(nom) {
+        const dom = domaines[nom], arbre = document.querySelector(`[data-arbre="${nom}"]`);
+        arbre.replaceChildren();
+        const tete = document.createElement('div'); tete.className = 'wf-ligne wf-tete';
+        tete.innerHTML = '<span>Périmètre</span><span class="wf-case">Lecture</span><span class="wf-case">Modification</span>';
+        arbre.append(tete);
+        (function ligne(n, prof) {
+            const l = document.createElement('div'); l.className = 'wf-ligne';
+            const nomCell = document.createElement('span'); nomCell.style.paddingLeft = (prof * 18) + 'px';
+            const car = document.createElement('span'); car.className = 'wf-caret';
+            if (n.c) {
+                car.textContent = dom.ouverts.has(n.id) ? '▾' : '▸';
+                car.addEventListener('click', () => { dom.ouverts.has(n.id) ? dom.ouverts.delete(n.id) : dom.ouverts.add(n.id); dessiner(); });
+            }
+            const lib = document.createElement('span'); lib.textContent = n.l;
+            const k = document.createElement('span'); k.className = 'wf-niveau'; k.textContent = n.k;
+            nomCell.append(car, lib, k);
+            l.append(nomCell, case_(dom, n, 'lecture', 'Lecture'), case_(dom, n, 'modif', 'Modification'));
+            arbre.append(l);
+            if (n.c && dom.ouverts.has(n.id)) n.c.forEach(x => ligne(x, prof + 1));
+        })(dom.racine, 0);
+
+        // ce que l'outil enregistre : les nœuds les plus hauts entièrement cochés
+        const resume = (ens) => { const r = []; (function m(n) { const e = etat(ens, n); if (e === 2) r.push(n); else if (e === 1) n.c.forEach(m); })(dom.racine); return r; };
+        const bloc = document.querySelector(`[data-enregistre="${nom}"]`);
+        bloc.replaceChildren();
+        for (const [cle, titre] of [['lecture', 'Lecture'], ['modif', 'Modification']]) {
+            const p = document.createElement('div');
+            const r = resume(dom[cle]);
+            p.textContent = 'Enregistré en ' + titre.toLowerCase() + ' : ' + (r.length ? r.map(n => n.l + ' (' + n.k + ')').join(', ') : 'rien');
+            bloc.append(p);
+        }
+    }
+    function dessiner() { dessinerDomaine('planif'); dessinerDomaine('financier'); }
+    dessiner();
+})();
+</script>
+{% endblock %}

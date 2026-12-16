@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8081:8000"   # 8080 est déjà pris par la planif v1
+    volumes:
+      - ./:/app
+      # vendor et var restent dans des volumes Docker :
+      # OneDrive n'a pas à synchroniser des milliers de fichiers techniques
+      - vendor:/app/vendor
+      - var:/app/var
+    command: sh -c "composer install --no-interaction && php -S 0.0.0.0:8000 -t public public/router.php"
+
+volumes:
+  vendor:
+  var:

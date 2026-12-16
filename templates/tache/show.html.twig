@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% set pictos = {creer: '✚', revoir: '✎', echange: '⇄', vigilance: '⚠'} %}
+{% set sens = {creer: 'action à créer', revoir: 'existe, à revoir', echange: 'échange avec un autre logiciel', vigilance: 'point de vigilance'} %}
+{% set etape = tache.etape %}
+
+{% block title %}{{ tache.code }} {{ tache.nom }} — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <p class="fil">
+        <a href="{{ path('accueil') }}">Story map</a> ›
+        {{ etape.phase.code }}. {{ etape.phase.nom }} ›
+        Étape {{ etape.numero }} · {{ etape.nom }}
+    </p>
+    <h1><span class="code">{{ tache.code }}</span> {{ tache.nom }}</h1>
+
+    {% if etape.presentation %}
+        <details class="etape-tache"{{ tache.ordre == 1 ? ' open' }}>
+            <summary>Étape {{ etape.numero }} · {{ etape.nom }} : présentation</summary>
+            <div class="texte">{{ etape.presentation|markdown_to_html|glossaire }}</div>
+        </details>
+    {% endif %}
+
+    {% if tache.presentation %}
+        <section class="texte">{{ tache.presentation|markdown_to_html|glossaire }}</section>
+    {% endif %}
+
+    <h2>Actions</h2>
+    <table class="actions">
+        <thead>
+            <tr>
+                <th class="col-id">ID</th>
+                <th>Action</th>
+                <th>Qui</th>
+                <th>Comment (v1)</th>
+                <th>Règles et points v2</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for a in tache.actions %}
+            <tr>
+                <td class="col-id"><a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a></td>
+                <td>
+                    <a href="{{ path('action', {code: a.code}) }}">{{ a.nom }}</a>
+                    <div class="marques">
+                        <span class="etiquette colonne-{{ a.colonne.value }}">{{ a.colonne.libelle }}</span>
+                        {% if a.iteration %}<span class="etiquette">Itération {{ a.iteration.numero }}</span>{% endif %}
+                        {% for code in a.pictos %}<span title="{{ sens[code] ?? code }}">{{ pictos[code] ?? '' }}</span>{% endfor %}
+                    </div>
+                </td>
+                <td>
+                    {{ a.quiPrecision ?? (a.droitLibelle ? '' : '—') }}
+                    {% if a.droitLibelle %}<div class="marques"><span class="etiquette droit droit-{{ a.droitDomaine }}">{{ a.droitLibelle }}</span></div>{% endif %}
+                </td>
+                <td>{{ a.commentV1 ?? '—' }}</td>
+                <td class="texte">{{ a.reglesV2 ? a.reglesV2|markdown_to_html|glossaire : '—' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if cas %}
+        <h2>Cas d'utilisation</h2>
+        <ul>
+            {% for c in cas %}
+                <li><strong>{{ c.code }}</strong> {{ c.titre }} —
+                    actions {% for a in c.actions %}<a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a>{{ not loop.last ? ', ' }}{% endfor %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <nav class="suite">
+        {% if precedente %}<a href="{{ path('tache', {code: precedente}) }}">← Tâche {{ precedente }}</a>{% else %}<span></span>{% endif %}
+        {% if suivante %}<a href="{{ path('tache', {code: suivante}) }}">Tâche {{ suivante }} →</a>{% endif %}
+    </nav>
+</main>
+{% endblock %}

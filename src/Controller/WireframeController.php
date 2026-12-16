@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+/** Wireframes cliquables des écrans de la v2 (données fictives) */
+class WireframeController extends AbstractController
+{
+    #[Route('/wireframes', name: 'wireframes', methods: ['GET'])]
+    public function index(): Response
+    {
+        return $this->render('wireframe/index.html.twig');
+    }
+
+    #[Route('/wireframes/module', name: 'wireframe_module', methods: ['GET'])]
+    public function module(): Response
+    {
+        return $this->render('wireframe/module.html.twig');
+    }
+
+    /** Protocole du test d'ergonomie et inventaire des fonctionnalités de l'écran d'un module */
+    #[Route('/wireframes/test-ergonomie', name: 'wireframe_test', methods: ['GET'])]
+    public function test(): Response
+    {
+        $fichier = $this->getParameter('kernel.project_dir') . '/data/wireframes/test-module.json';
+        $donnees = json_decode((string) file_get_contents($fichier), true, 512, JSON_THROW_ON_ERROR);
+        $parFonction = [];
+        foreach ($donnees['taches'] as $tache) {
+            foreach ($tache['fonctions'] as $fonction) {
+                $parFonction[$fonction][] = $tache['num'];
+            }
+        }
+        $noms = [];
+        foreach ($donnees['groupes'] as $groupe) {
+            foreach ($groupe['fonctions'] as $fonction) {
+                $noms[$fonction['id']] = $fonction['nom'];
+            }
+        }
+
+        return $this->render('wireframe/test.html.twig', ['d' => $donnees, 'parFonction' => $parFonction, 'noms' => $noms]);
+    }
+}

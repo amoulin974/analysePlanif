@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% set titres = {
+    'transversale': 'Exigences transversales (T1 à T6)',
+    'regle-commune': 'Règles communes à plusieurs étapes',
+    'non-fonctionnelle': 'Exigences non fonctionnelles (NF1 à NF6)'
+} %}
+
+{% block title %}Exigences — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Exigences</h1>
+    <p class="discret">Elles s'appliquent à toutes les tâches.
+        {% for cle, groupe in parCategorie %}<a href="#{{ cle }}" class="lettre">{{ titres[cle] ?? groupe.categorie.libelle }}</a>{% endfor %}
+    </p>
+
+    {% for cle, groupe in parCategorie %}
+        <h2 id="{{ cle }}">{{ titres[cle] ?? groupe.categorie.libelle }}</h2>
+        {% if cle == 'non-fonctionnelle' %}
+            <table class="actions">
+                <thead><tr><th class="col-id">Id</th><th>Exigence</th><th>Critère de validation</th></tr></thead>
+                <tbody>
+                {% for e in groupe.exigences %}
+                    <tr id="{{ e.code|lower }}">
+                        <td class="col-id">{{ e.code }}</td>
+                        <td>{{ e.titre }}</td>
+                        <td class="texte">{{ e.texte|replace({'Critère de validation : ': '', 'Critère de validation : ': ''})|markdown_to_html|glossaire }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% elseif cle == 'regle-commune' %}
+            <ul class="regles">
+                {% for e in groupe.exigences %}
+                    <li id="{{ e.code|lower }}" class="texte">{{ e.texte|markdown_to_html|glossaire }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            {% for e in groupe.exigences %}
+                <section class="exigence" id="{{ e.code|lower }}">
+                    <h3><span class="code">{{ e.code }}</span> {{ e.titre }}</h3>
+                    <div class="texte">{{ e.texte|markdown_to_html|glossaire }}</div>
+                </section>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+</main>
+{% endblock %}

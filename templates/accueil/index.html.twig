@@ -1,0 +1,171 @@
+{% extends 'base.html.twig' %}
+
+{% set pictos = {creer: '✚', revoir: '✎', echange: '⇄', vigilance: '⚠'} %}
+{% set sens = {creer: 'action à créer', revoir: 'existe, à revoir', echange: 'échange avec un autre logiciel', vigilance: 'point de vigilance'} %}
+
+{% block title %}Story map — La planif v2{% endblock %}
+
+{% block body %}
+<header class="entete-page">
+    <h1>Story map de la planif v2</h1>
+    {% if intro %}
+        <details class="intro">
+            <summary>Comment lire cette story map</summary>
+            <div class="texte">{{ intro|markdown_to_html|glossaire }}</div>
+        </details>
+    {% endif %}
+    <p class="legende">
+        {% for code, s in pictos %}<span>{{ s }} {{ sens[code] }}</span>{% endfor %}
+    </p>
+    <p class="legende">
+        <span><span class="pastille etat-valide"></span> tous ses cas d'utilisation sont validés</span>
+        <span><span class="pastille etat-modifie"></span> un de ses cas a changé depuis sa validation</span>
+        <span><span class="pastille etat-a-relire"></span> au moins un cas à relire, ou aucun cas</span>
+    </p>
+    <form class="filtres" onsubmit="return false">
+        <input type="search" id="f-texte" placeholder="Mot ou identifiant (ex. 3.4)">
+        <label>Droit
+            <select id="f-domaine">
+                <option value="">tous</option>
+                <option value="planification">planification</option>
+                <option value="financier">financier</option>
+                <option value="enseignant">ouvert à l'enseignant</option>
+                <option value="tous">tout utilisateur connecté</option>
+                <option value="administrateur">administrateur</option>
+            </select>
+        </label>
+        <label>Niveau
+            <select id="f-niveau">
+                <option value="">tous</option>
+                <option value="lecture">lecture</option>
+                <option value="modification">modification</option>
+            </select>
+        </label>
+        <label>Périmètre minimal
+            <select id="f-perimetre">
+                <option value="">tous</option>
+                {% for p in ['composante', 'département', 'formation', 'pôle', 'module'] %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Itération
+            <select id="f-iteration">
+                <option value="">toutes</option>
+                <option value="aucune">non affectée</option>
+                {% for i in iterations %}<option value="{{ i.numero }}">{{ i.numero }} — {{ i.nom }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Validation
+            <select id="f-etat">
+                <option value="">toutes</option>
+                <option value="valide">validées</option>
+                <option value="modifie">modifiées depuis la validation</option>
+                <option value="a-relire">à relire</option>
+            </select>
+        </label>
+        <label>Cas d'utilisation
+            <select id="f-cas">
+                <option value="">tous</option>
+                <option value="aucun">sans cas d'utilisation</option>
+                {% for c in cas %}<option value="{{ c.code }}">{{ c.code }} — {{ c.titre }}</option>{% endfor %}
+            </select>
+        </label>
+        {% for code, s in pictos %}
+            <label><input type="checkbox" class="f-picto" value="{{ code }}"> {{ s }}</label>
+        {% endfor %}
+        <span id="f-compte" class="discret"></span>
+    </form>
+</header>
+
+<div class="grille">
+    <div class="entete">Phase</div>
+    <div class="entete">Étape</div>
+    <div class="entete">Tâche</div>
+    <div class="entete">v1 aujourd'hui</div>
+    <div class="entete">v2 minimum</div>
+    <div class="entete">Plus tard</div>
+
+    {% for p in phases %}
+        {% set nbTaches = 0 %}
+        {% for e in p.etapes %}{% set nbTaches = nbTaches + e.taches|length %}{% endfor %}
+        <div class="phase" style="grid-row: span {{ nbTaches }}">{{ p.code }}. {{ p.nom }}</div>
+        {% for e in p.etapes %}
+            <div class="etape" style="grid-column: 2; grid-row: span {{ e.taches|length }}">
+                <span class="num">Étape {{ e.numero }}</span>{{ e.nom }}
+                {% if e.presentation %}
+                    <details class="presentation-etape">
+                        <summary>Présentation</summary>
+                        <div class="texte">{{ e.presentation|markdown_to_html|glossaire }}</div>
+                    </details>
+                {% endif %}
+            </div>
+            {% for t in e.taches %}
+                <div class="tache" style="grid-column: 3">
+                    <a href="{{ path('tache', {code: t.code}) }}"><span class="id">{{ t.code }}</span>{{ t.nom }}</a>
+                </div>
+                {% for colonne in ['v1', 'v2-minimum', 'plus-tard'] %}
+                    <div class="cellule" style="grid-column: {{ loop.index + 3 }}">
+                        {% for a in t.actions|filter(a => a.colonne.value == colonne) %}
+                            {# état de l'action : modifié si un de ses cas l'est, validé si tous le sont, sinon à relire #}
+                            {% set etatAction = a.casUtilisation|length ? 'valide' : 'a-relire' %}
+                            {% for c in a.casUtilisation %}
+                                {% set ec = etats[c.code].value %}
+                                {% if ec == 'modifie' %}{% set etatAction = 'modifie' %}{% elseif ec == 'a-relire' and etatAction == 'valide' %}{% set etatAction = 'a-relire' %}{% endif %}
+                            {% endfor %}
+                            <a class="action etat-{{ etatAction }}" data-etat="{{ etatAction }}" href="{{ path('action', {code: a.code}) }}"
+                               data-texte="{{ (a.code ~ ' ' ~ a.nom ~ ' ' ~ a.quiPrecision)|lower }}"
+                               data-domaine="{{ a.droitDomaine }}" data-niveau="{{ a.droitNiveau }}" data-perimetre="{{ a.droitPerimetre }}" data-enseignant="{{ a.ouvertEnseignant ? 'oui' : 'non' }}"
+                               data-iteration="{{ a.iteration ? a.iteration.numero : 'aucune' }}"
+                               data-pictos="{{ a.pictos|join(' ') }}"
+                               data-cas="{{ a.casUtilisation|map(c => c.code)|join(' ') ?: 'aucun' }}"
+                               title="{{ a.droitLibelle }}{{ a.quiPrecision ? ' — ' ~ a.quiPrecision }}">
+                                <span class="id">{{ a.code }}</span> {{ a.nom }}
+                                {% if a.pictos %}<span class="pictos">{% for code in a.pictos %}{{ pictos[code] ?? '' }}{% endfor %}</span>{% endif %}
+                                {% if a.iteration %}<span class="iter">It. {{ a.iteration.numero }}</span>{% endif %}
+                                {% for c in a.casUtilisation %}<span class="uc etat-{{ etats[c.code].value }}" title="{{ c.titre }} — {{ etats[c.code].libelle }}">{{ c.code }}</span>{% endfor %}
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        {% endfor %}
+        <div class="separateur"></div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(() => {
+    const texte = document.getElementById('f-texte'), domaine = document.getElementById('f-domaine'), niveau = document.getElementById('f-niveau'), perimetre = document.getElementById('f-perimetre'),
+          iter = document.getElementById('f-iteration'), cas = document.getElementById('f-cas'), etat = document.getElementById('f-etat'), pictos = [...document.querySelectorAll('.f-picto')],
+          compte = document.getElementById('f-compte'), actions = [...document.querySelectorAll('.action')];
+    function filtrer() {
+        const t = texte.value.trim().toLowerCase(), dom = domaine.value, niv = niveau.value, per = perimetre.value, i = iter.value, c = cas.value, e = etat.value,
+              p = pictos.filter(c => c.checked).map(c => c.value);
+        let n = 0;
+        for (const a of actions) {
+            const ok = (!t || a.dataset.texte.includes(t))
+                && (!dom || (dom === 'enseignant' ? (a.dataset.enseignant === 'oui' || a.dataset.domaine === 'tous')
+                            : a.dataset.domaine === dom || (a.dataset.domaine === 'les-deux' && (dom === 'planification' || dom === 'financier'))))
+                && (!niv || a.dataset.niveau === niv)
+                && (!per || a.dataset.perimetre === per)
+                && (!i || a.dataset.iteration === i)
+                && (!c || a.dataset.cas.split(' ').includes(c))
+                && (!e || a.dataset.etat === e)
+                && p.every(x => a.dataset.pictos.split(' ').includes(x));
+            a.classList.toggle('cachee', !ok);
+            if (ok) n++;
+        }
+        compte.textContent = n + ' action' + (n > 1 ? 's' : '') + ' sur ' + actions.length;
+    }
+    [texte, domaine, niveau, perimetre, iter, cas, etat, ...pictos].forEach(el => el.addEventListener('input', filtrer));
+    // filtres passés dans l'adresse, ex. /?domaine=financier&niveau=modification ou /?cas=UC-4
+    const params = new URLSearchParams(location.search);
+    for (const [cle, champ] of [['domaine', domaine], ['niveau', niveau], ['perimetre', perimetre], ['cas', cas], ['etat', etat]]) {
+        const v = params.get(cle);
+        if (v && [...champ.options].some(o => o.value === v)) champ.value = v;
+    }
+    filtrer();
+})();
+</script>
+{% endblock %}

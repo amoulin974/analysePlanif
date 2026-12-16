@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démonstration — charte La planif v2</title>
+<link rel="stylesheet" href="charte-planif.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: var(--pl-police-taille-m)/var(--pl-police-interligne) var(--pl-police-famille-texte); color: var(--pl-texte); background: var(--pl-fond-page); }
+.appbar { display: flex; align-items: center; gap: var(--pl-espace-4); height: 44px; padding: 0 var(--pl-espace-5); background: var(--pl-marque); color: var(--pl-marque-texte); }
+.appbar .nom { font-weight: 700; }
+.appbar .annee { margin-left: auto; padding: 2px 10px; border-radius: var(--pl-rayon-pastille); border: 1px solid rgba(255,255,255,.6); font-weight: 600; }
+.bandeau-annee { padding: var(--pl-espace-2) var(--pl-espace-5); background: var(--pl-annee-autre); color: #fff; font-weight: 600; }
+main { padding: var(--pl-espace-4) var(--pl-espace-5) var(--pl-espace-6); }
+h1 { font-size: var(--pl-police-taille-xl); margin: 0 0 var(--pl-espace-2); display: flex; align-items: center; gap: var(--pl-espace-2); }
+h2 { font-size: var(--pl-police-taille-l); margin: var(--pl-espace-6) 0 var(--pl-espace-3); }
+.pastille-module { width: 12px; height: 12px; border-radius: 3px; background: #4f81bd; border: 1px solid var(--pl-trait-bloc); }
+.code { font-family: var(--pl-police-famille-code); font-size: var(--pl-police-taille-s); color: var(--pl-texte-2); }
+.discret { color: var(--pl-texte-2); font-size: var(--pl-police-taille-s); }
+.rangee { display: flex; flex-wrap: wrap; gap: var(--pl-espace-2); align-items: center; }
+/* palette */
+.nuancier { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--pl-espace-2); }
+.nuance { border: 1px solid var(--pl-trait-fin); border-radius: var(--pl-rayon-m); overflow: hidden; background: var(--pl-surface); font-size: 12px; }
+.nuance div:first-child { height: 40px; }
+.nuance div:last-child { padding: 4px 8px; }
+/* composants */
+.btn { font: inherit; font-size: var(--pl-police-taille-s); min-height: 32px; padding: 0 var(--pl-espace-3); border-radius: var(--pl-rayon-s); border: 1px solid var(--pl-trait-bloc); background: var(--pl-surface); color: var(--pl-texte); cursor: pointer; }
+.btn-principal { background: var(--pl-accent); border-color: var(--pl-accent); color: #fff; }
+.btn-principal:hover { background: var(--pl-accent-survol); }
+.btn-danger { background: var(--pl-surface); border-color: var(--pl-bloquant-bord); color: var(--pl-bloquant); }
+.btn:focus-visible, .champ:focus-visible, .g td:focus-visible { outline: none; box-shadow: var(--pl-focus-anneau); }
+.champ { font: inherit; min-height: 32px; padding: 0 var(--pl-espace-2); border: 1px solid var(--pl-trait-bloc); border-radius: var(--pl-rayon-s); background: var(--pl-surface); color: var(--pl-texte); }
+.champ[disabled] { background: var(--pl-fond-lecture-seule); color: var(--pl-texte-lecture-seule); }
+.pastille { display: inline-flex; gap: 4px; align-items: center; padding: 2px 10px; border-radius: var(--pl-rayon-pastille); font-size: var(--pl-police-taille-s); border: 1px solid; font-variant-numeric: tabular-nums; }
+.p-ok { color: var(--pl-succes); background: var(--pl-succes-fond); border-color: var(--pl-succes-bord); }
+.p-att { color: var(--pl-attention); background: var(--pl-attention-fond); border-color: var(--pl-attention-bord); }
+.p-bloq { color: var(--pl-bloquant); background: var(--pl-bloquant-fond); border-color: var(--pl-bloquant-bord); }
+.p-info { color: var(--pl-info); background: var(--pl-info-fond); border-color: var(--pl-info-bord); }
+.p-neutre { color: var(--pl-texte-2); background: var(--pl-fond-calcule); border-color: var(--pl-trait-fin); }
+.bandeau { padding: var(--pl-espace-2) var(--pl-espace-3); border-radius: var(--pl-rayon-m); border: 1px solid; font-size: var(--pl-police-taille-s); margin: var(--pl-espace-2) 0; }
+.badge { display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 3px; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; }
+/* barre de module collante */
+.barre-module { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--pl-espace-3); align-items: center; padding: var(--pl-espace-2) var(--pl-espace-3); background: var(--pl-surface); border: 1px solid var(--pl-trait-fin); border-radius: var(--pl-rayon-m); margin-bottom: var(--pl-espace-2); font-size: var(--pl-police-taille-s); }
+.etat-sauve::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pl-succes); margin-right: 4px; }
+.barre-cellule { display: flex; flex-wrap: wrap; gap: var(--pl-espace-3); align-items: center; min-height: 40px; padding: var(--pl-espace-1) var(--pl-espace-3); background: var(--pl-surface); border: 1px solid var(--pl-trait-fin); border-radius: var(--pl-rayon-m); margin-bottom: var(--pl-espace-2); font-size: var(--pl-police-taille-s); }
+/* grille */
+.cadre { max-height: 420px; overflow: auto; background: var(--pl-surface); border: 1px solid var(--pl-trait-fin); border-radius: var(--pl-rayon-m); }
+table.g { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.g th, .g td { border-right: 1px solid var(--pl-trait-fin); border-bottom: 1px solid var(--pl-trait-fin); height: var(--pl-grille-ligne-compacte); padding: 0; }
+.g thead th { position: sticky; background: var(--pl-fond-entete); color: var(--pl-texte-entete); font-size: var(--pl-police-taille-s); font-weight: 600; padding: 0 6px; z-index: 2; white-space: nowrap; }
+.g thead tr:first-child th { top: 0; }
+.g thead tr:nth-child(2) th { top: var(--pl-grille-ligne-compacte); font-weight: 400; }
+.g .sem { position: sticky; left: 0; z-index: 1; width: var(--pl-grille-colonne-semaine); min-width: var(--pl-grille-colonne-semaine); text-align: left; padding: 0 8px; background: var(--pl-surface); box-shadow: var(--pl-ombre-colonne-figee); white-space: nowrap; font-size: var(--pl-police-taille-s); }
+.g thead .sem { z-index: 3; background: var(--pl-fond-entete); }
+.g .sem b { font-weight: 600; color: var(--pl-texte); } .g .sem span { color: var(--pl-texte-2); }
+.g td.s { position: relative; min-width: var(--pl-grille-colonne-saisie-min); width: 48px; text-align: center; font-size: var(--pl-police-taille-m); }
+.g .bloc { border-left: var(--pl-grille-trait-bloc-epaisseur) solid var(--pl-trait-bloc); }
+.g .calc { background: var(--pl-fond-calcule); text-align: right; padding: 0 8px; color: var(--pl-texte); font-size: var(--pl-police-taille-s); }
+.g .rem { width: var(--pl-grille-colonne-remarque); max-width: var(--pl-grille-colonne-remarque); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; padding: 0 6px; font-size: var(--pl-police-taille-s); }
+.g tr.croix td, .g tr.croix th.sem { background: var(--pl-accent-fond); }
+.g th.croix { background: #d9e4ff; color: var(--pl-accent); }
+.g td.selection { box-shadow: inset 0 0 0 2px var(--pl-accent); background: var(--pl-surface) !important; }
+.g td.autre { box-shadow: inset 0 0 0 2px var(--pl-presence-3); }
+.g td.autre::after { content: attr(data-nom); position: absolute; top: -9px; right: -2px; font-size: 11px; line-height: 14px; padding: 0 4px; border-radius: 3px; background: var(--pl-presence-3); color: #fff; z-index: 2; white-space: nowrap; }
+.g td.nonentier { background: var(--pl-bloquant-fond); color: var(--pl-bloquant); font-weight: 700; text-decoration: underline dotted; }
+.g td.nonentier::before { content: '⛔'; position: absolute; left: 1px; top: 0; font-size: 9px; }
+.g td.alerte { background: var(--pl-attention-fond); color: var(--pl-attention); font-weight: 700; }
+.g td.alerte::before { content: '⚠ '; font-weight: 400; }
+.g td.ro { background: var(--pl-fond-lecture-seule); color: var(--pl-texte-lecture-seule); }
+.g td.salle::after { content: ''; position: absolute; left: 0; top: 0; border-style: solid; border-width: 7px 7px 0 0; border-color: var(--pl-texte-2) transparent transparent transparent; }
+.g td .eval { position: absolute; right: 1px; top: 1px; background: var(--pl-info); color: #fff; font-size: 10px; line-height: 12px; padding: 0 2px; border-radius: 2px; font-weight: 700; }
+.g tr.vacances td { height: 18px; background: repeating-linear-gradient(135deg, #fff 0 4px, #eef1f5 4px 8px); font-size: 12px; color: var(--pl-texte-2); text-align: left; padding-left: 8px; }
+.g tfoot td, .g tfoot th { position: sticky; bottom: 0; background: var(--pl-fond-entete); font-weight: 600; font-size: var(--pl-police-taille-s); }
+.g tfoot td { text-align: center; }
+.legende { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; font-size: var(--pl-police-taille-s); margin-top: var(--pl-espace-2); }
+.ro-demo .g td.s { background: var(--pl-fond-lecture-seule); color: var(--pl-texte-lecture-seule); }
+</style>
+</head>
+<body>
+<div class="appbar"><span class="nom">La planif</span><span>Modules</span><span>Bilans</span><span class="annee">2027-2028</span><span class="avatar" style="background:var(--pl-presence-1)" title="Vous">VS</span></div>
+<div class="bandeau-annee" role="status">Vous travaillez sur 2027-2028, pas sur l'année en cours.</div>
+<main>
+  <p class="discret">Modules › BUT Informatique</p>
+  <h1><span class="pastille-module" aria-hidden="true"></span> R3.01 — Développement web <span class="code">R3.01</span></h1>
+
+  <div class="barre-module">
+    <span class="etat-sauve">Enregistré</span>
+    <span class="rangee"><span class="avatar" style="background:var(--pl-presence-1)">VS</span><span class="avatar" style="background:var(--pl-presence-3)">BM</span></span>
+    <span class="pastille p-ok">✓ CM 9 / 9 h</span>
+    <span class="pastille p-neutre">TD 16,5 / 18 h · reste 1,5 h</span>
+    <span class="pastille p-att">⚠ TP 27 / 24 h · +3 h</span>
+    <span class="pastille p-bloq">⛔ 1 bloque l'export</span>
+    <span class="pastille p-att">⚠ 2 à vérifier</span>
+    <span class="pastille p-info">ⓘ Modifié depuis l'export</span>
+    <button class="btn" style="margin-left:auto">Historique</button>
+  </div>
+
+  <div class="barre-cellule"><strong>S39 · B. Martin · TP 3 h</strong>
+    <label>Type de salle <select class="champ"><option>TP double</option></select></label>
+    <label><input type="checkbox" checked> Évaluation</label>
+    <label>Ordre de la semaine <select class="champ"><option>CM avant TD</option></select></label>
+    <span class="discret">Remarques : 1</span></div>
+
+  <div class="cadre">
+  <table class="g" aria-label="Grille de planification R3.01">
+    <thead>
+      <tr><th class="sem" rowspan="2">Semaine</th><th colspan="2" class="bloc">A. Durand</th><th colspan="2" class="bloc croix">B. Martin</th><th colspan="2" class="bloc">C. Petit</th><th class="bloc" title="Sans enseignant">—</th><th colspan="2" class="bloc">Séances / groupe</th><th class="bloc">Charge</th><th class="bloc">Remarques</th></tr>
+      <tr><th class="bloc">CM 1,5 h</th><th>TD 1,5 h</th><th class="bloc">TD 1,5 h</th><th class="croix">TP 3 h</th><th class="bloc">TP 3 h</th><th>TP 1,5 h</th><th class="bloc">TP 1,5 h</th><th class="bloc">TD</th><th>TP 3 h</th><th class="bloc">h / 33</th><th class="bloc"></th></tr>
+    </thead>
+    <tbody>
+      <tr><th class="sem"><b>S36</b> <span>01/09</span></th><td class="s bloc">1</td><td class="s"></td><td class="s bloc"></td><td class="s"></td><td class="s bloc"></td><td class="s"></td><td class="s bloc"></td><td class="calc bloc"></td><td class="calc"></td><td class="calc bloc">27,5</td><td class="rem bloc" title="Rentrée : CM en premier">Rentrée : CM en premier</td></tr>
+      <tr><th class="sem"><b>S37</b> <span>08/09</span></th><td class="s bloc">1</td><td class="s">2</td><td class="s bloc">1</td><td class="s"></td><td class="s bloc"></td><td class="s"></td><td class="s bloc"></td><td class="calc bloc">1</td><td class="calc"></td><td class="calc bloc">27</td><td class="rem bloc"></td></tr>
+      <tr><th class="sem"><b>S38</b> <span>15/09</span></th><td class="s bloc">1</td><td class="s nonentier" title="Nombre non entier : bloque l'export">1,5</td><td class="s bloc">1</td><td class="s autre" data-nom="B. Martin">3</td><td class="s bloc">3</td><td class="s"></td><td class="s bloc"></td><td class="calc bloc alerte" title="Les groupes n'ont pas tous le même nombre de séances">0,8</td><td class="calc">1</td><td class="calc bloc">31</td><td class="rem bloc">📝 Début du projet</td></tr>
+      <tr class="croix"><th class="sem"><b>S39</b> <span>22/09</span></th><td class="s bloc">1</td><td class="s">2</td><td class="s bloc">1</td><td class="s selection salle">3<span class="eval" title="Évaluation">É</span></td><td class="s bloc">3</td><td class="s"></td><td class="s bloc"></td><td class="calc bloc">1</td><td class="calc">1</td><td class="calc bloc alerte">33,5</td><td class="rem bloc"></td></tr>
+      <tr><th class="sem"><b>S40</b> <span>29/09</span></th><td class="s bloc">1</td><td class="s">2</td><td class="s bloc">1</td><td class="s">3</td><td class="s bloc">3</td><td class="s"></td><td class="s bloc"></td><td class="calc bloc">1</td><td class="calc">1</td><td class="calc bloc">32</td><td class="rem bloc"></td></tr>
+      <tr class="vacances"><td colspan="12">Vacances — S44</td></tr>
+      <tr><th class="sem"><b>S45</b> <span>03/11</span><br><span style="font-size:12px">ⓘ 11/11 férié</span></th><td class="s bloc"></td><td class="s">2</td><td class="s bloc">1</td><td class="s">3</td><td class="s bloc">3</td><td class="s"></td><td class="s bloc"></td><td class="calc bloc">1</td><td class="calc">1</td><td class="calc bloc">24,5</td><td class="rem bloc">Pas de séance le mardi</td></tr>
+      <tr><th class="sem"><b>S46</b> <span>10/11</span></th><td class="s bloc ro" title="Lecture seule">1</td><td class="s ro">2</td><td class="s bloc"></td><td class="s"></td><td class="s bloc"></td><td class="s">3</td><td class="s bloc">3</td><td class="calc bloc">1</td><td class="calc">1</td><td class="calc bloc">31</td><td class="rem bloc"></td></tr>
+    </tbody>
+    <tfoot><tr><th class="sem">Total séances</th><td class="bloc">6</td><td>13,5</td><td class="bloc">5</td><td>15</td><td class="bloc">15</td><td>3</td><td class="bloc">3</td><td class="bloc">5,8</td><td>5</td><td class="bloc"></td><td class="bloc"></td></tr></tfoot>
+  </table>
+  </div>
+  <div class="legende">
+    <span>Case vide : rien d'affiché</span><span>Case sélectionnée : cadre bleu, ligne et colonne teintées</span>
+    <span>Case en cours chez un autre : cadre et étiquette au nom</span><span>⛔ Non entier : bloque l'export</span>
+    <span>⚠ À vérifier : groupes inégaux, plafond de 33 h</span><span>Fond gris uni : lecture seule</span>
+    <span>Coin plié : salle différente du défaut</span><span>É : évaluation pendant la séance</span>
+    <span>Bande hachurée : semaines sans cours</span>
+  </div>
+
+  <h2>Bandeaux</h2>
+  <div class="bandeau p-bloq">⛔ Connexion perdue : vos prochaines saisies ne seront pas enregistrées. Reconnexion en cours…</div>
+  <div class="bandeau p-info">ⓘ Lecture seule : la promotion S3 D FI est fermée à la modification. Les responsables gardent la main.</div>
+  <div class="bandeau p-info">ⓘ Lecture seule pour tous : la promotion S3 D FI est verrouillée.</div>
+  <div class="bandeau p-att">⚠ Retirer A. Durand supprimerait 28 séances (S36 à S48). <button class="btn">Vider d'abord</button> <button class="btn btn-danger">Retirer quand même</button></div>
+
+  <h2>Boutons, champs, pastilles, badges</h2>
+  <div class="rangee">
+    <button class="btn btn-principal">Créer le module</button><button class="btn">Annuler</button><button class="btn btn-danger">Supprimer le module</button><button class="btn" disabled>Désactivé</button>
+    <input class="champ" value="R3.01"><input class="champ" value="Lecture seule" disabled>
+    <span class="pastille p-ok">✓ ouverte</span><span class="pastille p-info">ⓘ fermée</span><span class="pastille p-bloq">🔒 verrouillée</span>
+    <span class="badge" style="background:var(--pl-info);color:#fff">É</span><span class="badge" style="background:var(--pl-fond-entete);color:var(--pl-texte-entete)">partagé avec GEA</span>
+  </div>
+
+  <h2>Palette</h2>
+  <div class="nuancier" id="nuancier"></div>
+</main>
+<script>
+const noms = ['marque','texte','texte-2','accent','accent-fond','succes','succes-fond','attention','attention-fond','bloquant','bloquant-fond','info','info-fond','annee-autre','annee-autre-fond','fond-entete','fond-calcule','fond-lecture-seule','trait-fin','trait-bloc','presence-1','presence-2','presence-3','presence-4','presence-5'];
+const st = getComputedStyle(document.documentElement);
+document.getElementById('nuancier').innerHTML = noms.map(n => `<div class="nuance"><div style="background:var(--pl-${n})"></div><div><strong>${n}</strong><br><span class="code">${st.getPropertyValue('--pl-' + n).trim()}</span></div></div>`).join('');
+</script>
+</body>
+</html>

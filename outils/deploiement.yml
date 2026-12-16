@@ -1,0 +1,52 @@
+# À placer dans .github/workflows/deploiement.yml (sur GitHub : Add file › Create new file, puis coller ce contenu).
+# Déploie le site sur un hébergement mutualisé par FTP (sans ligne de commande sur le serveur).
+# Lancement à la main : onglet Actions › Déploiement › Run workflow.
+# Secrets à créer dans Settings › Secrets and variables › Actions :
+#   FTP_SERVEUR, FTP_UTILISATEUR, FTP_MOT_DE_PASSE, FTP_DOSSIER (ex. /www/analyse/, avec la barre finale)
+# Après le dépôt : ouvrir https://…/analyse/admin/mise-a-jour et cliquer « Mettre à jour la base et importer l'analyse ».
+name: Déploiement
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, pdo_sqlite
+          tools: composer:v2
+
+      - name: Dépendances de production
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+        env:
+          APP_ENV: prod
+
+      - name: Numéro de version (vide l'ancien cache sur le serveur)
+        run: echo "${GITHUB_SHA::7} $(date -u +%Y-%m-%dT%H:%MZ)" > VERSION
+
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVEUR }}
+          username: ${{ secrets.FTP_UTILISATEUR }}
+          password: ${{ secrets.FTP_MOT_DE_PASSE }}
+          server-dir: ${{ secrets.FTP_DOSSIER }}
+          protocol: ftps
+          # ce qui ne part jamais sur le serveur ; .env.local et la base y restent intacts
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            var/**
+            data/*.sqlite
+            data/*.sqlite-journal
+            data/export/**
+            .env.local
+            .env.local.php
+            docker-compose.yml
+            Dockerfile
+            init.sh

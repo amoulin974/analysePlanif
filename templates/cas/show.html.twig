@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ c.code }} {{ c.titre }} — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <p class="fil"><a href="{{ path('cas_liste') }}">Cas d'utilisation</a> › {{ c.code }}</p>
+    <h1>{{ c.code }} — {{ c.titre }} <span class="etat etat-{{ etat.value }}">{{ etat.libelle }}</span></h1>
+    <p class="acces-revue">
+        <a href="#remarques">Remarques ({{ remarques|filter(r => not r.traitee)|length }} ouverte{{ remarques|filter(r => not r.traitee)|length > 1 ? 's' }} sur {{ remarques|length }})</a>
+        · <a href="#validation">Validation</a>
+    </p>
+
+    <div class="cas texte">
+        {% include 'cas/_fiche.html.twig' with {c: c} %}
+    </div>
+
+    <h2>Actions couvertes</h2>
+    <table class="actions">
+        <thead><tr><th>Action</th><th>Nom</th><th>Tâche</th><th>Colonne</th></tr></thead>
+        <tbody>
+        {% for a in c.actions %}
+            <tr>
+                <td><a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a></td>
+                <td>{{ a.nom }}</td>
+                <td><a href="{{ path('tache', {code: a.tache.code}) }}">{{ a.tache.code }} {{ a.tache.nom }}</a></td>
+                <td>{{ a.colonne.libelle }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <section id="validation" class="revue">
+        <h2>Validation</h2>
+        <p>
+            <span class="etat etat-{{ etat.value }}">{{ etat.libelle }}</span>
+            {% if validation %}
+                <span class="discret">— validé le {{ validation.valideLe|date('d/m/Y à H:i') }}{% if validation.validePar %} par {{ validation.validePar }}{% endif %}</span>
+            {% endif %}
+        </p>
+        {% if etat.value == 'modifie' %}
+            <p class="discret">Le cas a changé (texte ou actions couvertes) depuis sa validation : il est à relire puis à revalider.</p>
+        {% endif %}
+        <form method="post" action="{{ path('cas_validation', {code: c.code}) }}" class="ligne-form">
+            <input type="hidden" name="_jeton" value="{{ csrf_token('revue') }}">
+            {% if etat.value != 'valide' %}
+                <input type="text" name="auteur" class="auteur" placeholder="Validé par (facultatif)" maxlength="100">
+                <button type="submit" name="action" value="valider" class="bouton bouton-valider">{{ etat.value == 'modifie' ? 'Revalider' : 'Valider ce cas' }}</button>
+            {% endif %}
+            {% if validation %}
+                <button type="submit" name="action" value="annuler" class="bouton bouton-discret">Annuler la validation</button>
+            {% endif %}
+        </form>
+    </section>
+
+    <section id="remarques" class="revue">
+        <h2>Remarques <span class="discret">({{ remarques|filter(r => not r.traitee)|length }} ouverte{{ remarques|filter(r => not r.traitee)|length > 1 ? 's' }} sur {{ remarques|length }})</span></h2>
+        {% for r in remarques %}
+            <article id="remarque-{{ r.id }}" class="remarque{{ r.traitee ? ' traitee' }}">
+                <div class="remarque-texte">{{ r.texte|nl2br }}</div>
+                <p class="remarque-meta discret">
+                    {{ r.auteur ?? 'Anonyme' }}, le {{ r.creeLe|date('d/m/Y à H:i') }}{% if r.modifieLe %} · modifiée le {{ r.modifieLe|date('d/m/Y à H:i') }}{% endif %}
+                    {% if r.traitee %} · <strong>traitée</strong>{% endif %}
+                </p>
+                <div class="remarque-actions">
+                    <form method="post" action="{{ path('remarque_modifier', {id: r.id}) }}">
+                        <input type="hidden" name="_jeton" value="{{ csrf_token('revue') }}">
+                        <button type="submit" name="traitee" value="{{ r.traitee ? '0' : '1' }}" class="bouton bouton-discret">{{ r.traitee ? 'Rouvrir' : 'Marquer comme traitée' }}</button>
+                    </form>
+                    <details>
+                        <summary class="bouton bouton-discret">Modifier</summary>
+                        <form method="post" action="{{ path('remarque_modifier', {id: r.id}) }}" class="form-remarque">
+                            <input type="hidden" name="_jeton" value="{{ csrf_token('revue') }}">
+                            <textarea name="texte" rows="4" required>{{ r.texte }}</textarea>
+                            <input type="text" name="auteur" class="auteur" value="{{ r.auteur }}" placeholder="Auteur (facultatif)" maxlength="100">
+                            <button type="submit" class="bouton">Enregistrer</button>
+                        </form>
+                    </details>
+                    <form method="post" action="{{ path('remarque_supprimer', {id: r.id}) }}" onsubmit="return confirm('Supprimer cette remarque ?')">
+                        <input type="hidden" name="_jeton" value="{{ csrf_token('revue') }}">
+                        <button type="submit" class="bouton bouton-discret">Supprimer</button>
+                    </form>
+                </div>
+            </article>
+        {% else %}
+            <p class="discret">Aucune remarque pour l'instant.</p>
+        {% endfor %}
+        <form method="post" action="{{ path('remarque_ajouter', {code: c.code}) }}" class="form-remarque nouvelle">
+            <input type="hidden" name="_jeton" value="{{ csrf_token('revue') }}">
+            <label for="nouvelle-remarque"><strong>Ajouter une remarque</strong></label>
+            <textarea id="nouvelle-remarque" name="texte" rows="4" required placeholder="Ce qui manque, ce qui est faux, une question à trancher…"></textarea>
+            <input type="text" name="auteur" class="auteur" placeholder="Auteur (facultatif)" maxlength="100">
+            <button type="submit" class="bouton">Ajouter</button>
+        </form>
+    </section>
+
+    <nav class="suite">
+        {% if precedent %}<a href="{{ path('cas', {code: precedent.code}) }}">← {{ precedent.code }} {{ precedent.titre }}</a>{% else %}<span></span>{% endif %}
+        <a href="{{ path('cas_liste') }}">Tous les cas</a>
+        {% if suivant %}<a href="{{ path('cas', {code: suivant.code}) }}">{{ suivant.code }} {{ suivant.titre }} →</a>{% else %}<span></span>{% endif %}
+    </nav>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+// retient le dernier nom saisi dans les champs « auteur » (propre à ce navigateur)
+(() => {
+    const cle = 'planif-analyse-auteur';
+    let nom = '';
+    try { nom = localStorage.getItem(cle) || ''; } catch (e) {}
+    document.querySelectorAll('input.auteur').forEach((champ) => {
+        if (!champ.value) champ.value = nom;
+        champ.form.addEventListener('submit', () => {
+            try { if (champ.value.trim()) localStorage.setItem(cle, champ.value.trim()); } catch (e) {}
+        });
+    });
+})();
+</script>
+{% endblock %}

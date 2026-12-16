@@ -1,0 +1,12 @@
+{# Fiche d'un cas d'utilisation : variable c #}
+<dl class="fiche">
+    {% if c.acteurs %}<dt>Acteurs</dt><dd>{{ c.acteurs|markdown_to_html|glossaire }}</dd>{% endif %}
+    {% if c.declencheur %}<dt>Déclencheur</dt><dd>{{ c.declencheur|markdown_to_html|glossaire }}</dd>{% endif %}
+    {% if c.preconditions %}<dt>Préconditions</dt><dd>{{ c.preconditions|markdown_to_html|glossaire }}</dd>{% endif %}
+    {% if c.scenario %}<dt>Scénario</dt><dd>{{ c.scenario|markdown_to_html|glossaire }}</dd>{% endif %}
+    {% if c.variantes %}<dt>Variantes et erreurs</dt><dd>{{ c.variantes|markdown_to_html|glossaire }}</dd>{% endif %}
+    {% if c.resultat %}<dt>Résultat</dt><dd>{{ c.resultat|markdown_to_html|glossaire }}</dd>{% endif %}
+    {% set donneesCas = {} %}
+    {% for a in c.actions %}{% for d in a.donnees %}{% set donneesCas = donneesCas|merge({(d.code): d}) %}{% endfor %}{% endfor %}
+    {% if donneesCas %}<dt>Données manipulées</dt><dd>{% for d in donneesCas %}<code title="{{ d.libelle }}">{{ d.code }}</code>{{ not loop.last ? ', ' }}{% endfor %}</dd>{% endif %}
+</dl>

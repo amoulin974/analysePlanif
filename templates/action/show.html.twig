@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% set pictos = {creer: '✚', revoir: '✎', echange: '⇄', vigilance: '⚠'} %}
+{% set sens = {creer: 'action à créer', revoir: 'existe, à revoir', echange: 'échange avec un autre logiciel', vigilance: 'point de vigilance'} %}
+{% set tache = action.tache %}
+
+{% block title %}{{ action.code }} {{ action.nom }} — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <p class="fil">
+        <a href="{{ path('accueil') }}">Story map</a> ›
+        Étape {{ tache.etape.numero }} · {{ tache.etape.nom }} ›
+        <a href="{{ path('tache', {code: tache.code}) }}">{{ tache.code }} {{ tache.nom }}</a>
+    </p>
+    <h1><span class="code">{{ action.code }}</span> {{ action.nom }}</h1>
+    <div class="marques">
+        <span class="etiquette colonne-{{ action.colonne.value }}">{{ action.colonne.libelle }}</span>
+        <span class="etiquette">{{ action.iteration ? 'Itération ' ~ action.iteration.numero ~ ' — ' ~ action.iteration.nom : 'Itération non affectée' }}</span>
+        {% for code in action.pictos %}<span class="etiquette">{{ pictos[code] ?? '' }} {{ sens[code] ?? code }}</span>{% endfor %}
+    </div>
+
+    <dl class="fiche">
+        <dt>Qui et droit demandé</dt>
+        <dd>
+            {{ action.quiPrecision ?? (action.droitLibelle ? '' : '—') }}
+            {% if action.droitLibelle %}<div class="marques"><span class="etiquette droit droit-{{ action.droitDomaine }}">{{ action.droitLibelle }}</span></div>{% endif %}
+        </dd>
+        <dt>Comment (v1)</dt>
+        <dd>{{ action.commentV1 ?? '—' }}</dd>
+        <dt>Règles et points v2</dt>
+        <dd class="texte">{{ action.reglesV2 ? action.reglesV2|markdown_to_html|glossaire : '—' }}</dd>
+    </dl>
+
+    {% for c in action.casUtilisation %}
+        <h2>Cas d'utilisation <a href="{{ path('cas', {code: c.code}) }}">{{ c.code }}</a> — {{ c.titre }}</h2>
+        {% set rq = remarques[c.code] ?? {total: 0, ouvertes: 0} %}
+        <p class="acces-revue">
+            <span class="etat etat-{{ etats[c.code].value }}">{{ etats[c.code].libelle }}</span>
+            <a href="{{ path('cas', {code: c.code, _fragment: 'remarques'}) }}">Remarques{% if rq.total %} ({{ rq.ouvertes }} ouverte{{ rq.ouvertes > 1 ? 's' }} sur {{ rq.total }}){% endif %}</a>
+            · <a href="{{ path('cas', {code: c.code, _fragment: 'validation'}) }}">Valider ce cas</a>
+        </p>
+        <div class="cas texte">
+            {% if c.actions|length > 1 %}
+                <p class="discret">Couvre les actions
+                    {% for a in c.actions %}<a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a>{{ not loop.last ? ', ' }}{% endfor %}.</p>
+            {% endif %}
+            {% include 'cas/_fiche.html.twig' with {c: c} %}
+        </div>
+    {% endfor %}
+
+    {% if action.donnees|length %}
+        <h2>Données du dictionnaire</h2>
+        <table class="actions">
+            <thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th>Nature</th><th>Contraintes</th><th>Règle</th></tr></thead>
+            <tbody>
+            {% for d in action.donnees %}
+                <tr>
+                    <td><code>{{ d.code }}</code>{% if d.aCompleter %} <span class="etiquette a-completer">à compléter</span>{% endif %}</td>
+                    <td>{{ d.libelle }}</td>
+                    <td>{{ d.type }}{{ d.taille ? ' (' ~ d.taille ~ ')' }}</td>
+                    <td>{{ d.nature.libelle }}</td>
+                    <td>{{ d.contraintes ?? '—' }}</td>
+                    <td>{{ d.regle ?? '—' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if action.questions|length %}
+        <h2>Questions et décisions</h2>
+        <ul class="questions">
+            {% for q in action.questions %}
+                <li>
+                    <span class="etiquette">{{ q.statut.libelle }}</span>
+                    <span class="etiquette">{{ q.destinataire.libelle }}</span>
+                    {{ q.texte }}
+                    {% if q.reponse %}<div class="reponse"><strong>Réponse{{ q.dateDecision ? ' du ' ~ q.dateDecision|date('d/m/Y') }}</strong> : {{ q.reponse }}</div>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <nav class="suite">
+        {% if precedente %}<a href="{{ path('action', {code: precedente.code}) }}">← {{ precedente.code }} {{ precedente.nom }}</a>{% else %}<span></span>{% endif %}
+        <a href="{{ path('tache', {code: tache.code}) }}">Retour à la tâche {{ tache.code }}</a>
+        {% if suivante %}<a href="{{ path('action', {code: suivante.code}) }}">{{ suivante.code }} {{ suivante.nom }} →</a>{% else %}<span></span>{% endif %}
+    </nav>
+</main>
+{% endblock %}

@@ -1,0 +1,659 @@
+{
+  "titre": "Test d'ergonomie de l'écran d'un module",
+  "objectif": "Vérifier que des collègues trouvent seuls les fonctionnalités de l'écran d'un module (wireframe du 10/12/2026), avant de le développer (itération 1). On teste l'écran, pas la personne.",
+  "participants": "5 collègues suffisent pour trouver l'essentiel des problèmes : au moins un enseignant qui planifie ses modules, un ou une responsable de formation ou de pôle, une personne qui ne connaît pas la v1 ; éviter l'ancien développeur, qui connaît trop l'outil.",
+  "materiel": "Le site d'analyse sur l'ordinateur de l'animateur (/wireframes/module), plein écran, souris et clavier ; ce protocole imprimé ; une feuille d'observation par participant ; un chronomètre. Entre deux participants : recharger la page (les données reviennent à leur état initial) et cliquer « Réinitialiser l'affichage » dans la zone Simuler.",
+  "duree": "40 minutes environ : 5 min d'accueil, 25 à 30 min de tâches, 5 min de questionnaire.",
+  "deroule": [
+    "Accueil : expliquer le but et rassurer (on teste l'écran, pas la personne ; les données sont fictives ; rien n'est enregistré).",
+    "Lire les consignes de « penser à voix haute » ; faire un essai sur une question simple (« Que voyez-vous sur cet écran ? »).",
+    "Donner les tâches une par une, à l'oral et sur une carte ; ne pas montrer la zone Simuler en bas de page.",
+    "Noter pour chaque tâche : réussite, temps, chemin suivi, hésitations, commentaires.",
+    "Questionnaire final, puis remercier."
+  ],
+  "consignes": "« Je vais vous donner des choses à faire dans un nouvel écran de La planif. Il n'y a pas de bonne ou de mauvaise réponse : si vous bloquez, c'est l'écran qui est mal fait, pas vous. Dites à voix haute ce que vous cherchez, ce que vous pensez trouver, ce qui vous surprend. Je ne vous aiderai pas tout de suite, car je veux voir comment vous vous en sortez seul ; si vous êtes bloqué trop longtemps, je vous donnerai un indice. »",
+  "regles": [
+    "Ne pas expliquer l'écran avant ni pendant les tâches ; ne pas nommer les commandes dans les consignes.",
+    "Si la personne se tait : « Que cherchez-vous ? », « Qu'attendez-vous qu'il se passe ? ».",
+    "Si elle bloque 2 minutes : indice 1 (« Regardez au-dessus de la grille ») ; encore 1 minute : indice 2 (montrer la zone) ; au-delà, montrer et passer à la suite.",
+    "Ne pas valider ni corriger (« c'est bien ») : demander plutôt « Avez-vous terminé ? »."
+  ],
+  "cotation": [
+    "S : réussi seul",
+    "I : réussi avec un indice",
+    "É : échec ou montré par l'animateur"
+  ],
+  "questionnaire": [
+    "Dans l'ensemble, cet écran vous a paru… (1 très difficile à 5 très facile)",
+    "Par rapport à l'outil actuel, planifier un module vous semble… (plus simple / pareil / plus compliqué / je ne connais pas l'outil actuel)",
+    "Qu'est-ce qui a été le plus difficile à trouver ou à comprendre ?",
+    "Qu'est-ce qui vous a plu ?",
+    "Y a-t-il une chose que vous faites aujourd'hui et que vous n'avez pas vu comment faire ici ?",
+    "Utiliseriez-vous cet écran pour planifier vos modules ? (oui / plutôt oui / plutôt non / non) Pourquoi ?"
+  ],
+  "groupes": [
+    {
+      "nom": "Repères et état de l'écran",
+      "fonctions": [
+        {
+          "id": "F1",
+          "nom": "Voir l'état d'enregistrement",
+          "comment": "Barre du module : « Enregistré », « Enregistrement… », « Non connecté ».",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F2",
+          "nom": "Voir qui d'autre travaille sur le module",
+          "comment": "Pastilles dans la barre ; case d'un collègue entourée de sa couleur, avec ses initiales (nom au survol).",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F3",
+          "nom": "Comparer le module à la maquette",
+          "comment": "Pastilles de totaux par type dans la barre : ✓ atteint, « reste … h », ⚠ « +… h » en surplus.",
+          "refs": [
+            "3.6.1",
+            "3.6.2"
+          ]
+        },
+        {
+          "id": "F4",
+          "nom": "Trouver les alertes et aller à la case concernée",
+          "comment": "Compteurs « ⛔ bloque l'export » et « ⚠ à vérifier » dans la barre ; un clic ouvre la liste ; chaque alerte mène à sa case ou à sa semaine.",
+          "refs": [
+            "3.6.2",
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F5",
+          "nom": "Savoir que le module a changé depuis l'export",
+          "comment": "Pastille « ⓘ Modifié depuis l'export ».",
+          "refs": [
+            "UC-5"
+          ]
+        },
+        {
+          "id": "F6",
+          "nom": "Garder ses repères en faisant défiler la grille",
+          "comment": "Les noms des enseignants, la colonne Semaine, la ligne des totaux et la charge restent visibles.",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F7",
+          "nom": "Repérer la ligne et la colonne de la case active",
+          "comment": "Croix bleu clair jusqu'aux totaux, aux séances par groupe, à la charge et aux semaines sans cours.",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F8",
+          "nom": "Voir le rythme du semestre",
+          "comment": "Semaines sans cours en bande hachurée (« Vacances de la Toussaint ») ; notes de semaine (« 11/11 férié »).",
+          "refs": [
+            "1.2.4",
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F9",
+          "nom": "Contrôler la charge de la promotion",
+          "comment": "Colonne « Charge promo h / 33 » ; ⚠ au-dessus du plafond ; détail au survol.",
+          "refs": [
+            "4.2",
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F10",
+          "nom": "Vérifier la répartition entre les groupes",
+          "comment": "Colonnes « Séances par groupe » ; ⚠ quand les groupes n'ont pas le même nombre de séances.",
+          "refs": [
+            "3.4.6",
+            "3.6.2"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Saisir dans la grille",
+      "fonctions": [
+        {
+          "id": "F11",
+          "nom": "Sélectionner une case",
+          "comment": "Clic, ou flèches ; Tab pour entrer dans la grille au clavier.",
+          "refs": [
+            "3.5.1"
+          ]
+        },
+        {
+          "id": "F12",
+          "nom": "Saisir ou corriger un nombre de séances",
+          "comment": "Taper remplace la valeur ; F2 modifie sans effacer.",
+          "refs": [
+            "3.5.1"
+          ]
+        },
+        {
+          "id": "F13",
+          "nom": "Valider, se déplacer, annuler, vider",
+          "comment": "Entrée valide et descend ; Tab passe à droite ; Échap annule la saisie en cours ; Suppr vide la case.",
+          "refs": [
+            "3.5.1",
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F14",
+          "nom": "Saisir un nombre décimal, être averti d'une erreur",
+          "comment": "Virgule acceptée ; valeur qui n'est pas un nombre refusée avec un message, valeur précédente conservée ; nombre non entier signalé ⛔.",
+          "refs": [
+            "3.5.1",
+            "UC-5"
+          ]
+        },
+        {
+          "id": "F15",
+          "nom": "Enregistrer sans bouton",
+          "comment": "Enregistrement à la sortie de la case ; petit point pendant l'envoi.",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F16",
+          "nom": "Annuler sa dernière saisie",
+          "comment": "Ctrl+Z (hors saisie en cours).",
+          "refs": [
+            "3.5.9"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Détail d'une case ou d'une semaine",
+      "fonctions": [
+        {
+          "id": "F17",
+          "nom": "Ouvrir le détail d'une case",
+          "comment": "Double-clic (le curseur reste sur la case) ; Alt+Entrée pour y aller au clavier, Échap pour revenir.",
+          "refs": [
+            "3.5.2",
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F18",
+          "nom": "Choisir la salle d'une séance",
+          "comment": "Liste « Salle » du détail, salle par défaut nommée ; coin plié dans la case quand la salle change.",
+          "refs": [
+            "3.5.2",
+            "3.4.3"
+          ]
+        },
+        {
+          "id": "F19",
+          "nom": "Marquer une évaluation",
+          "comment": "Case « Évaluation pendant la séance » du détail ; badge « É » dans la case.",
+          "refs": [
+            "3.5.8"
+          ]
+        },
+        {
+          "id": "F20",
+          "nom": "Saisir les remarques d'une semaine",
+          "comment": "Colonne Remarques (clic, puis Entrée ou double-clic) : remarque de planification et remarque pédagogique ; badge « péda ».",
+          "refs": [
+            "3.5.5",
+            "3.5.6"
+          ]
+        },
+        {
+          "id": "F21",
+          "nom": "Indiquer l'ordre entre les types d'une semaine",
+          "comment": "Détail de la semaine : « CM avant TD », « TD avant TP ».",
+          "refs": [
+            "3.5.4"
+          ]
+        },
+        {
+          "id": "F22",
+          "nom": "Fermer et rouvrir le détail",
+          "comment": "Croix en haut à droite ; « Afficher le détail », double-clic ou Alt+Entrée pour le rouvrir.",
+          "refs": [
+            "3.5.7"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Modifier plusieurs cases ou semaines",
+      "fonctions": [
+        {
+          "id": "F23",
+          "nom": "Sélectionner une plage de cases",
+          "comment": "Maj+clic ou Maj+flèches.",
+          "refs": [
+            "3.5.10"
+          ]
+        },
+        {
+          "id": "F24",
+          "nom": "Sélectionner des cases, colonnes ou semaines non adjacentes",
+          "comment": "Ctrl+clic (Cmd sur Mac), sur les cases ou les en-têtes.",
+          "refs": [
+            "3.5.10"
+          ]
+        },
+        {
+          "id": "F25",
+          "nom": "Sélectionner une colonne, un enseignant ou une semaine entière",
+          "comment": "Clic sur l'en-tête de colonne, le nom de l'enseignant ou la semaine.",
+          "refs": [
+            "3.5.10"
+          ]
+        },
+        {
+          "id": "F26",
+          "nom": "Donner la même salle ou la même évaluation à plusieurs séances",
+          "comment": "Sélection, puis liste « Salle » ou case « Évaluation » du détail ; bandeau « Annuler ».",
+          "refs": [
+            "3.5.10",
+            "3.5.2",
+            "3.5.8"
+          ]
+        },
+        {
+          "id": "F27",
+          "nom": "Vider plusieurs cases",
+          "comment": "Sélection, puis Suppr ; bandeau « Annuler ».",
+          "refs": [
+            "3.5.10"
+          ]
+        },
+        {
+          "id": "F28",
+          "nom": "Régler l'ordre entre les types pour plusieurs semaines",
+          "comment": "Sélection de semaines dans la colonne Remarques (Maj, Ctrl, clic sur l'en-tête « Remarques »).",
+          "refs": [
+            "3.5.10",
+            "3.5.4"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Paramétrer le module (entête)",
+      "fonctions": [
+        {
+          "id": "F29",
+          "nom": "Ouvrir et réduire l'entête",
+          "comment": "Lien « Modifier l'entête » / « Réduire l'entête » ; résumé sur la ligne repliée.",
+          "refs": [
+            "UC-21"
+          ]
+        },
+        {
+          "id": "F30",
+          "nom": "Renseigner l'identité",
+          "comment": "Pôle, couleur, « hors présence des élèves ».",
+          "refs": [
+            "3.4.1"
+          ]
+        },
+        {
+          "id": "F31",
+          "nom": "Ajouter ou retirer une promotion",
+          "comment": "Liste et « + Ajouter » ; avertissement si des semaines disparaissent ; × pour retirer.",
+          "refs": [
+            "3.4.5"
+          ]
+        },
+        {
+          "id": "F32",
+          "nom": "Ajouter un type de séance",
+          "comment": "Type et durée, « + Ajouter un type » ; doublon refusé.",
+          "refs": [
+            "3.4.2"
+          ]
+        },
+        {
+          "id": "F33",
+          "nom": "Changer la durée, les groupes ou la salle par défaut d'un type",
+          "comment": "Sur la ligne du type ; un changement de durée montre l'effet en heures avant confirmation.",
+          "refs": [
+            "3.4.2",
+            "3.4.3",
+            "3.4.6"
+          ]
+        },
+        {
+          "id": "F34",
+          "nom": "Ajouter un enseignant et ses types de séance",
+          "comment": "Liste et « + Ajouter », puis cases à cocher des types sur sa ligne.",
+          "refs": [
+            "3.4.4"
+          ]
+        },
+        {
+          "id": "F35",
+          "nom": "Changer l'ordre des enseignants",
+          "comment": "Boutons ▲ ▼ sur la ligne.",
+          "refs": [
+            "3.4.4"
+          ]
+        },
+        {
+          "id": "F36",
+          "nom": "Remplacer un enseignant en gardant ses séances",
+          "comment": "« Remplacer… » sur sa ligne.",
+          "refs": [
+            "3.4.7"
+          ]
+        },
+        {
+          "id": "F37",
+          "nom": "Retirer un type, un enseignant ou une promotion sans perte involontaire",
+          "comment": "× ; confirmation à côté : séances et semaines perdues, « Vider d'abord », « Retirer quand même », « Annuler » ; puis bandeau « Annuler ».",
+          "refs": [
+            "3.4.2",
+            "3.4.4",
+            "3.4.5"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Régler l'affichage",
+      "fonctions": [
+        {
+          "id": "F38",
+          "nom": "Voir le nom des salles changées",
+          "comment": "Case à cocher sous la grille (lignes plus hautes).",
+          "refs": [
+            "3.5.7"
+          ]
+        },
+        {
+          "id": "F39",
+          "nom": "Élargir la colonne Remarques",
+          "comment": "Poignée sur le bord de son en-tête, ou flèches au clavier.",
+          "refs": [
+            "3.5.7"
+          ]
+        },
+        {
+          "id": "F40",
+          "nom": "Donner toute la place à la grille",
+          "comment": "Bouton « Grille seule » dans la barre du module.",
+          "refs": [
+            "3.5.7"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Situations à plusieurs ou dégradées",
+      "fonctions": [
+        {
+          "id": "F41",
+          "nom": "Continuer à saisir quand un collègue modifie le module",
+          "comment": "Ses valeurs s'affichent sans déplacer le curseur.",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F42",
+          "nom": "Résoudre un conflit sur la même case",
+          "comment": "« Garder la mienne » ou « Prendre la sienne ».",
+          "refs": [
+            "UC-4"
+          ]
+        },
+        {
+          "id": "F43",
+          "nom": "Comprendre pourquoi le module est en lecture seule",
+          "comment": "Bandeau qui donne la raison et à qui s'adresser ; « Voir l'entête ».",
+          "refs": [
+            "1.2.8",
+            "1.2.9",
+            "UC-34"
+          ]
+        },
+        {
+          "id": "F44",
+          "nom": "Savoir qu'on travaille sur une autre année",
+          "comment": "Bandeau violet « Vous travaillez sur …, pas sur l'année en cours ».",
+          "refs": [
+            "UC-11"
+          ]
+        },
+        {
+          "id": "F45",
+          "nom": "Réagir à une coupure de connexion",
+          "comment": "Bandeau « la saisie est suspendue », saisies non confirmées listées et marquées ⛔, renvoi à la reconnexion.",
+          "refs": [
+            "UC-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "taches": [
+    {
+      "num": 1,
+      "consigne": "A. Durand fera 2 séances de TD en semaine S49. Planifiez-les.",
+      "fonctions": [
+        "F11",
+        "F12",
+        "F13",
+        "F15",
+        "F1"
+      ],
+      "reussite": "2 dans la case S49 · A. Durand · TD 1,5 h ; la personne sait dire que c'est enregistré.",
+      "observer": "Cherche-t-elle un bouton Enregistrer ? Regarde-t-elle l'état dans la barre ?"
+    },
+    {
+      "num": 2,
+      "consigne": "En S38, B. Martin ne fera qu'une seule séance de TP de 3 h, pas trois. Corrigez.",
+      "fonctions": [
+        "F12",
+        "F13",
+        "F7"
+      ],
+      "reussite": "1 dans la case S38 · B. Martin · TP 3 h.",
+      "observer": "Tape-t-elle directement (remplacement) ou efface-t-elle d'abord ? Se trompe-t-elle de colonne ?"
+    },
+    {
+      "num": 3,
+      "consigne": "En S48, B. Martin fera « une séance et demie » de TD. Saisissez-le… Finalement non : revenez à ce qu'il y avait avant.",
+      "fonctions": [
+        "F14",
+        "F16",
+        "F4"
+      ],
+      "reussite": "1,5 saisi dans S48 · B. Martin · TD 1,5 h, puis valeur d'origine (1) rétablie.",
+      "observer": "Utilise-t-elle la virgule ? Remarque-t-elle le signalement ⛔ et l'alerte « bloque l'export » ? Connaît-elle Ctrl+Z ?"
+    },
+    {
+      "num": 4,
+      "consigne": "Le TP de C. Petit en S41 aura lieu en salle « TP double ». Indiquez-le.",
+      "fonctions": [
+        "F17",
+        "F18"
+      ],
+      "reussite": "Salle TP double sur la case S41 · C. Petit · TP 3 h ; coin plié visible.",
+      "observer": "Trouve-t-elle le double-clic ou le détail ? Comprend-elle le coin plié ensuite ?"
+    },
+    {
+      "num": 5,
+      "consigne": "Tous les TP de 3 h de B. Martin du semestre auront lieu en « TP double ». Faites-le le plus vite possible.",
+      "fonctions": [
+        "F25",
+        "F23",
+        "F26"
+      ],
+      "reussite": "Toutes les séances de la colonne en TP double, en une seule opération.",
+      "observer": "Fait-elle case par case ? Pense-t-elle à cliquer sur l'en-tête ou à Maj+clic ?"
+    },
+    {
+      "num": 6,
+      "consigne": "En S46, le TD d'A. Durand comportera une évaluation. Indiquez-le.",
+      "fonctions": [
+        "F17",
+        "F19"
+      ],
+      "reussite": "Badge « É » sur la case S46 · A. Durand · TD 1,5 h."
+    },
+    {
+      "num": 7,
+      "consigne": "Pour la semaine S47, notez à l'intention de l'emploi du temps : « Salle info indisponible mardi », et pour l'équipe pédagogique : « Préparer le sujet du DS ».",
+      "fonctions": [
+        "F20"
+      ],
+      "reussite": "Les deux remarques saisies dans les bons champs de S47.",
+      "observer": "Trouve-t-elle la colonne Remarques ? Distingue-t-elle les deux remarques ?"
+    },
+    {
+      "num": 8,
+      "consigne": "De S37 à S41, le CM doit avoir lieu avant les TD. Indiquez-le.",
+      "fonctions": [
+        "F21",
+        "F28"
+      ],
+      "reussite": "« CM avant TD » coché pour les 5 semaines.",
+      "observer": "Fait-elle semaine par semaine ? Trouve-t-elle la sélection de plusieurs semaines ?"
+    },
+    {
+      "num": 9,
+      "consigne": "Le module respecte-t-il la maquette ? Y a-t-il quelque chose qui empêcherait de l'exporter vers Hyperplanning ? Allez voir le problème.",
+      "fonctions": [
+        "F3",
+        "F4",
+        "F9",
+        "F10"
+      ],
+      "reussite": "La personne cite le surplus de TP et va à la case ou à la semaine signalée depuis la liste des alertes.",
+      "observer": "Lit-elle les pastilles de totaux ? Clique-t-elle sur les compteurs d'alertes ?"
+    },
+    {
+      "num": 10,
+      "consigne": "C. Petit est remplacé par F. Garnier pour tout le semestre. Faites le changement sans perdre ce qui est planifié.",
+      "fonctions": [
+        "F29",
+        "F36"
+      ],
+      "reussite": "F. Garnier remplace C. Petit, séances conservées.",
+      "observer": "Retire-t-elle puis ajoute-t-elle (perte des séances) ? Trouve-t-elle « Remplacer… » ?"
+    },
+    {
+      "num": 11,
+      "consigne": "Le module aura aussi des TD de 2 h, assurés par B. Martin. Ajoutez-les.",
+      "fonctions": [
+        "F32",
+        "F34"
+      ],
+      "reussite": "Type TD 2 h ajouté et coché pour B. Martin ; nouvelle colonne visible dans la grille.",
+      "observer": "Comprend-elle qu'il faut cocher le type pour B. Martin pour voir la colonne ?"
+    },
+    {
+      "num": 12,
+      "consigne": "A. Durand n'assure plus le CM. Retirez-le du CM.",
+      "fonctions": [
+        "F37"
+      ],
+      "reussite": "La personne lit la confirmation, comprend que 6 séances seront supprimées et choisit en connaissance de cause (ou annule après coup).",
+      "observer": "Lit-elle le message ? Comprend-elle « Vider d'abord » ? Remarque-t-elle « Annuler » ensuite ?"
+    },
+    {
+      "num": 13,
+      "consigne": "Vous travaillez sur un petit écran : faites en sorte de voir le plus de semaines possible.",
+      "fonctions": [
+        "F22",
+        "F40",
+        "F29"
+      ],
+      "reussite": "Détail fermé ou mode « Grille seule ».",
+      "observer": "Quelle solution trouve-t-elle en premier ?"
+    },
+    {
+      "num": 14,
+      "consigne": "(L'animateur clique « B. Martin saisit une valeur » pendant que la personne saisit, puis « B. Martin modifie la case où vous êtes ».) Que se passe-t-il ? Que faites-vous ?",
+      "fonctions": [
+        "F2",
+        "F41",
+        "F42"
+      ],
+      "reussite": "La personne n'est pas gênée par la première modification et choisit une valeur au conflit.",
+      "preparation": "Faire commencer une saisie (taper sans valider) avant le second clic."
+    },
+    {
+      "num": 15,
+      "consigne": "(L'animateur coupe la connexion.) Vos dernières saisies sont-elles enregistrées ? (Puis il rétablit la connexion.) Et maintenant ?",
+      "fonctions": [
+        "F45",
+        "F1"
+      ],
+      "reussite": "La personne dit que la saisie est suspendue et quelles saisies ne sont pas confirmées, puis qu'elles ont été renvoyées."
+    },
+    {
+      "num": 16,
+      "consigne": "(L'animateur choisit « promotion fermée », puis « autre année ».) Pourquoi ne pouvez-vous pas modifier ? Sur quelle année travaillez-vous ?",
+      "fonctions": [
+        "F43",
+        "F44"
+      ],
+      "reussite": "La personne donne la raison affichée et à qui s'adresser, et remarque l'autre année."
+    },
+    {
+      "num": 17,
+      "optionnelle": true,
+      "consigne": "Les TD d'A. Durand de S42 et de S47 sont annulés. Supprimez-les.",
+      "fonctions": [
+        "F24",
+        "F27"
+      ],
+      "reussite": "Les deux cases vidées, idéalement en une fois (Ctrl+clic puis Suppr).",
+      "observer": "Pense-t-elle à sélectionner les deux cases ?"
+    },
+    {
+      "num": 18,
+      "optionnelle": true,
+      "consigne": "Le module accueille aussi les alternants de la promotion S3 A FA. Ajoutez-la.",
+      "fonctions": [
+        "F29",
+        "F31"
+      ],
+      "reussite": "La personne lit l'avertissement (semaines S41 et S42 qui disparaissent) et décide en connaissance de cause.",
+      "observer": "Comprend-elle ce qui arrive aux séances de ces semaines ?"
+    },
+    {
+      "num": 19,
+      "optionnelle": true,
+      "consigne": "Les TP de 1,5 h se font finalement en demi-groupes : il y en a 6 et non 3. Et C. Petit doit apparaître en premier.",
+      "fonctions": [
+        "F33",
+        "F35"
+      ],
+      "reussite": "6 groupes sur le TP 1,5 h ; C. Petit en tête de liste et de grille."
+    },
+    {
+      "num": 20,
+      "optionnelle": true,
+      "consigne": "Vous voulez voir d'un coup d'œil où la salle n'est pas celle prévue, et lire les remarques en entier dans la grille.",
+      "fonctions": [
+        "F38",
+        "F39"
+      ],
+      "reussite": "Option « nom des salles changées » cochée ; colonne Remarques élargie."
+    }
+  ]
+}

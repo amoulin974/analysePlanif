@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Glossaire — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Glossaire</h1>
+    <p class="discret">{{ total }} termes.
+        {% for lettre in parLettre|keys %}<a href="#lettre-{{ lettre }}" class="lettre">{{ lettre }}</a>{% endfor %}
+    </p>
+
+    {% for lettre, entrees in parLettre %}
+        <h2 id="lettre-{{ lettre }}">{{ lettre }}</h2>
+        <dl class="glossaire">
+            {% for e in entrees %}
+                <dt id="{{ e.ancre }}"><a href="#{{ e.ancre }}" class="ancre">{{ e.terme.terme }}</a></dt>
+                <dd class="texte">{{ e.terme.definition|markdown_to_html }}</dd>
+            {% endfor %}
+        </dl>
+    {% endfor %}
+</main>
+{% endblock %}

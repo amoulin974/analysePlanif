@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframes — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Wireframes</h1>
+    <p class="discret">Maquettes cliquables des écrans de la v2, avec des données fictives. Elles servent à valider l'ergonomie avant le développement ; rien n'y est enregistré.</p>
+    <ul>
+        <li><a href="{{ path('wireframe_module') }}"><strong>Écran d'un module</strong></a> — entête et grille sur le même écran, saisie de type tableur, barre de cellule, saisie à plusieurs ; version du 10/12 avec la charte graphique et les corrections des revues (itération 1 ; UC-4, UC-21, UC-34).</li>
+        <li><a href="{{ path('wireframe_test') }}"><strong>Test d'ergonomie de l'écran d'un module</strong></a> — protocole, tâches à donner aux collègues, questionnaire et inventaire de toutes les fonctionnalités, reliées aux actions et cas d'utilisation.</li>
+    </ul>
+</main>
+{% endblock %}

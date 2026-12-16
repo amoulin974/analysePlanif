@@ -1,0 +1,456 @@
+{
+  "$meta": {
+    "nom": "Charte graphique La planif v2 — jetons",
+    "version": "0.1 (10/12/2026, proposition)",
+    "usage": "Chaque jeton donne une variable CSS (champ css) ; ex. color: var(--pl-texte).",
+    "charte_uppa": "Charte UPPA non accessible publiquement (intranet, authentification) : les jetons du groupe « marque » sont PROVISOIRES et à remplacer par les valeurs officielles. Les autres jetons sont fonctionnels et ne dépendent pas de la marque."
+  },
+  "couleur": {
+    "marque": {
+      "nom": "--pl-marque",
+      "valeur": "#14365c",
+      "role": "PROVISOIRE, à confirmer avec la charte UPPA. Barre d'application (fond), avec texte blanc. Jamais pour un statut.",
+      "css": "var(--pl-marque)"
+    },
+    "marque-texte": {
+      "nom": "--pl-marque-texte",
+      "valeur": "#ffffff",
+      "role": "Texte et icônes posés sur la couleur de marque.",
+      "css": "var(--pl-marque-texte)"
+    },
+    "texte": {
+      "nom": "--pl-texte",
+      "valeur": "#1f2933",
+      "role": "Texte principal, nombres de la grille.",
+      "css": "var(--pl-texte)"
+    },
+    "texte-2": {
+      "nom": "--pl-texte-2",
+      "valeur": "#52606d",
+      "role": "Texte secondaire : libellés, aides, dates. Minimum 12 px.",
+      "css": "var(--pl-texte-2)"
+    },
+    "texte-lecture-seule": {
+      "nom": "--pl-texte-lecture-seule",
+      "valeur": "#3e4c59",
+      "role": "Valeurs en lecture seule (sur fond lecture-seule).",
+      "css": "var(--pl-texte-lecture-seule)"
+    },
+    "fond-page": {
+      "nom": "--pl-fond-page",
+      "valeur": "#f6f7f9",
+      "role": "Fond de page derrière les surfaces.",
+      "css": "var(--pl-fond-page)"
+    },
+    "surface": {
+      "nom": "--pl-surface",
+      "valeur": "#ffffff",
+      "role": "Cartes, tableaux, grille.",
+      "css": "var(--pl-surface)"
+    },
+    "fond-entete": {
+      "nom": "--pl-fond-entete",
+      "valeur": "#eef1f5",
+      "role": "En-têtes de tableau et de grille.",
+      "css": "var(--pl-fond-entete)"
+    },
+    "texte-entete": {
+      "nom": "--pl-texte-entete",
+      "valeur": "#334e68",
+      "role": "Texte des en-têtes de tableau.",
+      "css": "var(--pl-texte-entete)"
+    },
+    "fond-calcule": {
+      "nom": "--pl-fond-calcule",
+      "valeur": "#f3f5f8",
+      "role": "Colonnes et lignes calculées (non saisissables).",
+      "css": "var(--pl-fond-calcule)"
+    },
+    "fond-lecture-seule": {
+      "nom": "--pl-fond-lecture-seule",
+      "valeur": "#f3f4f6",
+      "role": "Case ou champ en lecture seule.",
+      "css": "var(--pl-fond-lecture-seule)"
+    },
+    "trait-fin": {
+      "nom": "--pl-trait-fin",
+      "valeur": "#dde2e7",
+      "role": "Traits entre cases (décoratif, non porteur d'information).",
+      "css": "var(--pl-trait-fin)"
+    },
+    "trait-bloc": {
+      "nom": "--pl-trait-bloc",
+      "valeur": "#7b8794",
+      "role": "Séparation des blocs d'enseignants, bordure des champs (≥ 3:1).",
+      "css": "var(--pl-trait-bloc)"
+    },
+    "accent": {
+      "nom": "--pl-accent",
+      "valeur": "#1d4ed8",
+      "role": "Actions principales, liens, anneau de focus, case sélectionnée.",
+      "css": "var(--pl-accent)"
+    },
+    "accent-survol": {
+      "nom": "--pl-accent-survol",
+      "valeur": "#1e40af",
+      "role": "Survol et appui des boutons principaux.",
+      "css": "var(--pl-accent-survol)"
+    },
+    "accent-fond": {
+      "nom": "--pl-accent-fond",
+      "valeur": "#e8efff",
+      "role": "Croix de sélection (ligne et colonne), élément actif.",
+      "css": "var(--pl-accent-fond)"
+    },
+    "succes": {
+      "nom": "--pl-succes",
+      "valeur": "#1b6b31",
+      "role": "Texte et icône ✓ : objectif atteint.",
+      "css": "var(--pl-succes)"
+    },
+    "succes-fond": {
+      "nom": "--pl-succes-fond",
+      "valeur": "#e6f4ea",
+      "role": "Fond de pastille ou de bandeau succès.",
+      "css": "var(--pl-succes-fond)"
+    },
+    "succes-bord": {
+      "nom": "--pl-succes-bord",
+      "valeur": "#4f9a63",
+      "role": "Bordure succès.",
+      "css": "var(--pl-succes-bord)"
+    },
+    "attention": {
+      "nom": "--pl-attention",
+      "valeur": "#7a4b00",
+      "role": "Texte et icône ⚠ : à vérifier (surplus, plafond, multiple de groupes).",
+      "css": "var(--pl-attention)"
+    },
+    "attention-fond": {
+      "nom": "--pl-attention-fond",
+      "valeur": "#fff4d6",
+      "role": "Fond « à vérifier ».",
+      "css": "var(--pl-attention-fond)"
+    },
+    "attention-bord": {
+      "nom": "--pl-attention-bord",
+      "valeur": "#b7791f",
+      "role": "Bordure « à vérifier ».",
+      "css": "var(--pl-attention-bord)"
+    },
+    "bloquant": {
+      "nom": "--pl-bloquant",
+      "valeur": "#a4221a",
+      "role": "Texte et icône ⛔ : bloque l'export, conflit, connexion perdue, action destructrice.",
+      "css": "var(--pl-bloquant)"
+    },
+    "bloquant-fond": {
+      "nom": "--pl-bloquant-fond",
+      "valeur": "#fde8e7",
+      "role": "Fond bloquant.",
+      "css": "var(--pl-bloquant-fond)"
+    },
+    "bloquant-bord": {
+      "nom": "--pl-bloquant-bord",
+      "valeur": "#d0453b",
+      "role": "Bordure bloquant.",
+      "css": "var(--pl-bloquant-bord)"
+    },
+    "info": {
+      "nom": "--pl-info",
+      "valeur": "#1f4e79",
+      "role": "Texte et icône ⓘ : information (modifié depuis l'export, lecture seule).",
+      "css": "var(--pl-info)"
+    },
+    "info-fond": {
+      "nom": "--pl-info-fond",
+      "valeur": "#eaf2fb",
+      "role": "Fond information.",
+      "css": "var(--pl-info-fond)"
+    },
+    "info-bord": {
+      "nom": "--pl-info-bord",
+      "valeur": "#7fa6d1",
+      "role": "Bordure information.",
+      "css": "var(--pl-info-bord)"
+    },
+    "annee-defaut": {
+      "nom": "--pl-annee-defaut",
+      "valeur": "#ffffff",
+      "role": "Fond du bandeau d'année quand on travaille sur l'année par défaut (règle du 10/12/2026).",
+      "css": "var(--pl-annee-defaut)"
+    },
+    "annee-autre": {
+      "nom": "--pl-annee-autre",
+      "valeur": "#6b21a8",
+      "role": "Bandeau d'année pour toute autre année, texte blanc, toujours avec une phrase explicite.",
+      "css": "var(--pl-annee-autre)"
+    },
+    "annee-autre-fond": {
+      "nom": "--pl-annee-autre-fond",
+      "valeur": "#f5edfc",
+      "role": "Liseré ou fond léger de rappel « autre année ».",
+      "css": "var(--pl-annee-autre-fond)"
+    },
+    "presence-1": {
+      "nom": "--pl-presence-1",
+      "valeur": "#0f766e",
+      "role": "Présence : 1re personne (sarcelle).",
+      "css": "var(--pl-presence-1)"
+    },
+    "presence-2": {
+      "nom": "--pl-presence-2",
+      "valeur": "#4338ca",
+      "role": "Présence : 2e personne (indigo).",
+      "css": "var(--pl-presence-2)"
+    },
+    "presence-3": {
+      "nom": "--pl-presence-3",
+      "valeur": "#be185d",
+      "role": "Présence : 3e personne (framboise).",
+      "css": "var(--pl-presence-3)"
+    },
+    "presence-4": {
+      "nom": "--pl-presence-4",
+      "valeur": "#4d7c0f",
+      "role": "Présence : 4e personne (olive).",
+      "css": "var(--pl-presence-4)"
+    },
+    "presence-5": {
+      "nom": "--pl-presence-5",
+      "valeur": "#475569",
+      "role": "Présence : 5e personne et suivantes (ardoise), avec initiales.",
+      "css": "var(--pl-presence-5)"
+    }
+  },
+  "police": {
+    "famille-texte": {
+      "nom": "--pl-police-famille-texte",
+      "valeur": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif",
+      "role": "Toute l'interface. Police de la charte UPPA à évaluer (licence web, chiffres tabulaires).",
+      "css": "var(--pl-police-famille-texte)"
+    },
+    "famille-code": {
+      "nom": "--pl-police-famille-code",
+      "valeur": "ui-monospace, \"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace",
+      "role": "Codes Apogée, identifiants.",
+      "css": "var(--pl-police-famille-code)"
+    },
+    "chiffres": {
+      "nom": "--pl-police-chiffres",
+      "valeur": "tabular-nums",
+      "role": "font-variant-numeric de la grille, des totaux et des tableaux.",
+      "css": "var(--pl-police-chiffres)"
+    },
+    "taille-xs": {
+      "nom": "--pl-police-taille-xs",
+      "valeur": "12px",
+      "role": "Minimum absolu : aides, marqueurs, étiquettes de présence.",
+      "css": "var(--pl-police-taille-xs)"
+    },
+    "taille-s": {
+      "nom": "--pl-police-taille-s",
+      "valeur": "13px",
+      "role": "Tableaux, libellés, en-têtes de grille.",
+      "css": "var(--pl-police-taille-s)"
+    },
+    "taille-m": {
+      "nom": "--pl-police-taille-m",
+      "valeur": "14px",
+      "role": "Texte courant, nombres de la grille.",
+      "css": "var(--pl-police-taille-m)"
+    },
+    "taille-l": {
+      "nom": "--pl-police-taille-l",
+      "valeur": "16px",
+      "role": "Titres de section.",
+      "css": "var(--pl-police-taille-l)"
+    },
+    "taille-xl": {
+      "nom": "--pl-police-taille-xl",
+      "valeur": "20px",
+      "role": "Titre de l'écran (nom du module).",
+      "css": "var(--pl-police-taille-xl)"
+    },
+    "interligne": {
+      "nom": "--pl-police-interligne",
+      "valeur": "1.4",
+      "role": "Interligne par défaut.",
+      "css": "var(--pl-police-interligne)"
+    },
+    "graisse-normale": {
+      "nom": "--pl-police-graisse-normale",
+      "valeur": "400",
+      "role": "Texte.",
+      "css": "var(--pl-police-graisse-normale)"
+    },
+    "graisse-moyenne": {
+      "nom": "--pl-police-graisse-moyenne",
+      "valeur": "600",
+      "role": "En-têtes, libellés de pastilles, totaux.",
+      "css": "var(--pl-police-graisse-moyenne)"
+    },
+    "graisse-forte": {
+      "nom": "--pl-police-graisse-forte",
+      "valeur": "700",
+      "role": "Titres, valeur en alerte.",
+      "css": "var(--pl-police-graisse-forte)"
+    }
+  },
+  "espace": {
+    "1": {
+      "nom": "--pl-espace-1",
+      "valeur": "4px",
+      "role": "Écart minimal (icône-texte).",
+      "css": "var(--pl-espace-1)"
+    },
+    "2": {
+      "nom": "--pl-espace-2",
+      "valeur": "8px",
+      "role": "Écart entre éléments d'un groupe.",
+      "css": "var(--pl-espace-2)"
+    },
+    "3": {
+      "nom": "--pl-espace-3",
+      "valeur": "12px",
+      "role": "Marge interne des pastilles et bandeaux.",
+      "css": "var(--pl-espace-3)"
+    },
+    "4": {
+      "nom": "--pl-espace-4",
+      "valeur": "16px",
+      "role": "Écart entre groupes.",
+      "css": "var(--pl-espace-4)"
+    },
+    "5": {
+      "nom": "--pl-espace-5",
+      "valeur": "24px",
+      "role": "Marge de page.",
+      "css": "var(--pl-espace-5)"
+    },
+    "6": {
+      "nom": "--pl-espace-6",
+      "valeur": "32px",
+      "role": "Écart entre sections.",
+      "css": "var(--pl-espace-6)"
+    }
+  },
+  "grille": {
+    "ligne-compacte": {
+      "nom": "--pl-grille-ligne-compacte",
+      "valeur": "28px",
+      "role": "Hauteur de ligne de la grille, densité compacte.",
+      "css": "var(--pl-grille-ligne-compacte)"
+    },
+    "ligne-confort": {
+      "nom": "--pl-grille-ligne-confort",
+      "valeur": "34px",
+      "role": "Hauteur de ligne, densité confortable.",
+      "css": "var(--pl-grille-ligne-confort)"
+    },
+    "colonne-saisie-min": {
+      "nom": "--pl-grille-colonne-saisie-min",
+      "valeur": "44px",
+      "role": "Largeur minimale d'une colonne de saisie.",
+      "css": "var(--pl-grille-colonne-saisie-min)"
+    },
+    "colonne-saisie-max": {
+      "nom": "--pl-grille-colonne-saisie-max",
+      "valeur": "56px",
+      "role": "Largeur maximale d'une colonne de saisie.",
+      "css": "var(--pl-grille-colonne-saisie-max)"
+    },
+    "colonne-semaine": {
+      "nom": "--pl-grille-colonne-semaine",
+      "valeur": "96px",
+      "role": "Colonne Semaine figée à gauche.",
+      "css": "var(--pl-grille-colonne-semaine)"
+    },
+    "colonne-remarque": {
+      "nom": "--pl-grille-colonne-remarque",
+      "valeur": "140px",
+      "role": "Colonne de remarques unique, tronquée.",
+      "css": "var(--pl-grille-colonne-remarque)"
+    },
+    "trait-bloc-epaisseur": {
+      "nom": "--pl-grille-trait-bloc-epaisseur",
+      "valeur": "2px",
+      "role": "Séparation entre blocs d'enseignants.",
+      "css": "var(--pl-grille-trait-bloc-epaisseur)"
+    },
+    "cible-min": {
+      "nom": "--pl-grille-cible-min",
+      "valeur": "24px",
+      "role": "Taille minimale d'une cible cliquable (WCAG 2.2, 2.5.8).",
+      "css": "var(--pl-grille-cible-min)"
+    }
+  },
+  "rayon": {
+    "s": {
+      "nom": "--pl-rayon-s",
+      "valeur": "4px",
+      "role": "Champs, boutons, cases de la barre de cellule.",
+      "css": "var(--pl-rayon-s)"
+    },
+    "m": {
+      "nom": "--pl-rayon-m",
+      "valeur": "8px",
+      "role": "Cartes, bandeaux, fenêtres.",
+      "css": "var(--pl-rayon-m)"
+    },
+    "pastille": {
+      "nom": "--pl-rayon-pastille",
+      "valeur": "999px",
+      "role": "Pastilles d'état et avatars.",
+      "css": "var(--pl-rayon-pastille)"
+    },
+    "case": {
+      "nom": "--pl-rayon-case",
+      "valeur": "0",
+      "role": "Cases de la grille (aucun arrondi).",
+      "css": "var(--pl-rayon-case)"
+    }
+  },
+  "ombre": {
+    "aucune": {
+      "nom": "--pl-ombre-aucune",
+      "valeur": "none",
+      "role": "Par défaut : surfaces à plat, séparées par des traits.",
+      "css": "var(--pl-ombre-aucune)"
+    },
+    "flottant": {
+      "nom": "--pl-ombre-flottant",
+      "valeur": "0 6px 18px rgba(15, 23, 42, 0.14)",
+      "role": "Menus, fenêtres ancrées, barre collante détachée.",
+      "css": "var(--pl-ombre-flottant)"
+    },
+    "colonne-figee": {
+      "nom": "--pl-ombre-colonne-figee",
+      "valeur": "2px 0 0 rgba(15, 23, 42, 0.08)",
+      "role": "Bord de la colonne Semaine figée pendant le défilement.",
+      "css": "var(--pl-ombre-colonne-figee)"
+    }
+  },
+  "focus": {
+    "anneau": {
+      "nom": "--pl-focus-anneau",
+      "valeur": "0 0 0 2px #ffffff, 0 0 0 4px #1d4ed8",
+      "role": "Anneau de focus visible (box-shadow), y compris sur fond coloré.",
+      "css": "var(--pl-focus-anneau)"
+    }
+  },
+  "duree": {
+    "eclair": {
+      "nom": "--pl-duree-eclair",
+      "valeur": "1000ms",
+      "role": "Mise en évidence d'une case modifiée par quelqu'un d'autre (désactivée si prefers-reduced-motion).",
+      "css": "var(--pl-duree-eclair)"
+    },
+    "transition": {
+      "nom": "--pl-duree-transition",
+      "valeur": "120ms",
+      "role": "Survols et changements d'état.",
+      "css": "var(--pl-duree-transition)"
+    }
+  }
+}

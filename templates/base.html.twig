@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}La planif v2 — analyse{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+        <link rel="stylesheet" href="{{ app.request.basePath }}/css/app.css">
+        {% block stylesheets %}{% endblock %}
+    </head>
+    <body>
+        <nav class="barre">
+            <a href="{{ path('accueil') }}" class="marque">La planif v2 — analyse</a>
+            <a href="{{ path('accueil') }}">Story map</a>
+            <a href="{{ path('cadre') }}">Cadre du produit</a>
+            <a href="{{ path('roles') }}">Droits et rôles</a>
+            <a href="{{ path('cas_liste') }}">Cas d'utilisation</a>
+            <a href="{{ path('exigences') }}">Exigences</a>
+            <a href="{{ path('wireframes') }}">Wireframes</a>
+            <a href="{{ path('charte') }}">Charte</a>
+            <a href="{{ path('questions') }}">Questions</a>
+            <a href="{{ path('glossaire') }}">Glossaire</a>
+        </nav>
+        {% block body %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

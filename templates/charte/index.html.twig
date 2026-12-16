@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Charte graphique — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page page-charte">
+    <p class="discret">
+        Fichiers : <a href="{{ app.request.basePath }}/charte/charte-planif.tokens.json">jetons (JSON)</a> ·
+        <a href="{{ app.request.basePath }}/charte/charte-planif.css">variables CSS</a> ·
+        <a href="{{ app.request.basePath }}/charte/demo.html">page de démonstration</a>
+    </p>
+
+    <details class="palette" open>
+        <summary><strong>Palette</strong> <span class="discret">— {{ couleurs|length }} couleurs, tirées des jetons</span></summary>
+        <div class="nuancier">
+            {% for c in couleurs %}
+                <figure title="{{ c.role }}">
+                    <span class="echantillon" style="background: {{ c.valeur }}"></span>
+                    <figcaption><strong>{{ c.cle }}</strong><br><code>{{ c.valeur }}</code></figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </details>
+
+    <div class="texte charte-texte">{{ contenu|raw }}</div>
+</main>
+{% endblock %}

@@ -1,0 +1,9 @@
+# Hébergement Apache où le site est déposé tel quel dans un dossier (ex. www/analyse) :
+# toutes les requêtes passent par public/. Le reste du projet (src, data, .env, vendor…) n'est jamais servi.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
