@@ -276,3 +276,37 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-confort .pm-nomsalle.defaut { font-weight: 400; color: var(--pl-texte-2); }
 .pm-toast[hidden] { display: none; }
 .pm-confort .pm-autre::after { bottom: auto; top: 1px; }
+
+/* Détail rattaché à la grille (avis de l'ergonome, 16/12/2026) : même largeur que la grille, dans son cadre,
+   hauteur fixe (la grille ne saute plus), fond de la sélection, pointe au-dessus de la colonne active ; l'aide clavier passe dans un panneau */
+.pm-ecran > .pm-boite { background: transparent; border: 0; border-radius: 0; }
+.pm-grille { border: 1px solid var(--pl-trait-bloc); background: var(--pl-surface); }
+.pm-cellule { margin: 8px auto 0; box-sizing: border-box; max-width: 100%; min-height: 136px; padding: 6px 12px 8px; background: var(--pl-accent-fond); border: 1px solid var(--pl-trait-bloc); border-bottom: 0; border-left-width: 1px; border-radius: var(--pl-rayon-m) var(--pl-rayon-m) 0 0; align-content: start; }
+.pm-cellule.pm-fermee { min-height: 0; }
+.pm-cel-tete { display: flex; align-items: center; gap: 8px 12px; min-height: 30px; flex-wrap: wrap; }
+.pm-cel-tete .pm-cel-pos { min-width: 0; font-size: 15px; }
+.pm-cel-indice { margin-left: auto; font-size: 12px; color: var(--pl-texte-2); }
+.pm-cel-fermer { position: static; font-size: 18px; }
+.pm-cellule { padding-right: 12px; }
+.pm-cel-type { font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: var(--pl-rayon-pastille); border: 1px solid var(--pl-trait-bloc); background: #dfe7f1; color: var(--pl-texte); }
+.pm-cel-type[data-type="CM"] { background: #dbeafe; }
+.pm-cel-type[data-type="TD"] { background: #dcfce7; }
+.pm-cel-type[data-type="TP"] { background: #ffedd5; }
+.pm-cel-type[data-type="Contrôle"] { background: #f3e8ff; }
+.pm-pointe { position: absolute; bottom: -1px; width: 0; height: 0; margin-left: -9px; border: 9px solid transparent; border-bottom-color: var(--pl-accent); border-top: 0; pointer-events: none; z-index: 2; }
+.pm-cellule.pm-fermee .pm-pointe { display: none; }
+.pm-cellule.pm-fermee .pm-cel-indice { display: none; }
+.pm-aide-panneau { position: absolute; right: 12px; top: 100%; margin-top: 4px; width: min(560px, 92vw); max-height: 70vh; overflow: auto; background: var(--pl-surface); border: 1px solid var(--pl-trait-bloc); border-radius: var(--pl-rayon-m); box-shadow: var(--pl-ombre-flottant); padding: 6px 14px 12px; z-index: 45; }
+.pm-aide-panneau[hidden] { display: none; }
+.pm-aide-tete { display: flex; align-items: center; justify-content: space-between; }
+.pm-aide-tete h2 { font-size: 15px; margin: 6px 0; }
+.pm-aide-panneau table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.pm-aide-panneau th { text-align: left; font-weight: 600; padding: 5px 12px 5px 0; white-space: nowrap; vertical-align: top; }
+.pm-aide-panneau td { padding: 5px 0; color: var(--pl-texte); }
+.pm-aide-panneau tr + tr > * { border-top: 1px solid var(--pl-trait-fin); }
+.pm-barre-l1 #aide-btn kbd { background: transparent; border-color: var(--pl-trait-bloc); }
+.pm-cel-l2 { align-items: center; }
+.pm-cel-l2 .pm-champ-large { grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; }
+.pm-cel-l2 .pm-champ-large textarea { min-height: 38px; }
+.pm-cel-l2 .pm-champ-large .pm-ref { display: none; }
+.pm.pm-refs .pm-cel-l2 .pm-champ-large .pm-ref { display: inline; }

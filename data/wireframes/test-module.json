@@ -230,6 +230,14 @@
           "refs": [
             "3.5.7"
           ]
+        },
+        {
+          "id": "F46",
+          "nom": "Trouver les raccourcis clavier",
+          "comment": "Bouton « Raccourcis » de la barre du module, ou touche « ? » ; affichés d'office à la première visite.",
+          "refs": [
+            "UC-4"
+          ]
         }
       ]
     },

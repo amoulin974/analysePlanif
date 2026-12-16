@@ -26,6 +26,7 @@
                     <span class="pm-avatar" style="background: var(--pl-presence-1)" title="Vous">VS</span>
                     <span class="pm-avatar" style="background: var(--pl-presence-2)" title="Bertrand Martin">BM</span>
                 </span>
+                <button type="button" class="pm-btn" id="aide-btn" aria-controls="aide-panneau" aria-expanded="false" title="Raccourcis clavier (touche ?)">Raccourcis <kbd>?</kbd></button>
                 <button type="button" class="pm-btn" id="voir-salles" aria-pressed="false" title="Écrire la salle de chaque séance dans sa case : salle par défaut en gris, salle changée en gras">Salles</button>
                 <button type="button" class="pm-btn" id="grille-seule" aria-pressed="false" title="Masquer le menu du site, l'entête et le détail pour donner toute la hauteur à la grille">Grille seule</button>
                 <button type="button" class="pm-btn" disabled title="Panneau prévu dans une itération ultérieure">Historique <span class="pm-ref">3.5.9</span></button>
@@ -36,6 +37,24 @@
                 <span class="pm-compteurs" id="compteurs"></span>
             </div>
             <div class="pm-alertes" id="alertes" hidden></div>
+            <div class="pm-aide-panneau" id="aide-panneau" role="dialog" aria-labelledby="aide-titre" hidden>
+                <div class="pm-aide-tete"><h2 id="aide-titre">Raccourcis clavier</h2><button type="button" class="pm-btn pm-petit pm-leger" id="aide-fermer" aria-label="Fermer les raccourcis">×</button></div>
+                <table>
+                    <tr><th scope="row"><kbd>flèches</kbd></th><td>se déplacer d'une case</td></tr>
+                    <tr><th scope="row">taper un nombre</th><td>remplace la valeur de la case ; la virgule est acceptée (1,5)</td></tr>
+                    <tr><th scope="row"><kbd>Entrée</kbd> · <kbd>Tab</kbd></th><td>valide et descend · valide et passe à droite</td></tr>
+                    <tr><th scope="row"><kbd>Échap</kbd></th><td>annule la saisie en cours, ou la sélection</td></tr>
+                    <tr><th scope="row"><kbd>Suppr</kbd></th><td>vide la case ou la sélection</td></tr>
+                    <tr><th scope="row"><kbd>F2</kbd></th><td>modifie sans effacer</td></tr>
+                    <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Z</kbd></th><td>annule votre dernière saisie</td></tr>
+                    <tr><th scope="row"><kbd>Alt</kbd>+<kbd>Entrée</kbd> · double-clic</th><td>aller dans le détail · afficher le détail (salle, évaluation)</td></tr>
+                    <tr><th scope="row"><kbd>Maj</kbd>+flèches · <kbd>Maj</kbd>+clic</th><td>sélectionner une plage de cases</td></tr>
+                    <tr><th scope="row"><kbd>Ctrl</kbd>+clic</th><td>ajouter ou retirer des cases, colonnes ou semaines non adjacentes</td></tr>
+                    <tr><th scope="row">clic sur un en-tête</th><td>toute la colonne, tous les types d'un enseignant, toute la semaine</td></tr>
+                    <tr><th scope="row">colonne Remarques</th><td>remarques et ordre entre les types de la semaine (<kbd>Maj</kbd> ou <kbd>Ctrl</kbd>+clic pour plusieurs semaines)</td></tr>
+                    <tr><th scope="row"><kbd>?</kbd></th><td>ouvrir ou fermer cette aide</td></tr>
+                </table>
+            </div>
         </header>
         <div class="pm-bandeau info" id="b-lecture" hidden></div>
         <div class="pm-bandeau bloquant" id="b-coupe" hidden></div>
@@ -103,22 +122,26 @@
 
     {# détail : celui de la case ou des cases sélectionnées, ou celui de la semaine quand on est dans la colonne Remarques #}
     <section class="pm-cellule" id="cellule" aria-label="Détail de la case active">
-        <button type="button" class="pm-btn pm-petit pm-leger pm-cel-fermer" id="cel-fermer" aria-label="Fermer le détail de la case" title="Fermer le détail (la grille gagne de la hauteur)">×</button>
-        <div class="pm-cel-l1">
+        <span class="pm-pointe" id="cel-pointe" aria-hidden="true"></span>
+        <div class="pm-cel-tete">
+            <span class="pm-cel-type" id="cel-type" hidden></span>
             <strong class="pm-cel-pos" id="cel-pos"></strong>
+            <span class="pm-cel-indice" id="cel-indice"></span>
+            <button type="button" class="pm-btn pm-petit" id="cel-ouvrir" hidden>Afficher le détail <kbd>Alt</kbd>+<kbd>Entrée</kbd></button>
+            <button type="button" class="pm-btn pm-petit pm-leger pm-cel-fermer" id="cel-fermer" aria-label="Fermer le détail" title="Fermer le détail (la grille gagne de la hauteur)">×</button>
+        </div>
+        <div class="pm-cel-l1">
             <span class="pm-cel-groupe" id="cel-case">
                 <label>Salle <span class="pm-ref">3.5.2</span> <select id="cel-salle"></select></label>
                 <label><input type="checkbox" id="cel-eval"> Évaluation pendant la séance <span class="pm-ref">3.5.8</span></label>
             </span>
             <fieldset class="pm-ordre" id="cel-ordre" hidden><legend>Ordre dans la semaine <span class="pm-ref">3.5.4</span></legend></fieldset>
             <span class="pm-msg" id="cel-msg" role="status"></span>
-            <button type="button" class="pm-btn pm-petit" id="cel-ouvrir" hidden>Afficher le détail <kbd>Alt</kbd>+<kbd>Entrée</kbd></button>
         </div>
         <div class="pm-cel-l2" id="cel-semaine" hidden>
             <label class="pm-champ-large">Remarque de planification <span class="pm-ref">3.5.5</span><textarea id="rem-plan" rows="2"></textarea></label>
             <label class="pm-champ-large">Remarque pédagogique <span class="pm-ref">3.5.6</span><textarea id="rem-peda" rows="2"></textarea></label>
         </div>
-        <p class="pm-aide" id="aide"></p>
     </section>
 
     <div class="pm-boite" id="boite">
@@ -149,6 +172,7 @@
             </select></label>
         <label><input type="checkbox" id="s-annee"> Autre année que l'année par défaut</label>
         <label><input type="checkbox" id="s-coupe"> Couper la connexion</label>
+        <button type="button" class="pm-btn" id="s-gros" title="8 enseignants, de début septembre à fin janvier">Gros module</button>
         <label><input type="checkbox" id="s-refs"> Afficher les références de l'analyse</label>
         <button type="button" class="pm-btn" id="s-reinit" title="Entre deux participants d'un test : détail ouvert, pas de grille seule, colonne Remarques à sa largeur d'origine, données d'origine">Réinitialiser l'affichage</button>
     </section>
@@ -587,6 +611,16 @@
         const td = grille.querySelector(`td[data-cle="${autre.cle}"]`);
         if (td) { td.classList.add('pm-autre'); td.dataset.nom = 'BM'; td.title = `${autre.nom} travaille sur cette case`; }
     }
+    // petite pointe sous le détail, au-dessus de la colonne active : relie la case à son détail
+    function placerPointe() {
+        const p = $('cel-pointe'), el = elementActif();
+        if (!el || $('cellule').classList.contains('pm-fermee')) { p.hidden = true; return; }
+        const rc = $('cellule').getBoundingClientRect(), rt = el.closest('td').getBoundingClientRect();
+        const x = rt.left + rt.width / 2 - rc.left;
+        p.hidden = x < 8 || x > rc.width - 8;
+        p.style.left = x + 'px';
+    }
+    $('boite').addEventListener('scroll', placerPointe, {passive: true});
     function croix(el) {
         grille.querySelectorAll('.pm-croix').forEach((x) => x.classList.remove('pm-croix'));
         el.closest('tr').classList.add('pm-croix');
@@ -887,7 +921,7 @@
         if (!el.matches('.pm-saisie')) { ancre = null; fixes.clear(); } else { ancreSem = null; semFixes.clear(); }
         el.dataset.mode = '';
         if (el.matches('.pm-saisie')) el.select();
-        croix(el); marquerSelection(); majCellule();
+        croix(el); marquerSelection(); majCellule(); placerPointe();
     });
     grille.addEventListener('focusout', (e) => {
         const el = e.target;
@@ -959,6 +993,7 @@
                 if (!mode) { e.preventDefault(); el.value = ''; valider(el); el.select(); }
                 return;
         }
+        if (e.key === '?' && !mode) { e.preventDefault(); basculerAide(); return; }
         if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
             if (!estCase) { e.preventDefault(); return; }
             if (el.readOnly) { e.preventDefault(); message(esc(lectureSeuleTexte()), 'info'); return; }
@@ -992,6 +1027,9 @@
     }
     function basculerDetail(ouvert) {
         stable(() => $('cellule').classList.toggle('pm-fermee', !ouvert));
+        mesurer();
+        if (ouvert) elementActif()?.closest('td')?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+        placerPointe();
         $('cel-ouvrir').hidden = ouvert; $('cel-fermer').hidden = !ouvert;
         try { localStorage.setItem('planif-detail-ferme', ouvert ? '' : '1'); } catch (e) { /* stockage indisponible */ }
     }
@@ -1017,6 +1055,13 @@
         $('cel-ordre').hidden = !modeSemaine;
         $('cel-semaine').hidden = !modeSemaine || plusieursSem; // les remarques se saisissent semaine par semaine
         $('cellule').setAttribute('aria-label', modeSemaine ? 'Détail de la semaine' : 'Détail de la case active');
+        // pastille du type de séance, comme dans l'en-tête de colonne (une seule case)
+        const tUnique = cles.length === 1 ? typeDe(Number(cles[0].split('|')[2])) : null;
+        $('cel-type').hidden = !tUnique;
+        if (tUnique) { $('cel-type').dataset.type = tUnique.type; $('cel-type').textContent = libType(tUnique); }
+        $('cel-indice').innerHTML = ro()
+            ? esc(lectureSeuleTexte())
+            : '<kbd>Alt</kbd>+<kbd>Entrée</kbd> venir ici · <kbd>Échap</kbd> revenir à la grille';
         if (!actif) {
             $('cel-pos').textContent = 'Aucune case sélectionnée';
         } else if (plusieursSem) {
@@ -1033,7 +1078,7 @@
             const salleCommune = salles.length === 1 ? salles[0] : null;
             $('cel-pos').textContent = cles.length > 1
                 ? `${cles.length} cases sélectionnées · ${pluriel(pleines.reduce((a, c) => a + v[c], 0), 'séance', 'séances')}`
-                : position(cles[0]);
+                : (() => { const [ss, ee] = cles[0].split('|'); const e = ensDe(Number(ee)); return `${ss} · ${e ? (e.id === SANS ? 'Sans enseignant' : e.nom) : '?'}`; })();
             $('cel-salle').innerHTML = (salleCommune === null ? '<option value="__plusieurs" selected disabled>plusieurs salles</option>' : '')
                 + `<option value="" ${salleCommune === '' ? 'selected' : ''}>${defauts.length === 1 ? 'par défaut : ' + esc(defauts[0]) : 'par défaut de chaque colonne'}</option>`
                 + SALLES.filter((x) => !(defauts.length === 1 && x === defauts[0])).map((x) => `<option ${x === salleCommune ? 'selected' : ''}>${x}</option>`).join('');
@@ -1065,9 +1110,6 @@
             $(id).value = s ? remarques[s]?.[champ] ?? '' : '';
             $(id).readOnly = ro();
         }
-        $('aide').innerHTML = ro()
-            ? `${esc(lectureSeuleTexte())} Les flèches parcourent la grille.`
-            : 'Clavier : <kbd>flèches</kbd> se déplacer · taper remplace la valeur · <kbd>Entrée</kbd> valide et descend · <kbd>Échap</kbd> annule · <kbd>Suppr</kbd> vide · <kbd>F2</kbd> modifier sans effacer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule votre dernière saisie · <kbd>Alt</kbd>+<kbd>Entrée</kbd> aller dans le détail. Plusieurs cases : <kbd>Maj</kbd>+flèches ou <kbd>Maj</kbd>+clic, ou clic sur un en-tête de colonne, un enseignant ou une semaine ; <kbd>Ctrl</kbd>+clic ajoute ou retire des colonnes, semaines ou cases non adjacentes. Remarques et ordre dans la semaine : colonne Remarques (<kbd>Maj</kbd> ou <kbd>Ctrl</kbd>+clic pour plusieurs semaines).';
     }
     function retourGrille(e) { if (e.key === 'Escape') { e.preventDefault(); elementActif()?.focus(); } }
     function appliquer(champ, valeur, libelle) {
@@ -1170,11 +1212,72 @@
     $('voir-salles').addEventListener('click', () => voirSalles(!pm.classList.contains('pm-confort')));
     try { if (localStorage.getItem('planif-salles')) voirSalles(true); } catch (e) { /* stockage indisponible */ }
 
+    // ---------- raccourcis clavier : panneau ouvert par le bouton ou la touche ?, affiché d'office à la première visite ----------
+    let ouvreurAide = null;
+    function basculerAide(ouvrir) {
+        const p = $('aide-panneau'), oui = ouvrir ?? p.hidden;
+        if (oui) ouvreurAide = document.activeElement;
+        p.hidden = !oui;
+        $('aide-btn').setAttribute('aria-expanded', oui ? 'true' : 'false');
+        if (oui) $('aide-fermer').focus();
+        else (ouvreurAide && document.contains(ouvreurAide) ? ouvreurAide : elementActif())?.focus();
+    }
+    $('aide-btn').addEventListener('click', () => basculerAide());
+    $('aide-fermer').addEventListener('click', () => basculerAide(false));
+    $('aide-panneau').addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); basculerAide(false); } });
+    // le panneau n'est pas modal : Échap le ferme d'où que l'on soit, un clic dans la grille aussi
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('aide-panneau').hidden && !$('aide-panneau').contains(e.target)) { $('aide-panneau').hidden = true; $('aide-btn').setAttribute('aria-expanded', 'false'); } });
+    grille.addEventListener('mousedown', () => { if (!$('aide-panneau').hidden) { $('aide-panneau').hidden = true; $('aide-btn').setAttribute('aria-expanded', 'false'); } }, true);
+    try { if (!localStorage.getItem('planif-aide-vue')) { localStorage.setItem('planif-aide-vue', '1'); $('aide-panneau').hidden = false; $('aide-btn').setAttribute('aria-expanded', 'true'); } } catch (e) { /* stockage indisponible */ }
+
+    // ---------- simulation : gros module (8 enseignants, de début septembre à fin janvier) ----------
+    $('s-gros').addEventListener('click', () => {
+        if (pm.classList.contains('pm-gros')) { location.reload(); return; }
+        pm.classList.add('pm-gros');
+        $('s-gros').textContent = "Revenir au module d'exemple";
+        const lundi = new Date(2025, 8, 1), cal = [], fin = new Date(2026, 0, 31);
+        const vacances = {44: 'Vacances de la Toussaint', 52: 'Vacances de Noël', 1: 'Vacances de Noël'};
+        const notes = {46: '11/11 férié', 3: 'Semaine d\'examens'};
+        for (let d = new Date(lundi); d <= fin; d.setDate(d.getDate() + 7)) {
+            const j = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); j.setUTCDate(j.getUTCDate() + 4 - (j.getUTCDay() || 7));
+            const n = Math.ceil(((j - Date.UTC(j.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
+            cal.push(['S' + n, String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'), notes[n] || null, vacances[n] || undefined]);
+        }
+        calendrier.splice(0, calendrier.length, ...cal);
+        Object.keys(autresModules).forEach((k) => delete autresModules[k]);
+        Object.keys(remarques).forEach((k) => delete remarques[k]);
+        Object.keys(ordre).forEach((k) => delete ordre[k]);
+        const noms = [['A. Durand', 'Alexandra Durand-Etcheverry', [1, 2]], ['B. Martin', 'Bertrand Martin', [2, 3]], ['C. Petit', 'Camille Petit-Larralde', [3, 4]], ['D. Leroy', 'Denis Leroy', [2, 3]],
+            ['E. Moreau', 'Elodie Moreau', [1, 2, 4]], ['F. Garnier', 'Fabien Garnier', [3, 4]], ['G. Roux', 'Gaëlle Roux', [2, 3]], ['H. Fournier', 'Hugo Fournier', [2, 4]]];
+        enseignants = noms.map(([nom, complet, t], i) => ({id: i + 1, nom, complet, t: new Set(t)}));
+        enseignants.push({id: SANS, nom: 'Sans enseignant', complet: 'Sans enseignant (autonomie)', t: new Set([4])});
+        autresEnseignants = ['I. Lambert', 'J. Bonnet'];
+        nId = 20; v = {}; details = {}; journal.length = 0; dernieres = [];
+        const trav = cal.filter((c) => !c[3]).map((c) => c[0]);
+        trav.forEach((s, i) => {
+            autresModules[s] = 18 + ((i * 7) % 9);
+            enseignants.forEach((e, n) => e.t.forEach((t) => {
+                const x = (i * 3 + n * 5 + t * 7) % 11;
+                if (t === 1 && i < 8 && n % 4 === 0) v[k(s, e.id, t)] = 1;
+                else if (t === 2 && x < 7) v[k(s, e.id, t)] = 1 + (x % 2);
+                else if (t === 3 && i > 1 && i < trav.length - 2 && x < 6) v[k(s, e.id, t)] = 3;
+                else if (t === 4 && x < 3) v[k(s, e.id, t)] = 3;
+            }));
+        });
+        remarques[trav[0]] = {plan: 'Rentrée : CM en premier', peda: ''};
+        remarques[trav[6]] = {plan: '', peda: 'Début du projet'};
+        actif = null; autre.cle = k(trav[3], 2, 3);
+        tout();
+        toast(`Gros module : ${enseignants.length - 1} enseignants, ${trav.length} semaines de cours.`);
+    });
+
     // ---------- mise en page : hauteurs des zones collantes ----------
     function mesurer() {
         // la grille va jusqu'en bas de la fenêtre ; ce qui suit (légende, simulation) vient en dessous, sans la recouvrir
         const haut = $('boite').getBoundingClientRect().top + window.scrollY;
         pm.style.setProperty('--pm-haut-boite', Math.max(240, window.innerHeight - haut - 8) + 'px');
+        const cel = $('cellule'), largeur = Math.min(grille.offsetWidth, $('boite').clientWidth);
+        if (largeur > 0) cel.style.width = largeur + 'px';
         const th = grille.tHead;
         if (th) { grille.style.setProperty('--pm-h1', th.rows[0].getBoundingClientRect().height + 'px'); $('boite').style.setProperty('--pm-haut-thead', th.getBoundingClientRect().height + 'px'); }
     }
@@ -1185,6 +1288,7 @@
     function largeurRem(px, garder) {
         const l = Math.max(120, Math.min(480, Math.round(px)));
         pm.style.setProperty('--pm-rem-largeur', l + 'px');
+        requestAnimationFrame(() => { mesurer(); placerPointe(); });
         if (garder) memo('planif-largeur-remarques', String(l));
         return l;
     }
@@ -1220,7 +1324,7 @@
         mesurer();
     }
     $('s-reinit').addEventListener('click', () => {
-        ['planif-detail-ferme', 'planif-largeur-remarques', 'planif-grille-seule', 'planif-detail-avant-seule', 'planif-salles'].forEach((x) => { try { localStorage.removeItem(x); } catch (e) { /* stockage indisponible */ } });
+        ['planif-detail-ferme', 'planif-largeur-remarques', 'planif-grille-seule', 'planif-detail-avant-seule', 'planif-salles', 'planif-aide-vue'].forEach((x) => { try { localStorage.removeItem(x); } catch (e) { /* stockage indisponible */ } });
         location.reload();
     });
     $('grille-seule').addEventListener('click', () => grilleSeule(!pm.classList.contains('pm-seule')));
