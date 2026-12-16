@@ -26,6 +26,7 @@
                     <span class="pm-avatar" style="background: var(--pl-presence-1)" title="Vous">VS</span>
                     <span class="pm-avatar" style="background: var(--pl-presence-2)" title="Bertrand Martin">BM</span>
                 </span>
+                <button type="button" class="pm-btn" id="voir-salles" aria-pressed="false" title="Écrire la salle de chaque séance dans sa case : salle par défaut en gris, salle changée en gras">Salles</button>
                 <button type="button" class="pm-btn" id="grille-seule" aria-pressed="false" title="Masquer le menu du site, l'entête et le détail pour donner toute la hauteur à la grille">Grille seule</button>
                 <button type="button" class="pm-btn" disabled title="Panneau prévu dans une itération ultérieure">Historique <span class="pm-ref">3.5.9</span></button>
             </div>
@@ -126,13 +127,12 @@
     </div>
 
     <p class="pm-legende">
-        <span><span class="pm-ex pm-salle-changee"></span> salle différente de la salle par défaut (en-tête de colonne)</span>
+        <span><span class="pm-ex pm-salle-changee"></span> salle différente de la salle par défaut (bouton « Salles » pour les voir toutes)</span>
         <span><span class="pm-e" style="position:static">É</span> évaluation</span>
         <span><span class="pm-ic bloquant">⛔</span> bloque l'export ou non enregistrée</span>
         <span><span class="pm-ic attention">⚠</span> à vérifier</span>
         <span>bande hachurée : semaine sans cours</span>
         <span>cadre de couleur et initiales : case où travaille quelqu'un d'autre (nom au survol)</span>
-        <label><input type="checkbox" id="voir-salles"> Écrire le nom des salles changées dans les cases (lignes plus hautes)</label>
     </p>
 
     <section class="pm-simu" aria-label="Simulation">
@@ -516,8 +516,8 @@
         h += `<th colspan="${types.length}" scope="colgroup" class="pm-calc pm-bloc" title="Séances de la semaine divisées par le nombre de groupes : chaque groupe doit avoir le même nombre">Séances par groupe</th>
               <th rowspan="2" scope="col" class="pm-remcol pm-bloc">Remarques<button type="button" class="pm-poignee" id="poignee-rem" aria-label="Largeur de la colonne Remarques : flèches gauche et droite" title="Glisser pour élargir ou réduire la colonne Remarques"></button></th>
               <th rowspan="2" scope="col" class="pm-charge" title="Charge de la promotion, tous modules : heures étudiant de la semaine">Charge promo<br><span class="pm-unite">h / ${PLAFOND}</span></th></tr><tr>`;
-        cols.forEach((c, i) => { h += `<th scope="col" class="pm-type${debutBloc(i) ? ' pm-bloc' : ''}" data-c="${i}" data-ens="${c.e.id}" title="${esc(c.e.complet || c.e.nom)} — ${esc(libType(c.t))} — salle par défaut : ${esc(c.t.salle)}">${esc(libType(c.t))}</th>`; });
-        types.forEach((t, i) => { h += `<th scope="col" class="pm-calc${i === 0 ? ' pm-bloc' : ''}" title="${t.groupes} groupe(s)">${esc(libType(t))}</th>`; });
+        cols.forEach((c, i) => { h += `<th scope="col" class="pm-type${debutBloc(i) ? ' pm-bloc' : ''}" data-type="${esc(c.t.type)}" data-c="${i}" data-ens="${c.e.id}" title="${esc(c.e.complet || c.e.nom)} — ${esc(libType(c.t))} — salle par défaut : ${esc(c.t.salle)}">${esc(libType(c.t))}</th>`; });
+        types.forEach((t, i) => { h += `<th scope="col" class="pm-calc${i === 0 ? ' pm-bloc' : ''}" data-type="${esc(t.type)}" title="${t.groupes} groupe(s)">${esc(libType(t))}</th>`; });
         h += '</tr></thead><tbody>';
         let r = 0;
         semaines().forEach(([s, date, note, vac]) => {
@@ -562,6 +562,7 @@
         b.setAttribute('aria-label', `${s}, remarques de la semaine${r.plan ? ', planification : ' + r.plan : ''}${r.peda ? ', pédagogique : ' + r.peda : ''}${!r.plan && !r.peda ? ', aucune' : ''}`);
     }
 
+    const COURT = {'TP double': 'TP dbl', 'Pas de salle': '—', 'Salle du groupe': 'Gpe'}; // noms de salle courts pour une case de 52 px
     function decorer(cle) {
         const td = grille.querySelector(`td[data-cle="${cle}"]`); if (!td) return;
         const n = v[cle] || 0, d = details[cle] || {}, t = typeDe(Number(cle.split('|')[2]));
@@ -571,7 +572,7 @@
         td.classList.toggle('pm-nonconf', nonConfirmees.has(cle));
         td.classList.toggle('pm-avider', aVider.has(cle));
         let h = '';
-        if (salle) h += `<span class="pm-nomsalle">${esc(d.salle)}</span>`;
+        if (n) h += `<span class="pm-nomsalle${salle ? '' : ' defaut'}" title="${esc(salle ? d.salle : t?.salle)}">${esc(COURT[salle ? d.salle : t?.salle] ?? (salle ? d.salle : t?.salle))}</span>`;
         if (ev) h += '<span class="pm-e" title="Évaluation pendant la séance">É</span>';
         if (nonConfirmees.has(cle)) h += '<span class="pm-i" title="Non enregistrée">⛔</span>';
         else if (n % 1 !== 0) h += '<span class="pm-i" title="Nombre non entier : bloque l\'export">⛔</span>';
@@ -1160,7 +1161,14 @@
         tout();
     });
     $('s-refs').addEventListener('change', (e) => { pm.classList.toggle('pm-refs', e.target.checked); mesurer(); });
-    $('voir-salles').addEventListener('change', (e) => { pm.classList.toggle('pm-confort', e.target.checked); mesurer(); });
+    function voirSalles(oui) {
+        pm.classList.toggle('pm-confort', oui);
+        $('voir-salles').setAttribute('aria-pressed', oui ? 'true' : 'false');
+        try { localStorage.setItem('planif-salles', oui ? '1' : ''); } catch (e) { /* stockage indisponible */ }
+        mesurer();
+    }
+    $('voir-salles').addEventListener('click', () => voirSalles(!pm.classList.contains('pm-confort')));
+    try { if (localStorage.getItem('planif-salles')) voirSalles(true); } catch (e) { /* stockage indisponible */ }
 
     // ---------- mise en page : hauteurs des zones collantes ----------
     function mesurer() {
@@ -1212,7 +1220,7 @@
         mesurer();
     }
     $('s-reinit').addEventListener('click', () => {
-        ['planif-detail-ferme', 'planif-largeur-remarques', 'planif-grille-seule', 'planif-detail-avant-seule'].forEach((x) => { try { localStorage.removeItem(x); } catch (e) { /* stockage indisponible */ } });
+        ['planif-detail-ferme', 'planif-largeur-remarques', 'planif-grille-seule', 'planif-detail-avant-seule', 'planif-salles'].forEach((x) => { try { localStorage.removeItem(x); } catch (e) { /* stockage indisponible */ } });
         location.reload();
     });
     $('grille-seule').addEventListener('click', () => grilleSeule(!pm.classList.contains('pm-seule')));

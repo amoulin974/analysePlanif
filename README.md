@@ -33,4 +33,4 @@ Le site est déposé tel quel dans un dossier du serveur (ex. `www/analyse`) : l
 
 **Mises à jour suivantes** : étapes 3 et 5. Le fichier `.env.local` et la base (`data/analyse.sqlite`) restent sur le serveur.
 
-**Avec un accès SSH ou le terminal de cPanel** (cas d'o2switch), plus simple : cloner le dépôt dans le dossier du site (`git clone https://github.com/<compte>/planif-analyse.git ~/www/analyse`), créer `.env.local` (étapes 1 et 2), puis lancer `sh outils/deployer.sh` à chaque mise à jour : il récupère la dernière version, installe les dépendances, vide le cache, met la base à jour et importe l'analyse. Le fichier `VERSION` et la page de mise à jour ne servent alors plus.
+**Avec un accès SSH ou le terminal de cPanel** (cas d'o2switch), plus simple : cloner le dépôt dans le dossier du site (`git clone https://github.com/amoulin974/analysePlanif.git ~/www/analyse`), créer `.env.local` (étapes 1 et 2), puis lancer `sh outils/deployer.sh` à chaque mise à jour : il récupère la dernière version, installe les dépendances, vide le cache, met la base à jour et importe l'analyse. Le fichier `VERSION` et la page de mise à jour ne servent alors plus.

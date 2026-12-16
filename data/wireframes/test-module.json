@@ -375,8 +375,8 @@
       "fonctions": [
         {
           "id": "F38",
-          "nom": "Voir le nom des salles changées",
-          "comment": "Case à cocher sous la grille (lignes plus hautes).",
+          "nom": "Voir la salle de chaque séance",
+          "comment": "Bouton « Salles » dans la barre du module : salle par défaut en gris, salle changée en gras.",
           "refs": [
             "3.5.7"
           ]
@@ -648,12 +648,12 @@
     {
       "num": 20,
       "optionnelle": true,
-      "consigne": "Vous voulez voir d'un coup d'œil où la salle n'est pas celle prévue, et lire les remarques en entier dans la grille.",
+      "consigne": "Vous voulez voir d'un coup d'œil la salle de chaque séance, et lire les remarques en entier dans la grille.",
       "fonctions": [
         "F38",
         "F39"
       ],
-      "reussite": "Option « nom des salles changées » cochée ; colonne Remarques élargie."
+      "reussite": "Bouton « Salles » activé ; colonne Remarques élargie."
     }
   ]
 }

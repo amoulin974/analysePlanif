@@ -1,7 +1,7 @@
 #!/bin/sh
 # Mise à jour du site sur le serveur, par SSH ou par le terminal de cPanel (o2switch) :
 #   cd ~/www/analyse && sh outils/deployer.sh
-# Première fois : git clone https://github.com/<compte>/planif-analyse.git ~/www/analyse,
+# Première fois : git clone https://github.com/amoulin974/analysePlanif.git ~/www/analyse,
 # puis créer .env.local d'après env.serveur.exemple, puis lancer ce script.
 set -e
 cd "$(dirname "$0")/.."
