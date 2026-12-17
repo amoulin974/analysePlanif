@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Itérations — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Itérations</h1>
+    <p class="discret">Le développement de la v2 se fait par itérations, dans cet ordre. Chaque action de la <a href="{{ path('accueil') }}">story map</a> est affectée à une itération.
+        {% for i in iterations %}<a href="#iteration-{{ i.numero }}" class="lettre">{{ i.numero }}</a>{% endfor %}
+    </p>
+
+    {% for i in iterations %}
+        <section class="iteration" id="iteration-{{ i.numero }}">
+            <h2><span class="code">Itération {{ i.numero }}</span> {{ i.nom }}</h2>
+            {% if i.objectif %}<div class="texte">{{ i.objectif|markdown_to_html|glossaire }}</div>{% endif %}
+            <p class="discret">
+                {{ i.actions|length }} action{{ i.actions|length > 1 ? 's' }}
+                {%- if cas[i.numero]|length %} · cas d'utilisation{{ ' ' }}
+                    {%- for c in cas[i.numero] %}<a href="{{ path('cas', {code: c.code}) }}" title="{{ c.titre }}">{{ c.code }}</a>{{ not loop.last ? ', ' }}{% endfor %}
+                {%- else %} · aucun cas d'utilisation{% endif %}
+            </p>
+            {% if i.actions|length %}
+                <details class="iteration-actions">
+                    <summary>Voir les actions</summary>
+                    {% include 'iteration/_actions.html.twig' with {actions: i.actions} %}
+                </details>
+            {% endif %}
+        </section>
+    {% endfor %}
+
+    {% if sansIteration|length %}
+        <section class="iteration" id="sans-iteration">
+            <h2>Actions sans itération</h2>
+            <p class="discret">{{ sansIteration|length }} action{{ sansIteration|length > 1 ? 's' }} à affecter.</p>
+            {% include 'iteration/_actions.html.twig' with {actions: sansIteration} %}
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

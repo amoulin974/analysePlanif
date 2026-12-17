@@ -1,0 +1,13 @@
+<table class="actions">
+    <thead><tr><th class="col-id">Code</th><th>Action</th><th>Tâche</th><th>Colonne</th></tr></thead>
+    <tbody>
+    {% for a in actions %}
+        <tr>
+            <td class="col-id"><a href="{{ path('action', {code: a.code}) }}">{{ a.code }}</a></td>
+            <td>{{ a.nom }}</td>
+            <td>{% if a.tache %}<a href="{{ path('tache', {code: a.tache.code}) }}">{{ a.tache.code }}</a> {{ a.tache.nom }}{% endif %}</td>
+            <td>{% if a.colonne %}<span class="etiquette colonne-{{ a.colonne.value }}">{{ a.colonne.libelle }}</span>{% endif %}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

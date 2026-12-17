@@ -8,10 +8,43 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fafafa; }
 a { color: inherit; }
-.barre { display: flex; gap: 18px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--rule); }
+.barre { position: relative; z-index: 50; display: flex; gap: 18px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--rule); }
 .barre a { text-decoration: none; color: var(--quiet); }
 .barre a:hover { color: var(--ink); }
 .barre .marque { font-weight: 700; color: var(--ink); margin-right: auto; }
+
+/* menu du site : un déroulant par étape de l'analyse, puis Questions et Glossaire */
+.menu { display: flex; gap: 6px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.menu-outils { padding-left: 12px; border-left: 1px solid var(--pl-trait-fin); }
+.menu-groupe { position: relative; }
+.menu-bouton, .menu-lien { display: inline-flex; gap: 4px; align-items: center; padding: 4px 8px; border: 0; border-radius: var(--pl-rayon-s);
+    background: none; font: inherit; color: var(--quiet); cursor: pointer; border-bottom: 2px solid transparent; }
+.menu-bouton:hover, .menu-lien:hover, .menu-bouton[aria-expanded="true"] { color: var(--ink); background: var(--pl-fond-entete); }
+.menu-num { color: var(--pl-texte-2); font-size: var(--pl-police-taille-xs); }
+.menu-fleche { font-size: 10px; transition: transform .15s; }
+.menu-bouton[aria-expanded="true"] .menu-fleche { transform: rotate(180deg); }
+/* rubrique en cours : gras et soulignée, pas seulement colorée */
+.menu-groupe.actif > .menu-bouton, .menu-groupe.actif > .menu-lien { color: var(--pl-marque); font-weight: var(--pl-police-graisse-moyenne); border-bottom-color: var(--pl-marque); border-radius: var(--pl-rayon-s) var(--pl-rayon-s) 0 0; }
+.menu-liste { position: absolute; top: calc(100% + 6px); left: 0; min-width: 220px; margin: 0; padding: var(--pl-espace-1) 0; list-style: none;
+    background: var(--pl-surface); border: 1px solid var(--pl-trait-fin); border-radius: var(--pl-rayon-m); box-shadow: var(--pl-ombre-flottant); }
+.menu-liste[hidden] { display: none; }
+.menu-liste a { display: block; padding: 7px 14px; color: var(--pl-texte); white-space: nowrap; }
+.menu-liste a:hover { background: var(--pl-accent-fond); color: var(--pl-accent-survol); }
+.menu-liste .menu-sous a { padding-left: 30px; font-size: var(--pl-police-taille-s); color: var(--pl-texte-2); }
+.menu-liste .menu-sous a::before { content: "› "; }
+.menu-liste a[aria-current="page"] { font-weight: var(--pl-police-graisse-moyenne); color: var(--pl-marque); box-shadow: inset 3px 0 0 var(--pl-marque); }
+.menu-liste a[aria-current="page"]::after { content: " ●"; font-size: 9px; vertical-align: middle; }
+.menu-compteur { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: var(--pl-rayon-pastille); background: var(--pl-attention-fond);
+    border: 1px solid var(--pl-attention-bord); color: var(--pl-attention); font-size: var(--pl-police-taille-xs); font-weight: var(--pl-police-graisse-moyenne); text-align: center; font-variant-numeric: tabular-nums; }
+.barre a:focus-visible, .menu-bouton:focus-visible { outline: none; box-shadow: var(--pl-focus-anneau); }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* petit écran : la marque passe au-dessus, les menus à la ligne */
+@media (max-width: 900px) {
+    .barre { flex-wrap: wrap; gap: 6px 12px; padding: 8px 12px; }
+    .barre .marque { flex-basis: 100%; }
+    .menu { flex-wrap: wrap; }
+    .menu-outils { border-left: 0; padding-left: 0; }
+}
 .entete-page { padding: 18px 24px 6px; }
 .entete-page h1 { margin: 0 0 6px; font-size: 22px; }
 .legende { margin: 0; color: var(--quiet); font-size: 13px; }
@@ -219,3 +252,12 @@ input.auteur { padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6
 
 /* Page de mise à jour du site */
 .sortie-console { background: #fff; border: 1px solid var(--rule); padding: 10px 12px; font-size: 12px; white-space: pre-wrap; max-height: 60vh; overflow: auto; }
+
+/* itérations, dictionnaire des données */
+.iteration { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 2px 16px 10px; margin-bottom: 14px; max-width: 1100px; scroll-margin-top: 16px; }
+.iteration h2 { margin: 12px 0 6px; }
+.iteration h2 .code { color: var(--quiet); font-weight: 500; margin-right: 6px; }
+.iteration .discret { margin: 6px 0; }
+.iteration-actions summary { cursor: pointer; color: var(--quiet); margin-bottom: 6px; }
+.iteration:target { background: #fff6cc; }
+table.actions .col-liens { font-size: 12px; }

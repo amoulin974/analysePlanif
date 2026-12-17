@@ -37,7 +37,8 @@ Une décision s'ajoute dans le texte `v2` de l'action, datée : « Règle (jj/
 
 - `src/Command/ImportAnalyseCommand.php` (`app:import`) : vide et recrée le contenu de l'analyse depuis le JSON, garde `Remarque` et `ValidationCas`.
 - `src/Command/ExportRevueCommand.php` (`app:export-revue`) : exporte remarques et validations en JSON (hors dépôt : `data/export/`).
-- Contrôleurs dans `src/Controller`, une page par rubrique : story map (`/`), cadre, droits et rôles, cas d'utilisation (remarques et validation), exigences, wireframes, charte, questions, glossaire ; `/admin/mise-a-jour` met la base à jour sur un serveur sans ligne de commande.
+- Contrôleurs dans `src/Controller`, une page par rubrique : story map (`/`), cadre, droits et rôles, itérations, cas d'utilisation (remarques et validation), dictionnaire des données, exigences, wireframes, charte, questions, glossaire ; `/admin/mise-a-jour` met la base à jour sur un serveur sans ligne de commande.
+- Menu (`templates/base.html.twig`, `public/js/menu.js`) : quatre menus déroulants dans l'ordre du travail d'analyse (1. Cadrer : cadre, exigences ; 2. Décrire le besoin : story map, droits et rôles, itérations ; 3. Spécifier : cas d'utilisation, dictionnaire des données ; 4. Concevoir : charte, wireframes), puis Questions (avec le nombre de questions ouvertes, fonction Twig `nb_questions_ouvertes()`) et Glossaire. Une nouvelle page s'ajoute dans la variable `menus` du gabarit. L'accueil reste la story map.
 - Le filtre Twig `|glossaire` relie les termes du glossaire ; `|markdown_to_html` rend les textes.
 - Les formulaires de revue portent un jeton anti-CSRF (`csrf_token('revue')`, sans session).
 - Wireframes : `templates/wireframe/` (HTML, CSS et JS dans la page, données fictives, rien n'est enregistré).

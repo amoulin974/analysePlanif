@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% set titres = {
+    'elementaire': 'Données élémentaires',
+    'calculee': 'Données calculées',
+    'parametre': 'Paramètres'
+} %}
+
+{% block title %}Dictionnaire des données — La planif v2{% endblock %}
+
+{% block body %}
+<main class="page">
+    <h1>Dictionnaire des données</h1>
+    <p class="discret">{{ nb }} données, dont {{ nbACompleter }} à compléter (type, taille ou contraintes à confirmer).
+        {% for cle, groupe in parNature %}<a href="#{{ cle }}" class="lettre">{{ titres[cle] ?? groupe.nature.libelle }}</a>{% endfor %}
+    </p>
+
+    {% for cle, groupe in parNature %}
+        <h2 id="{{ cle }}">{{ titres[cle] ?? groupe.nature.libelle }} <span class="discret">({{ groupe.donnees|length }})</span></h2>
+        <table class="actions">
+            <thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th>Contraintes</th><th>Règle</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for d in groupe.donnees %}
+                <tr id="donnee-{{ d.code|lower }}">
+                    <td><code>{{ d.code }}</code>{% if d.aCompleter %} <span class="etiquette a-completer">à compléter</span>{% endif %}</td>
+                    <td>{{ d.libelle|glossaire }}</td>
+                    <td>{{ d.type }}{{ d.taille ? ' (' ~ d.taille ~ ')' }}</td>
+                    <td>{{ d.contraintes ?? '—' }}</td>
+                    <td>{{ d.regle ?? '—' }}</td>
+                    <td class="col-liens">{% for a in d.actions %}<a href="{{ path('action', {code: a.code}) }}" title="{{ a.nom }}">{{ a.code }}</a>{{ not loop.last ? ', ' }}{% else %}—{% endfor %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+</main>
+{% endblock %}

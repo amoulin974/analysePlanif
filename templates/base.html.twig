@@ -5,23 +5,62 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}La planif v2 — analyse{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+        <link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
         <link rel="stylesheet" href="{{ app.request.basePath }}/css/app.css">
         {% block stylesheets %}{% endblock %}
     </head>
     <body>
-        <nav class="barre">
+        {# Menu rangé dans l'ordre des étapes de l'analyse ; Questions et Glossaire servent à toutes les étapes.
+           Chaque entrée : route, libellé, et routes des pages qui en dépendent (pour signaler la rubrique en cours). #}
+        {% set route = app.request.attributes.get('_route') %}
+        {% set menus = [
+            {id: 'cadrer', titre: 'Cadrer', entrees: [
+                {route: 'cadre', libelle: 'Cadre du produit'},
+                {route: 'exigences', libelle: 'Exigences'},
+            ]},
+            {id: 'besoin', titre: 'Décrire le besoin', entrees: [
+                {route: 'accueil', libelle: 'Story map', aussi: ['tache', 'action']},
+                {route: 'roles', libelle: 'Droits et rôles'},
+                {route: 'iterations', libelle: 'Itérations'},
+            ]},
+            {id: 'specifier', titre: 'Spécifier', entrees: [
+                {route: 'cas_liste', libelle: "Cas d'utilisation", aussi: ['cas']},
+                {route: 'donnees', libelle: 'Dictionnaire des données'},
+            ]},
+            {id: 'concevoir', titre: 'Concevoir', entrees: [
+                {route: 'charte', libelle: 'Charte graphique'},
+                {route: 'wireframes', libelle: 'Wireframes'},
+                {route: 'wireframe_module', libelle: "Écran d'un module", sous: true},
+                {route: 'wireframe_test', libelle: "Test d'ergonomie", sous: true},
+            ]},
+        ] %}
+        <nav class="barre" aria-label="Menu du site">
             <a href="{{ path('accueil') }}" class="marque">La planif v2 — analyse</a>
-            <a href="{{ path('accueil') }}">Story map</a>
-            <a href="{{ path('cadre') }}">Cadre du produit</a>
-            <a href="{{ path('roles') }}">Droits et rôles</a>
-            <a href="{{ path('cas_liste') }}">Cas d'utilisation</a>
-            <a href="{{ path('exigences') }}">Exigences</a>
-            <a href="{{ path('wireframes') }}">Wireframes</a>
-            <a href="{{ path('charte') }}">Charte</a>
-            <a href="{{ path('questions') }}">Questions</a>
-            <a href="{{ path('glossaire') }}">Glossaire</a>
+            <ul class="menu">
+                {% for menu in menus %}
+                    {% set menuActif = false %}
+                    {% for e in menu.entrees %}{% if route == e.route or route in (e.aussi ?? []) %}{% set menuActif = true %}{% endif %}{% endfor %}
+                    <li class="menu-groupe{{ menuActif ? ' actif' }}">
+                        <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-{{ menu.id }}">
+                            <span class="menu-num">{{ loop.index }}.</span> {{ menu.titre }} <span class="menu-fleche" aria-hidden="true">▾</span>
+                        </button>
+                        <ul class="menu-liste" id="menu-{{ menu.id }}" hidden>
+                            {% for e in menu.entrees %}
+                                {% set actif = route == e.route or route in (e.aussi ?? []) %}
+                                <li{% if e.sous ?? false %} class="menu-sous"{% endif %}><a href="{{ path(e.route) }}"{% if actif %} aria-current="page"{% endif %}>{{ e.libelle }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endfor %}
+            </ul>
+            <ul class="menu menu-outils">
+                {% set nbOuvertes = nb_questions_ouvertes() %}
+                <li class="menu-groupe{{ route == 'questions' ? ' actif' }}"><a href="{{ path('questions') }}" class="menu-lien"{% if route == 'questions' %} aria-current="page"{% endif %}>Questions{% if nbOuvertes %} <span class="menu-compteur" title="{{ nbOuvertes }} question{{ nbOuvertes > 1 ? 's' }} ouverte{{ nbOuvertes > 1 ? 's' }}">{{ nbOuvertes }}<span class="visuellement-cache"> ouverte{{ nbOuvertes > 1 ? 's' }}</span></span>{% endif %}</a></li>
+                <li class="menu-groupe{{ route == 'glossaire' ? ' actif' }}"><a href="{{ path('glossaire') }}" class="menu-lien"{% if route == 'glossaire' %} aria-current="page"{% endif %}>Glossaire</a></li>
+            </ul>
         </nav>
         {% block body %}{% endblock %}
+        <script src="{{ app.request.basePath }}/js/menu.js"></script>
         {% block javascripts %}{% endblock %}
     </body>
 </html>
