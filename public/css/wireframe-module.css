@@ -336,3 +336,8 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-absente th, .pm-absente td { height: 24px; background: var(--pl-fond-lecture-seule) !important; color: var(--pl-texte-lecture-seule); font-size: 12px; text-align: center; }
 .pm-absente th.pm-sem, .pm-absente td.pm-remcol { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
 .pm-a-replacer { font-style: italic; text-decoration: underline dotted var(--pl-attention-bord); }
+.pm-deplacer { display: flex; align-items: center; gap: 4px; }
+.pm-deplacer span { color: var(--pl-attention); font-weight: 600; white-space: nowrap; }
+.pm-absente .pm-deplacer select { font-size: 12px; min-height: 22px; max-width: 9em; padding: 0 2px; }
+.pm-absente td.pm-absente-rem { overflow: visible; }
+.pm-absente .pm-deplacer select { max-width: none; }
