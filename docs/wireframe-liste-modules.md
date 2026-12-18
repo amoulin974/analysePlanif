@@ -11,12 +11,11 @@ Wireframe cliquable de la liste des modules (itération 1), construit le 18/12/2
 - **Colonnes** : code Apogée, module, promotions (avec « ⓘ fermée » ou 🔒), nature, pôle, enseignants (deux noms puis « +n »), maquette en heures étudiant (pastille alignée à droite), alertes, lecture seule. Une pastille d'alerte mène aux alertes du module (`#alertes`). « Lecture seule » n'est écrit que quand c'est le cas, avec la raison.
 - **Module partagé** : mention « partagé avec » ; en regroupement par promotion, un module commun dit « aussi dans S3 D FI ».
 - **Liste vide** : le dit, rappelle les filtres actifs, propose de tout effacer ; texte propre à la personne sans module.
-- Les filtres sont mémorisés dans le navigateur, page par page.
+- Les filtres, le tri et le regroupement sont enregistrés pour chaque personne et chaque page : en se reconnectant, on retrouve la liste comme on l'avait laissée (décidé par le responsable le 18/12/2026, 3.1.1). Le wireframe les garde dans le navigateur pour l'imiter ; l'application les gardera sur le serveur.
 
 ## À trancher (la maquette les montre sans les décider)
 
-1. **Mémorisation des filtres** : 3.1.3 dit « mémorisé d'une connexion à l'autre » ; la question tranchée sur les réglages d'affichage dit « pour la session seulement » ; 0.2.2 dit « mémorisé page par page ». À régler par `/trancher`.
-2. **Colonnes** : celles ci-dessus restent des hypothèses à valider avec les collègues.
+1. **Colonnes** : celles ci-dessus restent des hypothèses à valider avec les collègues.
 
 ## Simuler
 
