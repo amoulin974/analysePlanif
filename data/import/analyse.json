@@ -1558,7 +1558,7 @@
         "perimetre": null,
         "enseignant": false
       },
-      "iteration": 2
+      "iteration": 1
     },
     {
       "code": "3.2.1",
@@ -4285,43 +4285,104 @@
     },
     {
       "code": "nombre_seances",
-      "libelle": "nombre de séances planifiées",
-      "type": "entier",
+      "libelle": "nombre de séances d'une case (semaine, enseignant, type de séance)",
+      "type": "décimal",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": "Une valeur par module, semaine, type et personne ; la personne peut être absente (séances sans enseignant, 3.5.3).",
+      "contraintes": "facultatif (case vide = 0) ; positif ; un nombre non entier est accepté mais bloque l'export",
+      "regle": "Saisi dans la grille, ou déduit des groupes choisis (groupes_seance) ; la virgule est acceptée.",
       "actions": [
         "3.5.1",
-        "3.5.3"
-      ],
-      "aCompleter": true
+        "3.5.3",
+        "3.5.10"
+      ]
     },
     {
       "code": "type_salle_seance",
-      "libelle": "type de salle demandé pour les séances",
+      "libelle": "type de salle demandé pour les séances d'une case",
       "type": "référence à un type de salle",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatif ; vide = salle par défaut du type de séance (salle_defaut_type)",
+      "regle": "Une case dont la salle diffère de la salle par défaut est marquée ; le bouton « Salles » affiche toutes les salles.",
       "actions": [
-        "3.5.2"
-      ],
-      "aCompleter": true
+        "3.5.2",
+        "3.5.10"
+      ]
+    },
+    {
+      "code": "evaluation_seance",
+      "libelle": "évaluation pendant les séances d'une case",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "non par défaut ; seulement pour une case qui a des séances",
+      "regle": "Marquée « É » dans la case ; se règle pour plusieurs cases à la fois (3.5.10).",
+      "actions": [
+        "3.5.8",
+        "3.5.10"
+      ]
+    },
+    {
+      "code": "heures_etudiant_type",
+      "libelle": "heures étudiant planifiées pour un type d'enseignement du module",
+      "type": "décimal",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Somme des séances × durée ÷ nombre de groupes, sur les semaines communes ; comparée aux heures de maquette (heures_maquette), avec le reste ou le dépassement (3.6.1).",
+      "actions": [
+        "3.6.1"
+      ]
+    },
+    {
+      "code": "seances_par_groupe_semaine",
+      "libelle": "séances par groupe d'un type, pour une semaine",
+      "type": "décimal",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Séances de la semaine ÷ nombre de groupes ; un résultat non entier, ou un groupe plus chargé qu'un autre, est signalé « à vérifier » (3.6.2).",
+      "actions": [
+        "3.6.2"
+      ]
+    },
+    {
+      "code": "charge_promotion_semaine",
+      "libelle": "charge de la promotion pour une semaine, tous modules",
+      "type": "décimal (heures étudiant)",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Comparée au volume horaire maximal de la semaine (1.2.5) ; au-dessus, alerte « à vérifier » sans blocage.",
+      "actions": [
+        "3.6.2"
+      ]
+    },
+    {
+      "code": "total_seances_colonne",
+      "libelle": "total des séances d'une colonne (enseignant, type de séance)",
+      "type": "décimal",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Ligne de totaux en bas de la grille, non figée (3.6.1).",
+      "actions": [
+        "3.6.1"
+      ]
     },
     {
       "code": "ordre_types_semaine",
       "libelle": "ordre entre les types d'enseignement pour une semaine d'un module",
-      "type": "à préciser",
+      "type": "deux booléens : CM avant TD, TD avant TP",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatif ; non par défaut ; une paire n'est proposée que si le module a les deux types",
+      "regle": "Se règle semaine par semaine ou pour plusieurs semaines à la fois (3.5.10) ; ex-« précédences ».",
       "actions": [
-        "3.5.4"
-      ],
-      "aCompleter": true
+        "3.5.4",
+        "3.5.10"
+      ]
     },
     {
       "code": "remarque_planification",
@@ -4329,12 +4390,11 @@
       "type": "texte long",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif",
+      "contraintes": "facultatif ; une par semaine et par module",
       "regle": null,
       "actions": [
         "3.5.5"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "remarque_pedagogique",
@@ -4342,12 +4402,11 @@
       "type": "texte long",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatif ; une par semaine et par module",
+      "regle": "Masquable dans la grille (afficher_remarques_pedagogiques_par_defaut).",
       "actions": [
         "3.5.6"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "date_export",
@@ -4477,7 +4536,111 @@
       "contraintes": "un par type de séance et par promotion du module",
       "regle": "Le nombre de groupes du type en découle (3.4.6). Avec le type et la durée, il identifie le type de séance dans le module (3.4.2).",
       "actions": [
+        "3.4.2",
         "3.4.6"
+      ]
+    },
+    {
+      "code": "type_seance_module",
+      "libelle": "type d'enseignement d'un type de séance du module (CM, TD, TP, contrôle)",
+      "type": "liste fermée",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; deux types de séance d'un module ne peuvent avoir même type, même durée et même découpage",
+      "regle": "Le couple (type, durée) donne la teinte des en-têtes de colonne (charte, --pl-type-1 à 8).",
+      "actions": [
+        "3.4.2"
+      ]
+    },
+    {
+      "code": "salle_defaut_type",
+      "libelle": "salle par défaut d'un type de séance du module",
+      "type": "référence à un type de salle",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; Amphi par défaut pour le CM et le contrôle, sinon la salle de même nom que le type",
+      "regle": "Proposée pour chaque case ; une case peut demander une autre salle (type_salle_seance).",
+      "actions": [
+        "3.4.3"
+      ]
+    },
+    {
+      "code": "reunir_promotions_type",
+      "libelle": "promotions réunies pour un type de séance d'un module commun",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire si le module a plusieurs promotions ; oui par défaut pour le CM et le contrôle, non sinon",
+      "regle": "Non : les groupes des promotions s'additionnent ; oui : ils sont réunis rang par rang (3.4.6).",
+      "actions": [
+        "3.4.6",
+        "3.6.2"
+      ]
+    },
+    {
+      "code": "nombre_groupes_type",
+      "libelle": "nombre de groupes d'un type de séance du module",
+      "type": "entier",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": "au moins 1",
+      "regle": "Somme ou maximum des groupes des découpages choisis, selon reunir_promotions_type ; ne se saisit pas (3.4.6).",
+      "actions": [
+        "3.4.6",
+        "3.6.1",
+        "3.6.2"
+      ]
+    },
+    {
+      "code": "promotions_module",
+      "libelle": "promotions du module",
+      "type": "liste de références à des promotions",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins une",
+      "regle": "Ajouter une promotion qui n'a pas cours certaines semaines grise ces semaines dans la grille ; leurs séances sont à replacer (3.4.5).",
+      "actions": [
+        "3.4.5"
+      ]
+    },
+    {
+      "code": "semaines_communes_module",
+      "libelle": "semaines où toutes les promotions du module ont cours",
+      "type": "liste de semaines",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Seules ces semaines reçoivent des séances ; les autres restent visibles, grisées, en lecture seule (3.4.5).",
+      "actions": [
+        "3.4.5",
+        "3.5.1"
+      ]
+    },
+    {
+      "code": "enseignants_module",
+      "libelle": "enseignants du module, dans leur ordre",
+      "type": "liste ordonnée de références à des personnes, plus « Sans enseignant »",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins un ; une personne une seule fois ; « Sans enseignant » au plus une fois",
+      "regle": "L'ordre donne l'ordre des colonnes de la grille et la répartition des groupes par défaut (3.4.6) ; « Sans enseignant » sert aux séances en autonomie (3.5.3).",
+      "actions": [
+        "3.4.4",
+        "3.4.7",
+        "3.5.3"
+      ]
+    },
+    {
+      "code": "types_assures_enseignant",
+      "libelle": "types de séance qu'un enseignant assure dans le module",
+      "type": "liste de types de séance du module",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins un par enseignant",
+      "regle": "Une colonne par type coché dans la grille ; décocher un type qui a des séances demande confirmation (3.4.4).",
+      "actions": [
+        "3.4.4",
+        "3.4.7"
       ]
     },
     {
@@ -4564,16 +4727,17 @@
     },
     {
       "code": "duree_seance_type",
-      "libelle": "durée d'une séance pour un type d'enseignement",
-      "type": "décimal",
+      "libelle": "durée d'une séance pour un type de séance du module",
+      "type": "décimal (heures)",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": null,
+      "contraintes": "obligatoire ; strictement positive ; par exemple 1, 1,5, 2, 3 ou 4 h",
+      "regle": "Avec le type et le découpage, identifie le type de séance du module (3.4.2) ; sert au calcul des heures étudiant (3.6.1) et des services (7.1.1).",
       "actions": [
+        "3.4.2",
+        "3.6.1",
         "7.1.1"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "module_hors_eleves",
@@ -4584,9 +4748,9 @@
       "contraintes": "non par défaut",
       "regle": null,
       "actions": [
+        "3.4.1",
         "7.1.1"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "nom_usuel_module",
@@ -4621,6 +4785,43 @@
       "nature": "elementaire",
       "contraintes": "un par élément de maquette rattaché au module ; choisi parmi les codes de l'élément",
       "regle": null,
+      "actions": [
+        "3.4.1"
+      ]
+    },
+    {
+      "code": "formation_porteuse_module",
+      "libelle": "formation porteuse du module",
+      "type": "référence à une formation",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; une seule",
+      "regle": "La formation où le module est créé ; elle place le module dans l'arbre des droits et dans son budget (3.2.1).",
+      "actions": [
+        "3.4.1"
+      ]
+    },
+    {
+      "code": "pole_module",
+      "libelle": "pôle du module",
+      "type": "référence à un pôle",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; un pôle de la formation porteuse",
+      "regle": "Sert au filtre par pôle de la liste des modules (3.1.1) et aux droits.",
+      "actions": [
+        "3.4.1",
+        "3.1.1"
+      ]
+    },
+    {
+      "code": "couleur_module",
+      "libelle": "couleur du module",
+      "type": "couleur (#rrggbb)",
+      "taille": 7,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": "Pastille à côté du nom du module, jamais en fond de case.",
       "actions": [
         "3.4.1"
       ]
@@ -6084,7 +6285,7 @@
     {
       "numero": 1,
       "nom": "Lister et planifier un module",
-      "objectif": "Valider l'écran le plus important de la planif, la liste des modules et l'écran d'un module (entête et grille, saisie à plusieurs), sur quelques données de démonstration en base (composantes, départements, formations, promotions, modules)."
+      "objectif": "Valider l'écran le plus important de la planif, la liste des modules et l'écran d'un module (entête et grille, saisie à plusieurs), sur quelques données de démonstration en base (composantes, départements, formations, promotions, modules). La création des modules n'en fait pas partie (18/12/2026) : les modules, leurs promotions et leurs découpages en groupes viennent des données de démonstration, qui permettent aussi le filtre « Mes modules »."
     },
     {
       "numero": 2,
