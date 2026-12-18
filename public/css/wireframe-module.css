@@ -367,3 +367,17 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-menu-ctx kbd { font: 11px var(--pl-police-famille-code); color: var(--pl-texte-2); }
 .pm-menu-sep { height: 1px; margin: 4px 0; background: var(--pl-trait-fin); }
 .pm-menu-titre { padding: 4px 12px 6px 28px; font-size: 12px; font-weight: 600; color: var(--pl-texte-2); border-bottom: 1px solid var(--pl-trait-fin); margin-bottom: 4px; }
+
+/* sélection de plusieurs cases : bordure pointillée épaisse, distincte de la croix (18/12/2026, demande du responsable) */
+.pm-grille td.pm-case.pm-sel, .pm-grille td.pm-remcol.pm-sel { outline: 3px dashed var(--pl-accent); outline-offset: -4px; }
+/* tableau des groupes du détail : une ligne par séance par groupe, une colonne par groupe */
+.pm-tab-groupes { border-collapse: collapse; font-size: 12px; }
+.pm-tab-groupes th, .pm-tab-groupes td { border: 1px solid var(--pl-trait-fin); padding: 2px 6px; text-align: center; }
+.pm-tab-groupes thead th { font-family: var(--pl-police-famille-code); font-weight: 600; background: var(--pl-fond-entete); }
+.pm-tab-groupes tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.pm-tab-groupes input { width: 16px; height: 16px; margin: 0; }
+.pm-tab-groupes.pm-desactive { opacity: .55; }
+.pm-cel-groupes-etat { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pm-grille .pm-i.pm-i-att { color: var(--pl-attention); }
+.pm-types .pm-reunir { white-space: nowrap; }
+.pm-types .pm-reunir select { margin-left: 6px; width: 8em; }

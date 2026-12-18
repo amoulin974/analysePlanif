@@ -242,7 +242,7 @@
         {
           "id": "F47",
           "nom": "Choisir les groupes d'une ou plusieurs séances",
-          "comment": "Ligne « Groupes » du détail ou clic droit, Groupes ; plusieurs cases à la fois ; « Réinitialiser » revient à l'ordre des colonnes.",
+          "comment": "Tableau « Groupes » du détail (une ligne par séance par groupe, une colonne par groupe) ou clic droit, Groupes ; plusieurs cases à la fois ; le nombre de séances ne change pas, une incohérence est signalée ; « Réinitialiser » revient à l'ordre des colonnes.",
           "refs": [
             "3.4.6",
             "UC-4"
@@ -689,7 +689,7 @@
       "fonctions": [
         "F47"
       ],
-      "reussite": "Groupes de la case de B. Martin choisis (TP2b, S3D-TP1a) ; ceux de C. Petit adaptés ; pas d'alerte de groupes inégaux.",
+      "reussite": "Groupes de la case de B. Martin cochés (TP2b, S3D-TP1a), ceux de C. Petit adaptés ; nombres de séances inchangés ; aucune alerte de groupe en double ou sans séance.",
       "observer": "Trouve-t-elle la ligne « Groupes » ou le clic droit ? Comprend-elle la répartition automatique ?"
     }
   ]

@@ -36,7 +36,7 @@ Wireframe cliquable de l'écran le plus important de la v2 (itération 1). Fichi
 Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre des colonnes décide). Le responsable a fait maquetter la proposition « groupes choisis case par case », puis l'a retenue telle quelle (règle dans 3.4.6).
 
 - Par défaut, les groupes d'une semaine sont répartis dans l'ordre des colonnes (règle de la v1), visible au survol d'une case.
-- Le détail d'une case montre un bouton par groupe (identifiant Hyperplanning, ou G1, G2… si les promotions sont réunies) ; cliquer ajoute le groupe ou le retire, et le nombre de la case en découle. Avec plusieurs cases sélectionnées (une colonne entière, des cases non adjacentes avec Ctrl), le clic s'applique à toutes : le bouton est coché si le groupe est dans toutes les cases, en pointillé s'il n'est que dans certaines.
+- Le détail d'une case montre un bouton par groupe (identifiant Hyperplanning, ou G1, G2… si les promotions sont réunies) ; voir « Revu après essai » plus bas. Avec plusieurs cases sélectionnées (une colonne entière, des cases non adjacentes avec Ctrl), le clic s'applique à toutes : le bouton est coché si le groupe est dans toutes les cases, en pointillé s'il n'est que dans certaines.
 - Une case aux groupes choisis a son nombre souligné en pointillé. « ↺ Réinitialiser » remet les cases sélectionnées dans l'ordre des colonnes, sans changer le nombre de séances ; taper un autre nombre dans une case fait de même.
 - Alerte « à vérifier » quand un groupe a plus de séances qu'un autre dans la semaine.
 
@@ -47,3 +47,10 @@ Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre 
 - Ouvrable au clavier (touche Menu, Maj+F10) ; flèches, Entrée, Échap ; chaque action reste disponible ailleurs (détail, raccourcis). Les actions de plusieurs cases sont annulables.
 - Copier et coller : aussi par Ctrl+C et Ctrl+V dans la grille (valeurs, salles, évaluations et groupes choisis).
 - L'historique d'une case s'ajoutera au menu quand l'historique sera traité.
+
+## Revu après essai (18/12/2026, demandes du responsable)
+
+- Sélection de plusieurs cases : bordure pointillée épaisse, pour ne pas la confondre avec la croix.
+- Types de séance : libellé type, sous-type, durée (« TP dangereux 3 h »). À côté de « Réunir les promotions », une liste « promotion qui porte » (à trancher : choisie dans le module ou définie par la maquette).
+- Ligne repliée de l'entête : les promotions, puis chaque découpage utilisé et son nombre de groupes (« S3 A FI, S3 D FI · CM 1 · TD 3 · TP dangereux 6 »).
+- Groupes d'une case : un tableau dans le détail, une ligne par séance par groupe de la semaine (1re séance, 2e séance…) et une colonne par groupe ; désactivé quand les séances de la semaine ne font pas un nombre entier par groupe. Cocher ne change jamais le nombre de séances ; un nombre de groupes cochés différent est signalé dans la case (⚠), dans le détail et dans les alertes, comme un groupe pris deux fois ou sans séance. Taper un autre nombre garde les groupes cochés et signale l'incohérence.
