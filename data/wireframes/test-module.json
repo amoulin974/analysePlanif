@@ -327,7 +327,7 @@
         {
           "id": "F32",
           "nom": "Ajouter un type de séance",
-          "comment": "Type et durée, « + Ajouter un type » ; doublon refusé.",
+          "comment": "Type et durée, « + Ajouter un type » ; un couple déjà présent reçoit un autre découpage (« TP 3 h · standard » à côté de « TP 3 h · dangereux ») ; doublon complet refusé.",
           "refs": [
             "3.4.2"
           ]

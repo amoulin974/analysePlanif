@@ -115,7 +115,7 @@
                     <button type="button" class="pm-btn pm-ctrl" id="type-ajout">+ Ajouter un type</button>
                     <span class="pm-msg" id="type-msg" role="status"></span>
                 </div>
-                <p class="pm-discret">Un type de séance est un couple (type, durée) : TP de 3 h et TP de 1,5 h coexistent. Pour chaque promotion, on choisit un de ses découpages en groupes (définis dans la page de la promotion : cliquez sur son nom) ; le nombre de groupes en découle, et la composition dépliée montre les groupes Hyperplanning de l'export. Maquette : CM 9 h, TD 18 h, TP 24 h étudiant.</p>
+                <p class="pm-discret">Un type de séance est un triplet (type, durée, découpage) : TP 3 h et TP 1,5 h coexistent, et aussi « TP 3 h · dangereux » et « TP 3 h · standard ». Pour chaque promotion, on choisit un de ses découpages en groupes (définis dans la page de la promotion : cliquez sur son nom) ; le nombre de groupes en découle, et la composition dépliée montre les groupes Hyperplanning de l'export. Maquette : CM 9 h, TD 18 h, TP 24 h étudiant.</p>
             </section>
             <section>
                 <h3>Enseignants <span class="pm-ref">3.4.4</span></h3>
@@ -219,6 +219,7 @@
         {id: 1, type: 'CM', duree: 1.5, groupes: 1, salle: 'Amphi', dec: {'S3 A FI': 'CM', 'S3 D FI': 'CM'}, reunir: true},
         {id: 2, type: 'TD', duree: 1.5, groupes: 3, salle: 'TD', dec: {'S3 A FI': 'TD', 'S3 D FI': 'TD'}, reunir: false},
         {id: 3, type: 'TP', duree: 3, groupes: 6, salle: 'TP', dec: {'S3 A FI': 'TP dangereux', 'S3 D FI': 'TP dangereux'}, reunir: false},
+        {id: 5, type: 'TP', duree: 3, groupes: 3, salle: 'TP', dec: {'S3 A FI': 'TP standard', 'S3 D FI': 'TP standard'}, reunir: false},
         {id: 4, type: 'TP', duree: 1.5, groupes: 3, salle: 'TP', dec: {'S3 A FI': 'TP standard', 'S3 D FI': 'TP standard'}, reunir: false},
     ];
     // une teinte par couple (type, durée), la même dans tous les modules (paramétrée avec les types, 1.5.4)
@@ -228,7 +229,7 @@
     let enseignants = [
         {id: 1, nom: 'A. Durand', complet: 'Alexandra Durand-Etcheverry', t: new Set([1, 2])},
         {id: 2, nom: 'B. Martin', complet: 'Bertrand Martin', t: new Set([2, 3])},
-        {id: 3, nom: 'C. Petit', complet: 'Camille Petit-Larralde', t: new Set([3, 4])},
+        {id: 3, nom: 'C. Petit', complet: 'Camille Petit-Larralde', t: new Set([3, 5, 4])},
         {id: SANS, nom: 'Sans enseignant', complet: 'Sans enseignant (autonomie)', t: new Set([4])},
     ];
     let autresEnseignants = ['D. Leroy', 'E. Moreau', 'F. Garnier'];
@@ -300,7 +301,12 @@
     const journal = [];               // mes saisies, pour Ctrl+Z
     let msgPour = null;               // case à laquelle se rapporte le message de la barre de cellule
 
-    const libType = (t) => `${t.type} ${fmt(t.duree)} h`;
+    // un type de séance est un triplet (type, durée, découpage) : le découpage n'apparaît dans le libellé
+    // que si un autre type a le même couple (type, durée), par exemple « TP 3 h · dangereux » et « TP 3 h · standard »
+    const decRef = (t) => t.dec?.[promotions[0]?.nom] || '';
+    const suffixe = (t) => { const d = decRef(t); if (!d || !types.some((x) => x !== t && x.type === t.type && x.duree === t.duree)) return '';
+        return ' · ' + (d.toLowerCase().startsWith(t.type.toLowerCase() + ' ') ? d.slice(t.type.length + 1) : d); };
+    const libType = (t) => `${t.type} ${fmt(t.duree)} h${suffixe(t)}`;
     const typeDe = (id) => types.find((t) => t.id === id);
     const ensDe = (id) => enseignants.find((e) => e.id === id);
     const ro = () => lecture !== '' || coupe;
@@ -467,9 +473,9 @@
             const sd = tr.querySelector('[data-k=duree]');
             sd.addEventListener('change', () => {
                 const nd = Number(sd.value), ancien = libType(t);
-                if (types.some((x) => x !== t && x.type === t.type && x.duree === nd)) {
+                if (types.some((x) => x !== t && x.type === t.type && x.duree === nd && decRef(x) === decRef(t))) {
                     sd.value = t.duree; $('type-msg').className = 'pm-msg attention';
-                    $('type-msg').textContent = `⚠ ${t.type} ${fmt(nd)} h existe déjà : la durée n'a pas été changée.`; return;
+                    $('type-msg').textContent = `⚠ ${t.type} ${fmt(nd)} h avec le découpage «${N}${decRef(t)}${N}» existe déjà${N}: la durée n'a pas été changée.`; return;
                 }
                 const n = seances(([s, , ty]) => Number(ty) === t.id && !hors().has(s));
                 const avant = n * t.duree / t.groupes, apres = n * nd / t.groupes;
@@ -497,6 +503,9 @@
             };
             tr.querySelectorAll('select[data-promo]').forEach((sel) => sel.addEventListener('change', () => {
                 const choix = sel.value; sel.value = t.dec[sel.dataset.promo] ?? ''; if (!choix) return;
+                if (sel.dataset.promo === promotions[0].nom && types.some((x) => x !== t && x.type === t.type && x.duree === t.duree && decRef(x) === choix)) {
+                    $('type-msg').className = 'pm-msg attention'; $('type-msg').textContent = `⚠ ${t.type} ${fmt(t.duree)} h avec le découpage «${N}${choix}${N}» existe déjà dans ce module${N}: découpage non changé.`; return;
+                }
                 changerGroupes(sel, () => { t.dec[sel.dataset.promo] = choix; }, () => {});
             }));
             const cr = tr.querySelector('[data-k=reunir]');
@@ -509,8 +518,15 @@
     }
     $('type-ajout').addEventListener('click', () => {
         const type = $('type-choix').value, duree = Number($('duree-choix').value), msg = $('type-msg');
-        if (types.some((t) => t.type === type && t.duree === duree)) { msg.className = 'pm-msg attention'; msg.textContent = `⚠ ${type} ${fmt(duree)} h existe déjà.`; return; }
-        types.push({id: ++nId, type, duree, groupes: 1, dec: {}, reunir: type === 'CM' || type === 'Contrôle', salle: type === 'CM' || type === 'Contrôle' ? 'Amphi' : type});
+        // même couple déjà présent : le nouveau type prend un découpage encore libre de la première promotion
+        const memes = types.filter((t) => t.type === type && t.duree === duree);
+        let dec = {};
+        if (memes.length) {
+            const libre = decoupagesDe(promotions[0].nom, type).find((d) => !memes.some((t) => decRef(t) === d.nom));
+            if (!libre) { msg.className = 'pm-msg attention'; msg.textContent = `⚠ ${type} ${fmt(duree)} h existe déjà avec chaque découpage ${type} de ${promotions[0].nom}.`; return; }
+            dec = {[promotions[0].nom]: libre.nom};
+        }
+        types.push({id: ++nId, type, duree, groupes: 1, dec, reunir: type === 'CM' || type === 'Contrôle', salle: type === 'CM' || type === 'Contrôle' ? 'Amphi' : type});
         msg.className = 'pm-msg info'; msg.textContent = `ⓘ ${type} ${fmt(duree)} h ajouté : cochez-le pour les enseignants qui l'assurent.`;
         enregistrerSimple(); tout();
     });
