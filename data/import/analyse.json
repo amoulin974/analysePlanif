@@ -4519,7 +4519,7 @@
       "taille": 60,
       "nature": "elementaire",
       "contraintes": "obligatoire",
-      "regle": "Nom envoyé à Hyperplanning ; sert aussi à reconnaître les séances qui reviennent par le flux de l'emploi du temps ; unique dans une promotion ; un ancien nom reste reconnu après un changement.",
+      "regle": "Nom envoyé à Hyperplanning ; sert aussi à reconnaître les séances qui reviennent par le flux de l'emploi du temps ; unique dans une promotion ; un ancien nom reste reconnu après un changement.",
       "actions": [
         "3.4.1"
       ]
