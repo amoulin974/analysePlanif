@@ -303,7 +303,7 @@
         {
           "id": "F29",
           "nom": "Ouvrir et réduire l'entête",
-          "comment": "Lien « Modifier l'entête » / « Réduire l'entête » ; résumé sur la ligne repliée.",
+          "comment": "Lien « Modifier l'entête » / « Réduire l'entête ».",
           "refs": [
             "UC-21"
           ]

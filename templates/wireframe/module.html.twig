@@ -65,7 +65,6 @@
     <details class="pm-entete" id="entete">
         <summary>
             <strong>Entête</strong>
-            <span class="pm-discret" id="resume"></span>
             <span class="pm-entete-lien" id="lien-entete">Modifier l'entête</span>
         </summary>
         <div class="pm-entete-corps" id="entete-corps">
@@ -115,6 +114,7 @@
                     <button type="button" class="pm-btn pm-ctrl" id="type-ajout">+ Ajouter un type</button>
                     <span class="pm-msg" id="type-msg" role="status"></span>
                 </div>
+                <p class="pm-discret">Un type de séance est un triplet (type, durée, découpage) : TP 3 h et TP 1,5 h coexistent, et aussi « TP 3 h · dangereux » et « TP 3 h · standard ». Pour chaque promotion, on choisit un de ses découpages en groupes (définis dans la page de la promotion : cliquez sur son nom) ; le nombre de groupes en découle, et la composition dépliée montre les groupes Hyperplanning de l'export. Maquette : CM 9 h, TD 18 h, TP 24 h étudiant.</p>
             </section>
             <section>
                 <h3>Enseignants <span class="pm-ref">3.4.4</span></h3>
@@ -620,7 +620,6 @@
     }
     $('entete').addEventListener('toggle', libelleEntete);
     function resume() {
-        $('resume').textContent = promotions.map((p) => p.nom).join(', ') + ' · ' + types.map((t) => `${libType(t)} × ${t.groupes} gr.`).join(' · ') + ' · ' + enseignants.filter((e) => e.id !== SANS).length + ' enseignants';
         libelleEntete();
     }
 
