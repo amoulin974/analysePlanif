@@ -341,3 +341,15 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-absente .pm-deplacer select { font-size: 12px; min-height: 22px; max-width: 9em; padding: 0 2px; }
 .pm-absente td.pm-absente-rem { overflow: visible; }
 .pm-absente .pm-deplacer select { max-width: none; }
+
+/* groupes de chaque séance, choisis dans le détail (proposition 3, 18/12/2026) */
+.pm-cel-groupes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; flex-basis: 100%; font-size: 13px; }
+.pm-cel-groupes[hidden] { display: none; }
+.pm-cel-groupes-tit { font-weight: 600; margin-right: 4px; }
+.pm-grp { font: inherit; font-size: 12px; min-height: 26px; min-width: 44px; padding: 0 8px; border: 1px solid var(--pl-trait-bloc); border-radius: var(--pl-rayon-pastille); background: var(--pl-surface); color: var(--pl-texte); cursor: pointer; font-family: var(--pl-police-famille-code); }
+.pm-grp[aria-pressed=true] { background: var(--pl-accent); border-color: var(--pl-accent); color: #fff; font-weight: 600; }
+.pm-grp[aria-pressed=mixed] { background: var(--pl-accent-fond); border-color: var(--pl-accent); border-style: dashed; }
+.pm-grp:hover:not(:disabled) { border-color: var(--pl-accent); }
+.pm-grille td.pm-grp-choisi input, .pm-ex.pm-grp-choisi { text-decoration: underline dotted var(--pl-accent) 2px; text-underline-offset: 3px; }
+.pm-ex.pm-grp-choisi { display: inline-block; width: 14px; height: 14px; border-bottom: 2px dotted var(--pl-accent); vertical-align: -2px; }
+.pm-cellule.pm-fermee .pm-cel-groupes { display: none; }

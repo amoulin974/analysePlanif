@@ -146,6 +146,7 @@
                 <label>Salle <span class="pm-ref">3.5.2</span> <select id="cel-salle"></select></label>
                 <label><input type="checkbox" id="cel-eval"> Évaluation pendant la séance <span class="pm-ref">3.5.8</span></label>
             </span>
+            <div class="pm-cel-groupes" id="cel-groupes" role="group" aria-labelledby="cel-groupes-tit" hidden></div>
             <fieldset class="pm-ordre" id="cel-ordre" hidden><legend>Ordre dans la semaine <span class="pm-ref">3.5.4</span></legend></fieldset>
             <span class="pm-msg" id="cel-msg" role="status"></span>
         </div>
@@ -167,6 +168,7 @@
         <span><span class="pm-ic attention">⚠</span> à vérifier</span>
         <span>bande hachurée : semaine sans cours</span>
         <span>🔒 ligne grisée : une promotion du module n'a pas cours, lecture seule</span>
+        <span><span class="pm-ex pm-grp-choisi"></span> groupes choisis à la main (sinon répartis dans l'ordre des colonnes)</span>
         <span>cadre de couleur et initiales : case où travaille quelqu'un d'autre (nom au survol)</span>
     </p>
 
@@ -267,6 +269,26 @@
         return {lignes: Array.from({length: max}, (_, k) => `Groupe ${k + 1}${N}: ${parPromo.map(({d}) => d.ids[k]).filter(Boolean).join(' + ')}`), inegal: new Set(parPromo.map(({d}) => d.n)).size > 1};
     }
     const N = '\u00a0';
+    // ---------- groupes de chaque séance (proposition 3, 18/12/2026) ----------
+    // liste des groupes d'un type : un par groupe Hyperplanning (additionnés) ou par groupe réuni
+    function listeGroupes(t) {
+        const parPromo = promotions.map((p) => ({p: p.nom, d: decoupagesDe(p.nom, t.type).find((x) => x.nom === t.dec?.[p.nom])})).filter((x) => x.d);
+        if (parPromo.length < promotions.length) return [];
+        if (!reunit(t)) return parPromo.flatMap(({p, d}) => d.ids.map((id) => ({id, lib: id.replace(/^S3[AD](-FA)?-/, (m) => promotions.length > 1 ? m : ''), titre: `${id} (${p})`})));
+        const max = Math.max(...parPromo.map(({d}) => d.n));
+        return Array.from({length: max}, (_, i) => { const ids = parPromo.map(({d}) => d.ids[i]).filter(Boolean); return {id: 'G' + (i + 1), lib: 'G' + (i + 1), titre: ids.join(' + ')}; });
+    }
+    // affectation d'une semaine et d'un type : groupes choisis à la main, puis les autres séances dans l'ordre des colonnes (règle de la v1)
+    function affectation(s, t) {
+        const g = listeGroupes(t).map((x) => x.id), res = {}, pris = [];
+        const cles = colonnes().filter((c) => c.t === t).map((c) => k(s, c.e.id, t.id)).filter((c) => v[c]);
+        cles.forEach((c) => { const ch = details[c]?.grp; if (ch) { res[c] = ch.filter((x) => g.includes(x)); pris.push(...res[c]); } });
+        let i = 0; const libres = g.filter((x) => !pris.includes(x)), suite = libres.length ? libres : g;
+        cles.forEach((c) => { if (!res[c]) res[c] = Array.from({length: Math.floor(v[c])}, () => suite[i++ % suite.length]); });
+        return res;
+    }
+    const groupesCase = (cle) => { const [s, , ti] = cle.split('|'), t = typeDe(Number(ti)); return t ? affectation(s, t)[cle] || [] : []; };
+    const libGroupe = (t, id) => listeGroupes(t).find((x) => x.id === id)?.lib ?? id;
     const majGroupes = () => types.forEach((t) => { t.groupes = groupesDe(t) || 1; t.sansDecoupage = groupesDe(t) === null; });
     let autresPromotions = [{nom: 'S3 A FA', etat: 'ouverte', hors: ['S41', 'S42']}, {nom: 'S3 D FA', etat: 'ouverte', hors: ['S48']}];
     // [semaine, date du lundi, note, semaine sans cours]
@@ -699,6 +721,7 @@
         td.classList.toggle('pm-salle-changee', !!salle);
         td.classList.toggle('pm-nonconf', nonConfirmees.has(cle));
         td.classList.toggle('pm-avider', aVider.has(cle));
+        td.classList.toggle('pm-grp-choisi', !!(n && d.grp));
         let h = '';
         if (n) h += `<span class="pm-nomsalle${salle ? '' : ' defaut'}" title="${esc(salle ? d.salle : t?.salle)}">${esc(COURT[salle ? d.salle : t?.salle] ?? (salle ? d.salle : t?.salle))}</span>`;
         if (ev) h += '<span class="pm-e" title="Évaluation pendant la séance">É</span>';
@@ -706,8 +729,9 @@
         else if (n % 1 !== 0) h += '<span class="pm-i" title="Nombre non entier : bloque l\'export">⛔</span>';
         else if (attente.has(cle)) h += '<span class="pm-i att" title="Enregistrement en cours">•</span>';
         td.querySelector('.pm-m').innerHTML = h;
-        td.title = salle ? `Salle : ${d.salle} (par défaut : ${t?.salle})` : '';
-        const desc = [salle && 'salle ' + d.salle, ev && 'évaluation', n % 1 !== 0 && 'nombre non entier', nonConfirmees.has(cle) && 'non enregistrée', aVider.has(cle) && 'à vider'].filter(Boolean);
+        const gr = n ? groupesCase(cle).map((x) => libGroupe(t, x)) : [];
+        td.title = [salle && `Salle : ${d.salle} (par défaut : ${t?.salle})`, gr.length && `Groupes${N}: ${gr.join(', ')}${d.grp ? ' (choisis)' : ' (ordre des colonnes)'}`].filter(Boolean).join('\n');
+        const desc = [gr.length && 'groupes ' + gr.join(', ') + (d.grp ? ', choisis' : ''), salle && 'salle ' + d.salle, ev && 'évaluation', n % 1 !== 0 && 'nombre non entier', nonConfirmees.has(cle) && 'non enregistrée', aVider.has(cle) && 'à vider'].filter(Boolean);
         td.querySelector('input').setAttribute('aria-description', desc.join(', '));
     }
     function marquerAutre() {
@@ -782,6 +806,14 @@
             const nT = seances(([s, , ty]) => !h.has(s) && Number(ty) === t.id);
             if (t.groupes > 1 && nT % t.groupes !== 0) alertes.push({niv: 'attention', txt: `${libType(t)} : ${fmt(nT)} séances pour ${t.groupes} groupes, les groupes n'auront pas tous le même nombre de séances.`, s: premiere});
         });
+        // groupes choisis à la main : un groupe ne doit pas avoir plus de séances qu'un autre dans la semaine
+        types.forEach((t) => travaillees().forEach(([s]) => {
+            const a = affectation(s, t), cles = Object.keys(a); if (!cles.some((c) => details[c]?.grp)) return;
+            const compte = Object.fromEntries(listeGroupes(t).map((x) => [x.id, 0])); Object.values(a).flat().forEach((x) => { compte[x] = (compte[x] || 0) + 1; });
+            const val = Object.values(compte); if (Math.max(...val) === Math.min(...val)) return;
+            const trop = Object.keys(compte).filter((x) => compte[x] === Math.max(...val)).map((x) => libGroupe(t, x)), peu = Object.keys(compte).filter((x) => compte[x] === Math.min(...val)).map((x) => libGroupe(t, x));
+            alertes.push({niv: 'attention', txt: `${s} · ${libType(t)}${N}: groupes inégaux, ${trop.join(', ')} ${Math.max(...val)} séance(s), ${peu.join(', ')} ${Math.min(...val)}.`, cle: cles.find((c) => details[c]?.grp)});
+        }));
         // charge de la promotion et plafond
         const depasse = [];
         travaillees().forEach(([s]) => {
@@ -857,6 +889,7 @@
         el.value = affiche(n);
         if (n === avant) return true;
         if (n) v[cle] = n; else delete v[cle];
+        if (details[cle]?.grp && details[cle].grp.length !== n) { delete details[cle].grp; message(`ⓘ Nombre changé${N}: les groupes de cette case repassent dans l'ordre des colonnes.`, 'info', true); }
         aVider.delete(cle);
         journal.push({cle, avant, apres: n});
         envoyer(cle); calculer();
@@ -1209,6 +1242,7 @@
                 else if (!pleines.length) message('ⓘ Case vide : saisissez une séance pour régler sa salle ou une évaluation.', 'info');
             }
         }
+        dessinerGroupesDetail(cles);
         // ordre entre types dans la semaine (ex-« précédences ») et remarques : seulement pour la semaine
         const noms = new Set(types.map((t) => t.type)), paires = [['cmtd', 'CM', 'TD'], ['tdtp', 'TD', 'TP']].filter(([, a, b]) => noms.has(a) && noms.has(b));
         const fs = $('cel-ordre'); fs.querySelectorAll('label').forEach((x) => x.remove());
@@ -1231,6 +1265,47 @@
         }
     }
     function retourGrille(e) { if (e.key === 'Escape') { e.preventDefault(); elementActif()?.focus(); } }
+    // groupes des cases sélectionnées : un bouton par groupe ; cliquer ajoute le groupe à toutes les cases, ou le retire s'il y est partout
+    function dessinerGroupesDetail(cles) {
+        const z = $('cel-groupes'), types1 = [...new Set(cles.map((c) => c.split('|')[2]))];
+        z.hidden = !cles.length;
+        if (!cles.length) return;
+        if (types1.length > 1) { z.innerHTML = `<span class="pm-discret">Groupes${N}: sélectionnez des cases d'un même type de séance.</span>`; return; }
+        const t = typeDe(Number(types1[0])), liste = listeGroupes(t);
+        if (!liste.length) { z.innerHTML = `<span class="pm-discret">Groupes${N}: choisissez d'abord le découpage du type dans l'entête.</span>`; return; }
+        const eff = Object.fromEntries(cles.map((c) => [c, v[c] ? groupesCase(c) : []]));
+        const choisies = cles.filter((c) => v[c] && details[c]?.grp).length, pleines = cles.filter((c) => v[c]).length;
+        z.innerHTML = `<span class="pm-cel-groupes-tit" id="cel-groupes-tit">Groupes <span class="pm-ref">6.1.1</span></span>`
+            + liste.map((g) => { const n = cles.filter((c) => eff[c].includes(g.id)).length, etat = n === cles.length ? 'true' : n ? 'mixed' : 'false';
+                return `<button type="button" class="pm-grp" aria-pressed="${etat}" data-g="${esc(g.id)}" title="${esc(g.titre)}${etat === 'mixed' ? ` · dans ${n} case${n > 1 ? 's' : ''} sur ${cles.length}` : ''}" ${ro() ? 'disabled' : ''}>${etat === 'true' ? '✓ ' : etat === 'mixed' ? '– ' : ''}${esc(g.lib)}</button>`; }).join('')
+            + `<span class="pm-discret">${!pleines ? 'cliquez un groupe pour créer la séance' : choisies === pleines ? 'choisis à la main' : choisies ? `choisis à la main dans ${choisies} case${choisies > 1 ? 's' : ''} sur ${pleines}` : 'automatiques (ordre des colonnes)'}</span>`
+            + (choisies && !ro() ? `<button type="button" class="pm-btn pm-petit" id="grp-auto" title="Les groupes repassent dans l'ordre des colonnes (règle de la v1) ; le nombre de séances ne change pas">↺ Réinitialiser</button>` : '');
+        z.querySelectorAll('.pm-grp').forEach((b) => {
+            b.addEventListener('mousedown', (e) => e.preventDefault()); // garde le focus dans la grille
+            b.addEventListener('click', () => {
+                const g = b.dataset.g, partout = b.getAttribute('aria-pressed') === 'true', snap = cles.length > 1 ? photo() : null;
+                cles.forEach((c) => {
+                    const l = new Set(eff[c]);
+                    if (partout) l.delete(g); else l.add(g);
+                    const ordre = liste.map((x) => x.id).filter((x) => l.has(x));
+                    if (ordre.length) { v[c] = ordre.length; details[c] = {...details[c], grp: ordre}; } else { delete v[c]; if (details[c]) delete details[c].grp; }
+                    const i = inputDe(c); if (i) i.value = affiche(v[c]);
+                    envoyer(c);
+                });
+                cles.forEach(decorer); calculer();
+                if (snap) toast(`${libGroupe(t, g)} ${partout ? 'retiré de' : 'ajouté à'} ${cles.length} cases.`, snap);
+                majCellule();
+            });
+        });
+        $('grp-auto')?.addEventListener('click', () => {
+            const snap = photo(), n = cles.filter((c) => details[c]?.grp).length;
+            cles.forEach((c) => { if (details[c]) delete details[c].grp; });
+            colonnes().filter((c) => c.t === t).forEach((c) => travaillees().forEach(([s]) => decorer(k(s, c.e.id, t.id))));
+            calculer(); majCellule();
+            toast(`Groupes de ${pluriel(n, 'case', 'cases')} repassés dans l'ordre des colonnes.`, snap);
+            elementActif()?.focus();
+        });
+    }
     function appliquer(champ, valeur, libelle) {
         const pleines = clesSelection().filter((c) => v[c]);
         const snap = pleines.length > 1 ? photo() : null;

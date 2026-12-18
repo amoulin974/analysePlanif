@@ -30,3 +30,12 @@ Wireframe cliquable de l'écran le plus important de la v2 (itération 1). Fichi
 - Retrait (type, enseignant, promotion) qui ferait perdre des séances : confirmation à côté de l'élément, avec séances et semaines perdues, « Vider d'abord » / « Retirer quand même » / « Annuler », puis bandeau « Annuler ». Dans toute confirmation, le focus est d'abord sur « Annuler » : un Entrée réflexe n'applique rien (18/12/2026, ergonome). Changer de découpage montre l'effet en heures étudiant face à la maquette. « Remplacer… » change un enseignant en gardant ses séances.
 - Lecture seule (pas de droit, promotion fermée, promotion verrouillée, année close) : la raison et à qui s'adresser ; autre année : bandeau violet ; coupure de connexion : saisie suspendue, saisies non confirmées listées et renvoyées.
 - La zone « Simuler » (propre au wireframe) déclenche ces situations, charge un « Gros module » (8 enseignants, septembre à janvier) et montre les deux réponses possibles à la question ouverte sur les modules communs : case « Réunir » par type, ou règle fixe (CM et contrôle réunis, le reste additionné).
+
+## À l'essai, non décidé : groupes de chaque séance (18/12/2026)
+
+Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre des colonnes décide). Le responsable a demandé de maquetter la proposition « groupes choisis case par case » pour se faire une idée.
+
+- Par défaut, les groupes d'une semaine sont répartis dans l'ordre des colonnes (règle de la v1), visible au survol d'une case.
+- Le détail d'une case montre un bouton par groupe (identifiant Hyperplanning, ou G1, G2… si les promotions sont réunies) ; cliquer ajoute le groupe ou le retire, et le nombre de la case en découle. Avec plusieurs cases sélectionnées (une colonne entière, des cases non adjacentes avec Ctrl), le clic s'applique à toutes : le bouton est coché si le groupe est dans toutes les cases, en pointillé s'il n'est que dans certaines.
+- Une case aux groupes choisis a son nombre souligné en pointillé. « ↺ Réinitialiser » remet les cases sélectionnées dans l'ordre des colonnes, sans changer le nombre de séances ; taper un autre nombre dans une case fait de même.
+- Alerte « à vérifier » quand un groupe a plus de séances qu'un autre dans la semaine.
