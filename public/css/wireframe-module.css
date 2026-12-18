@@ -310,3 +310,14 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-cel-l2 .pm-champ-large textarea { min-height: 38px; }
 .pm-cel-l2 .pm-champ-large .pm-ref { display: none; }
 .pm.pm-refs .pm-cel-l2 .pm-champ-large .pm-ref { display: inline; }
+
+/* La ligne des totaux n'est plus figée en bas (18/12/2026) : sur un semestre long, la vue d'ensemble des semaines prime.
+   Elle reste figée à gauche (colonne Semaine) et à droite (charge) comme les autres lignes. */
+.pm-grille tfoot th, .pm-grille tfoot td { position: static; }
+.pm-grille tfoot th.pm-sem { position: sticky; left: 0; bottom: auto; }
+.pm-grille tfoot td.pm-charge { position: sticky; right: 0; bottom: auto; }
+.pm-ecran > .pm-boite { scroll-padding-bottom: 0; }
+.pm-nom { width: 16em; }
+.pm-elements { margin-top: 10px; }
+.pm-elements caption { text-align: left; font-size: 13px; font-weight: 600; color: var(--pl-texte-2); padding-bottom: 4px; }
+.pm-elements .pm-badge { margin-left: 4px; }

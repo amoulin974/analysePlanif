@@ -80,7 +80,7 @@
         {
           "id": "F6",
           "nom": "Garder ses repères en faisant défiler la grille",
-          "comment": "Les noms des enseignants, la colonne Semaine, la ligne des totaux et la charge restent visibles.",
+          "comment": "Les noms des enseignants, la colonne Semaine et la charge restent visibles ; la ligne des totaux est en bas de la grille.",
           "refs": [
             "UC-4"
           ]
@@ -310,8 +310,8 @@
         },
         {
           "id": "F30",
-          "nom": "Renseigner l'identité",
-          "comment": "Pôle, couleur, « hors présence des élèves ».",
+          "nom": "Renseigner l'identité et les noms du module",
+          "comment": "Nom usuel (liste des modules), nom emploi du temps (Hyperplanning), nom officiel repris de la maquette ; code Apogée de chaque élément ; pôle, couleur, « hors présence des élèves ».",
           "refs": [
             "3.4.1"
           ]

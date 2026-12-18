@@ -4,9 +4,9 @@ Wireframe cliquable de l'écran le plus important de la v2 (itération 1). Fichi
 
 ## Disposition
 
-- L'écran tient dans la fenêtre ; seule la grille défile. En-têtes, colonne Semaine, ligne des totaux et charge de la promotion restent visibles. La grille est centrée quand elle est plus étroite que la page.
+- L'écran tient dans la fenêtre ; seule la grille défile. En-têtes, colonne Semaine et charge de la promotion restent visibles. La ligne des totaux est en bas de la grille et ne reste pas affichée en permanence : sur un semestre long, la vue d'ensemble des semaines prime (18/12/2026). La grille est centrée quand elle est plus étroite que la page.
 - Barre du module (bandeau à la couleur de marque) : titre, formation porteuse, état d'enregistrement, présence des autres, boutons Raccourcis, Salles, Grille seule, Historique ; puis totaux face à la maquette et compteurs d'alertes (« bloque l'export », « à vérifier »), chaque alerte menant à sa case.
-- Entête repliable (identité, promotions, types de séance, enseignants) : le lien dit « Modifier l'entête », « Réduire l'entête » ouverte, « Voir l'entête » en lecture seule.
+- Entête repliable (identité, promotions, types de séance, enseignants). Identité : trois noms (officiel, repris de la maquette ; usuel, pour la liste des modules et le titre ; emploi du temps, pour Hyperplanning) et, pour chaque élément de maquette, le code Apogée à saisir. Le lien dit « Modifier l'entête », « Réduire l'entête » ouverte, « Voir l'entête » en lecture seule.
 - **Détail** juste au-dessus de la grille, à sa largeur, hauteur fixe (la grille ne saute pas), fond de la sélection, pointe sur la colonne active, type de séance rappelé. Pour une case : salle et évaluation. Pour une semaine (colonne Remarques) : ordre entre les types et les deux remarques. Il ne cache aucune case ; il se ferme par une croix (choix mémorisé).
 - L'aide clavier n'est pas dans le détail : panneau « Raccourcis » (bouton ou touche `?`), affiché d'office à la première visite.
 
