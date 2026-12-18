@@ -6,6 +6,10 @@ Production : hébergement mutualisé o2switch (Apache, PHP 8.4, SQLite), site d
 
 Après un `git push` : sur le serveur (SSH ou terminal de cPanel), dans le dossier du site, `sh outils/deployer.sh` (récupère la version, installe les dépendances, vide le cache, met la base à jour, importe l'analyse). Remarques et validations sont conservées dans `data/analyse.sqlite`, qui n'est jamais dans le dépôt.
 
+## Sans SSH (réseau qui bloque le port 22)
+
+Avec le compte `admin`, ouvrir `/admin/mise-a-jour` (en production : `https://gestscol.fr/adminPlanif/admin/mise-a-jour`) puis « Mettre le site à jour depuis GitHub ». La page fait la même chose que `deployer.sh`, en deux requêtes enchaînées : `git pull --ff-only`, `composer install --no-dev` seulement si `composer.lock` a changé (composer cherché dans `~/bin`), écriture du fichier `VERSION` (le cache de la version précédente est mis de côté par `public/index.php`), puis mise à jour de la base et import de l'analyse. Conditions : le site est un clone git dont l'origine est en HTTPS, et l'hébergement autorise `proc_open` (c'est le cas chez o2switch). En cas d'échec, la page affiche la sortie des commandes.
+
 ## Configuration du serveur
 
 `.env.local` (modèle : `env.serveur.exemple`) : `APP_ENV=prod`, `APP_SECRET`, `APP_CHEMIN` (sous-dossier du site, utilisé par `public/index.php` pour construire les liens), `DATABASE_URL` SQLite, et les mots de passe hachés des comptes.
