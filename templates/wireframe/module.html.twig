@@ -438,10 +438,10 @@
         const faire = () => { const snap = photo(); autresPromotions.splice(autresPromotions.indexOf(p), 1); promotions.push(p); enregistrerSimple(); tout(); toast(`Promotion ${p.nom} ajoutée.`, snap); };
         if (!perdues.length) { faire(); return; }
         confirmer({
-            ancre: ev.currentTarget, titre: `Ajouter ${p.nom} ?`,
-            html: `<p>${esc(p.nom)} n'a pas cours en ${perdues.join(', ')} : ${perdues.length > 1 ? 'ces semaines disparaîtraient' : 'cette semaine disparaîtrait'} de la grille.</p>
-                   ${n ? `<p><strong>${pluriel(n, 'séance y est planifiée', 'séances y sont planifiées')}</strong> : elles ne seraient pas supprimées, mais signalées comme à replacer.</p>` : ''}
-                   <p class="pm-discret">À maquetter : proposer une correspondance de semaines (règle 3.4.5).</p>`,
+            ancre: ev.currentTarget, titre: `Ajouter ${p.nom} au module ?`,
+            // à maquetter plus tard : proposer une correspondance de semaines (règle 3.4.5)
+            html: `<p>La grille ne garde que les semaines où <strong>toutes</strong> les promotions du module ont cours. ${esc(p.nom)} n'a pas cours en ${perdues.join(' et ')} (période en entreprise) : ${perdues.length > 1 ? 'ces semaines disparaîtraient' : 'cette semaine disparaîtrait'} de la grille.</p>
+                   ${n ? `<p><strong>${pluriel(n, 'séance est déjà placée', 'séances sont déjà placées')}</strong> sur ${perdues.length > 1 ? 'ces semaines' : 'cette semaine'}. Elles ne seraient pas supprimées : elles apparaîtraient dans les alertes « à replacer », pour être déplacées sur d'autres semaines.</p>` : ''}`,
             boutons: [{lib: 'Ajouter quand même', cls: 'pm-principal', action: faire}, {lib: 'Annuler', cls: 'pm-leger', action: () => $('promo-ajout').focus()}],
         });
     });
