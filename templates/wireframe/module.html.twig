@@ -189,11 +189,6 @@
         <label><input type="checkbox" id="s-annee"> Autre année que l'année par défaut</label>
         <label><input type="checkbox" id="s-coupe"> Couper la connexion</label>
         <button type="button" class="pm-btn" id="s-gros" title="8 enseignants, de début septembre à fin janvier">Gros module</button>
-        <label title="Question ouverte (3.4.6) : additionner ou réunir les groupes des promotions d'un module commun">Module commun
-            <select id="s-communs">
-                <option value="choix">case « Réunir » par type</option>
-                <option value="fixe">règle fixe : CM et contrôle réunis</option>
-            </select></label>
         <label><input type="checkbox" id="s-refs"> Afficher les références de l'analyse</label>
         <button type="button" class="pm-btn" id="s-reinit" title="Entre deux participants d'un test : détail ouvert, pas de grille seule, colonne Remarques à sa largeur d'origine, données d'origine">Réinitialiser l'affichage</button>
     </section>
@@ -255,7 +250,7 @@
         'S3 D FA': D('S3 D FA', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['TP dangereux', 'TP', 2]]),
     };
     const PROMO = "{{ path('wireframe_promotion') }}";
-    let regleCommuns = 'choix'; // question ouverte : 'choix' (case « Réunir » par type) ou 'fixe' (CM et contrôle réunis, le reste additionné)
+    const regleCommuns = 'choix'; // décidé le 18/12/2026 : case « Réunir les promotions » par type
     const decoupagesDe = (promo, nature) => (DECOUPAGES[promo] || []).filter((x) => x.nature === nature);
     const reunit = (t) => promotions.length > 1 && (regleCommuns === 'fixe' ? (t.type === 'CM' || t.type === 'Contrôle') : t.reunir);
     function groupesDe(t) {
@@ -1568,7 +1563,6 @@
         $('b-coupe').hidden = !coupe;
         tout();
     });
-    $('s-communs').addEventListener('change', (e) => { regleCommuns = e.target.value; tout(); });
     $('s-refs').addEventListener('change', (e) => { pm.classList.toggle('pm-refs', e.target.checked); mesurer(); });
     function voirSalles(oui) {
         pm.classList.toggle('pm-confort', oui);

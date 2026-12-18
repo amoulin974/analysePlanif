@@ -18,10 +18,6 @@ Les groupes se définissent dans la promotion, par **découpages** : un nom, un
 - **Calendrier** : semaines cochées, plafond hérité (33 h) modifiable par semaine, férié signalé.
 - **Modules** : la liste des modules de la promotion et les découpages qu'ils utilisent.
 
-## À trancher
-
-- Module commun à plusieurs promotions : additionner ou réunir les groupes (question ouverte du 18/12/2026, montrée dans le wireframe du module).
-
 ## Simuler
 
 Lecture seule (pas de droit, promotion verrouillée), promotion reconduite de l'an dernier (identifiants à revoir), références de l'analyse, retour aux données d'origine.
