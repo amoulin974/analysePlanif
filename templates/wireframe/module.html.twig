@@ -166,7 +166,8 @@
         <span><span class="pm-e" style="position:static">É</span> évaluation</span>
         <span><span class="pm-ic bloquant">⛔</span> bloque l'export ou non enregistrée</span>
         <span><span class="pm-ic attention">⚠</span> à vérifier</span>
-        <span>bande hachurée : semaine sans cours</span>
+        <span>bande hachurée : semaine sans cours</span>
+        <span>🔒 ligne grisée : une promotion du module n'a pas cours, lecture seule</span>
         <span>cadre de couleur et initiales : case où travaille quelqu'un d'autre (nom au survol)</span>
     </p>
 
@@ -304,8 +305,10 @@
     const ensDe = (id) => enseignants.find((e) => e.id === id);
     const ro = () => lecture !== '' || coupe;
     const hors = () => new Set(promotions.flatMap((p) => p.hors));
-    const semaines = () => { const h = hors(); return calendrier.filter(([s]) => !h.has(s)); };
-    const travaillees = () => semaines().filter((c) => !c[3]);
+    // toutes les semaines restent affichées ; celles où une promotion n'a pas cours sont grisées, en lecture seule (18/12/2026)
+    const semaines = () => calendrier;
+    const travaillees = () => { const h = hors(); return calendrier.filter((c) => !c[3] && !h.has(c[0])); };
+    const absentes = (s) => promotions.filter((p) => p.hors.includes(s)).map((p) => p.nom);
     const seances = (filtre) => Object.entries(v).filter(([c, n]) => n && filtre(c.split('|'))).reduce((a, [, n]) => a + n, 0);
     const colonnes = () => { const c = []; enseignants.forEach((e) => types.forEach((t) => { if (e.t.has(t.id)) c.push({e, t}); })); return c; };
     const nomEns = (e) => e.id === SANS ? 'sans enseignant' : e.nom;
@@ -440,8 +443,8 @@
         confirmer({
             ancre: ev.currentTarget, titre: `Ajouter ${p.nom} au module ?`,
             // à maquetter plus tard : proposer une correspondance de semaines (règle 3.4.5)
-            html: `<p>La grille ne garde que les semaines où <strong>toutes</strong> les promotions du module ont cours. ${esc(p.nom)} n'a pas cours en ${perdues.join(' et ')} (période en entreprise) : ${perdues.length > 1 ? 'ces semaines disparaîtraient' : 'cette semaine disparaîtrait'} de la grille.</p>
-                   ${n ? `<p><strong>${pluriel(n, 'séance est déjà placée', 'séances sont déjà placées')}</strong> sur ${perdues.length > 1 ? 'ces semaines' : 'cette semaine'}. Elles ne seraient pas supprimées : elles apparaîtraient dans les alertes « à replacer », pour être déplacées sur d'autres semaines.</p>` : ''}`,
+            html: `<p>On ne place des séances que sur les semaines où <strong>toutes</strong> les promotions du module ont cours. ${esc(p.nom)} n'a pas cours en ${perdues.join(' et ')} (période en entreprise) : ${perdues.length > 1 ? 'ces semaines resteraient' : 'cette semaine resterait'} dans la grille, mais grisée${perdues.length > 1 ? 's' : ''} et en lecture seule.</p>
+                   ${n ? `<p><strong>${pluriel(n, 'séance est déjà placée', 'séances sont déjà placées')}</strong> sur ${perdues.length > 1 ? 'ces semaines' : 'cette semaine'}. Elles ne seraient pas supprimées et resteraient visibles, signalées « à replacer » dans les alertes, pour être déplacées sur d'autres semaines.</p>` : ''}`,
             boutons: [{lib: 'Ajouter quand même', cls: 'pm-principal', action: faire}, {lib: 'Annuler', cls: 'pm-leger', action: () => $('promo-ajout').focus()}],
         });
     });
@@ -630,6 +633,14 @@
                     + `<td class="pm-remcol pm-bloc" title="${esc(vac)}">${esc(vac)}</td><td class="pm-charge"></td></tr>`;
                 return;
             }
+            if (hors().has(s)) { // une promotion du module n'a pas cours : semaine visible, grisée, en lecture seule
+                const qui = absentes(s).join(', '), nS = seances(([ss]) => ss === s);
+                h += `<tr class="pm-absente" data-s="${s}"><th scope="row" class="pm-sem"><span class="pm-s">${s}</span> <span class="pm-date">${date}</span><span class="pm-note">🔒 ${esc(qui)} sans cours</span></th>`
+                    + cols.map((c, i) => { const n = v[k(s, c.e.id, c.t.id)]; return `<td class="${debutBloc(i) ? 'pm-bloc' : ''}" data-c="${i}"${n ? ` title="${esc(position(k(s, c.e.id, c.t.id)))}${N}: à replacer"` : ''}>${n ? `<span class="pm-a-replacer">${affiche(n)}</span>` : ''}</td>`; }).join('')
+                    + types.map((t, i) => `<td class="pm-calc${i === 0 ? ' pm-bloc' : ''}"></td>`).join('')
+                    + `<td class="pm-remcol pm-bloc" title="Lecture seule${N}: ${esc(qui)} n'a pas cours cette semaine">${nS ? `⚠ ${pluriel(nS, 'séance à replacer', 'séances à replacer')}` : `Lecture seule${N}: ${esc(qui)} sans cours`}</td><td class="pm-charge"></td></tr>`;
+                return;
+            }
             h += `<tr data-r="${r}" data-s="${s}"><th scope="row" class="pm-sem"><span class="pm-s">${s}</span> <span class="pm-date">${date}</span>${note ? `<span class="pm-note">ⓘ ${esc(note)}</span>` : ''}</th>`;
             cols.forEach((c, i) => {
                 const cle = k(s, c.e.id, c.t.id);
@@ -723,7 +734,7 @@
         types.filter((t) => t.sansDecoupage).forEach((t) => alertes.push({niv: 'bloquant', txt: `${libType(t)} : découpage en groupes à choisir pour ${promotions.filter((p) => !decoupagesDe(p.nom, t.type).some((x) => x.nom === t.dec?.[p.nom])).map((p) => p.nom).join(', ')} (entête). Bloque l'export vers Hyperplanning.`}));
         if (nonConfirmees.size) alertes.push({niv: 'bloquant', txt: `${pluriel(nonConfirmees.size, 'saisie non enregistrée', 'saisies non enregistrées')} : renvoi à la reconnexion.`, cle: [...nonConfirmees][0]});
         const nh = seances(([s]) => h.has(s));
-        if (nh) alertes.push({niv: 'bloquant', txt: `${pluriel(nh, 'séance', 'séances')} sur des semaines qui ne sont plus communes aux promotions (${[...new Set(Object.keys(v).filter((c) => v[c] && h.has(c.split('|')[0])).map((c) => c.split('|')[0]))].join(', ')}) : à replacer.`});
+        if (nh) alertes.push({niv: 'bloquant', txt: `${pluriel(nh, 'séance', 'séances')} sur des semaines où une promotion du module n'a pas cours (lignes grisées)${N}: à replacer sur d'autres semaines.`, semaines: [...new Set(Object.keys(v).filter((c) => v[c] && h.has(c.split('|')[0])).map((c) => c.split('|')[0]))]});
         // maquette
         const tot = $('totaux'); tot.innerHTML = '';
         for (const nom of [...new Set(types.map((t) => t.type))]) {
@@ -786,7 +797,7 @@
         const p = $('alertes');
         p.innerHTML = section('bloquant', "Bloque l'export") + section('attention', 'À vérifier') || '<p>✓ Aucune alerte.</p>';
         p.querySelectorAll('[data-aller]').forEach((x) => x.addEventListener('click', () => { p.hidden = true; dessinerAlertes(); allerCle(x.dataset.aller); }));
-        p.querySelectorAll('[data-sem]').forEach((x) => x.addEventListener('click', () => { p.hidden = true; dessinerAlertes(); const tr = grille.querySelector(`tr[data-s="${x.dataset.sem}"]`); if (tr) aller(Number(tr.dataset.r), 0); }));
+        p.querySelectorAll('[data-sem]').forEach((x) => x.addEventListener('click', () => { p.hidden = true; dessinerAlertes(); const tr = grille.querySelector(`tr[data-s="${x.dataset.sem}"]`); if (tr?.dataset.r) aller(Number(tr.dataset.r), 0); else tr?.scrollIntoView({block: 'center'}); }));
     }
     function basculerAlertes(forcer) {
         const p = $('alertes'); p.hidden = forcer !== undefined ? !forcer : !p.hidden; dessinerAlertes();
