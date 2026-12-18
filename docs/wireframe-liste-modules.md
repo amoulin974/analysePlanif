@@ -1,23 +1,23 @@
-# Liste des modules (`/wireframes/liste-modules`) — plan, à construire
+# Liste des modules (`/wireframes/liste-modules`)
 
-**État : plan proposé par le skill `/maquette` le 16/12/2026, pas encore validé ni construit.** Une fois la maquette construite et relue (ergonome, web designer), ce document deviendra celui des décisions, sur le modèle de `docs/wireframe-module.md`.
+Wireframe cliquable de la liste des modules (itération 1), construit le 18/12/2026 à partir du plan du 16/12, relu par l'ergonome et le web designer, recommandations appliquées à la demande du responsable. Fichiers : `templates/wireframe/liste-modules.html.twig` et `public/css/wireframe-liste-modules.css`, qui reprend les composants de `wireframe-module.css`. Cas UC-34 ; actions 0.2.2, 3.1.1, 3.1.2, 3.1.3. Ouvrir un module mène à `/wireframes/module`.
 
-Itération 1. Cas UC-34 « Trouver et ouvrir un module » ; actions 3.1.1 (itération 1), 0.2.2 et 3.1.3 (itération 2), 3.1.2 (itération 4). Ouvrir un module mène à la maquette de l'écran d'un module (`/wireframes/module`).
+## Décisions à garder
 
-## Ce qui est prévu
-
-- **Filtres sur la page** (0.2.2, 3.1.1, 3.1.3) : périmètre (composante, département, formation) ; promotion, parcours, nature (ressource, SAÉ…), pôle ; recherche par nom ou code Apogée ; « Tous les modules / Mes modules ». Les filtres actifs sont rappelés en pastilles qu'on peut retirer une à une. L'année reste dans la barre d'application (bandeau violet pour une autre année).
-- **Tableau** selon la charte : en-tête figé, lignes de 36 px, ligne entière cliquable pour ouvrir, actions secondaires dans un menu « … », codes en chasse fixe. Colonnes proposées : code Apogée, nom usuel du module (nom officiel en infobulle ; décision du 18/12/2026), promotions, nature, pôle, enseignants (résumé), avancement face à la maquette (« ✓ 42 / 42 h », « ⚠ 27 / 24 h »), compteurs d'alertes (« ⛔ 1 bloque l'export »), état de la promotion (ouverte, fermée, verrouillée).
-- **Variantes d'UC-34** : module partagé avec la mention « partagé avec » sa formation porteuse ; ligne en lecture seule avec une pastille ⓘ qui dit pourquoi ; aucun résultat, avec le rappel des filtres actifs.
-- **Zone « Simuler »** : profils (enseignant, responsable de formation, personne sans module), liste vide, grosse liste (80 modules), arrivée depuis un bilan avec lien de retour (3.1.2).
-- **Fichiers** : `templates/wireframe/liste-modules.html.twig`, `public/css/wireframe-liste-modules.css`, route `wireframe_liste-modules` dans `WireframeController`, lien dans `templates/wireframe/index.html.twig`.
+- **Filtres sur la page** (0.2.2, 3.1.1) : recherche par nom (usuel ou officiel) ou code Apogée ; périmètre (département, formation) ; promotion, parcours, nature, pôle. « Regrouper » (non, par promotion, par pôle) est à droite, séparé des filtres. L'année reste dans la barre d'application.
+- **Tous les modules / Mes modules** (3.1.3) : bascule en tête de page ; activée d'office à la première visite d'un enseignant.
+- **Filtres actifs** rappelés en jetons neutres (fond d'en-tête, pas la couleur info), retirables un à un, « Tout effacer » en lien. Le nombre de modules est annoncé seul (`role=status`), pas toute la zone. Une promotion filtrée donne un lien vers sa page.
+- **Tableau** : première ligne d'en-tête à la couleur de marque (charte du 18/12/2026), figée ; tri par colonne (`aria-sort`, flèche ▲▼ de 12 px sur la colonne triée, ↕ seulement au survol) ; lignes de 36 px sans retour à la ligne (pôle et enseignants tronqués, en entier dans l'infobulle) ; toute la ligne ouvre le module ; nom usuel affiché, nom officiel en infobulle ; codes en chasse fixe.
+- **Colonnes** : code Apogée, module, promotions (avec « ⓘ fermée » ou 🔒), nature, pôle, enseignants (deux noms puis « +n »), maquette en heures étudiant (pastille alignée à droite), alertes, lecture seule. Une pastille d'alerte mène aux alertes du module (`#alertes`). « Lecture seule » n'est écrit que quand c'est le cas, avec la raison.
+- **Module partagé** : mention « partagé avec » ; en regroupement par promotion, un module commun dit « aussi dans S3 D FI ».
+- **Liste vide** : le dit, rappelle les filtres actifs, propose de tout effacer ; texte propre à la personne sans module.
+- Les filtres sont mémorisés dans le navigateur, page par page.
 
 ## À trancher (la maquette les montre sans les décider)
 
-1. **Mémorisation des filtres, contradiction dans l'analyse** : 3.1.3 dit « mémorisé d'une connexion à l'autre » ; la question tranchée sur les réglages d'affichage dit « pour la session seulement » ; 0.2.2 dit « mémorisé page par page ». La maquette mémorise dans le navigateur ; à régler par `/trancher`.
-2. **Colonnes du tableau** : non décrites dans l'analyse ; celles ci-dessus sont des hypothèses.
-3. **Tri et regroupement** (par promotion, par pôle ou à plat) : non décidés ; tri par colonne et regroupement au choix dans « Simuler ».
+1. **Mémorisation des filtres** : 3.1.3 dit « mémorisé d'une connexion à l'autre » ; la question tranchée sur les réglages d'affichage dit « pour la session seulement » ; 0.2.2 dit « mémorisé page par page ». À régler par `/trancher`.
+2. **Colonnes** : celles ci-dessus restent des hypothèses à valider avec les collègues.
 
-## Suite
+## Simuler
 
-Valider ce plan, puis relancer `/maquette liste-modules UC-34` : construction, relecture en parallèle par les agents `ergonome` et `webdesigner`, choix des recommandations, puis mise à jour de ce document.
+Profils (responsable de formation, enseignant, personne sans module), grosse liste (80 modules), arrivée depuis un bilan avec lien de retour (3.1.2), oubli des filtres mémorisés.

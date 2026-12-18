@@ -718,10 +718,10 @@
     },
     {
       "code": "1.2.3",
-      "nom": "Définir les groupes CM, TD et TP",
+      "nom": "Définir les découpages en groupes et leurs groupes Hyperplanning",
       "qui": null,
       "v1": "Par type : libellé, numéro ADE, code Hyperplanning, salle prioritaire ; ajout, modification, suppression avec confirmation",
-      "v2": "v2 : effectif de chaque groupe. Saisie à la main conservée ; un import depuis Hyperplanning ou ScoDoc pourra s'y ajouter",
+      "v2": "v2 : effectif de chaque groupe. Saisie à la main conservée ; un import depuis Hyperplanning ou ScoDoc pourra s'y ajouter Règle (18/12/2026, à la demande de l'ancien développeur) : la promotion définit ses découpages en groupes : chacun a un nom, une nature (CM, TD, TP ou contrôle) et un nombre de groupes, par exemple « TP standard », 3 groupes, et « TP dangereux », 6 groupes. Chaque groupe d'un découpage a un libellé, un effectif et un ou plusieurs identifiants de groupe Hyperplanning (par exemple le groupe « CM » relié aux trois groupes de TD). Les modules ne saisissent plus de nombre de groupes : ils choisissent un découpage (3.4.6). Changer le nombre de groupes d'un découpage utilisé, ou le supprimer, montre d'abord les modules touchés et l'effet sur leurs séances et leur coût, puis demande confirmation.",
       "tache": "1.2",
       "ordre": 3,
       "colonne": "v1",
@@ -805,7 +805,7 @@
       "nom": "Reconduire une promotion l'année suivante",
       "qui": null,
       "v1": null,
-      "v2": "v2 : avec ses champs, sa maquette, ses groupes et ses semaines ; l'outil propose de garder la même maquette, sauf si une nouvelle maquette s'applique à ce semestre (voir étape 11)",
+      "v2": "v2 : avec ses champs, sa maquette, ses groupes et ses semaines ; l'outil propose de garder la même maquette, sauf si une nouvelle maquette s'applique à ce semestre (voir étape 11) Règle (18/12/2026) : les découpages et leurs identifiants Hyperplanning sont recopiés ; comme ces identifiants peuvent changer d'une année à l'autre, ils sont à revoir avant le premier export (1.6.4).",
       "tache": "1.2",
       "ordre": 7,
       "colonne": "v2-minimum",
@@ -1250,7 +1250,7 @@
       "nom": "Vérifier les codes Hyperplanning nécessaires à l'export",
       "qui": null,
       "v1": "— (un code manquant n'apparaît qu'au moment de l'export)",
-      "v2": "v2 : liste des promotions, groupes, enseignants et types de salle sans code Hyperplanning, avec un lien vers l'écran où le saisir ; à faire avant l'export (6.1)",
+      "v2": "v2 : liste des promotions, groupes, enseignants et types de salle sans code Hyperplanning, avec un lien vers l'écran où le saisir ; à faire avant l'export (6.1) Règle (18/12/2026) : la liste comprend les groupes de découpage sans identifiant Hyperplanning, avec un lien vers la page de la promotion (1.2.3).",
       "tache": "1.6",
       "ordre": 4,
       "colonne": "v2-minimum",
@@ -1752,7 +1752,7 @@
       "nom": "Définir les groupes du module",
       "qui": null,
       "v1": "N'existe pas : le module utilise les groupes de sa promotion (1.2.3)",
-      "v2": "v2 (décidé le 10/12/2026) : le nombre de groupes dépend du module, pas seulement de la promotion (option suivie par une partie de la promotion, TP en demi-groupes, promotions réunies). Par défaut, l'outil le déduit des promotions du module : un groupe de CM pour toutes ensemble, la somme de leurs groupes de TD et de TP ; l'acteur ajuste ensuite le nombre de groupes, type par type. Pour l'instant, on ne dit pas quels groupes de promotion composent chaque groupe du module. Ces groupes servent au contrôle du coût (3.6.2).",
+      "v2": "v2 : le nombre de groupes dépend du module, pas seulement de la promotion (option suivie par une partie de la promotion, TP en demi-groupes, promotions réunies). Règle (18/12/2026, remplace celle du 10/12/2026 où le module ajustait un nombre de groupes) : chaque type de séance du module (couple type, durée) choisit, dans chacune de ses promotions, un découpage de même nature (1.2.3) ; plusieurs types peuvent utiliser le même découpage (un TP de 3 h et un TP de 1,5 h sur « TP standard »). Le nombre de groupes du type vient des découpages choisis : on ne le saisit plus. Une option suivie par une partie de la promotion est un découpage de la promotion (« Option cybersécurité », 1 groupe). Ces groupes servent au contrôle du coût (3.6.2) et à l'export vers Hyperplanning (6.1.1). Pour un module commun à plusieurs promotions, additionner ou réunir leurs groupes reste à trancher.",
       "tache": "3.4",
       "ordre": 6,
       "colonne": "v2-minimum",
@@ -2403,7 +2403,7 @@
       "nom": "Exporter une promotion",
       "qui": null,
       "v1": "Fichier CSV : enseignant, durée, couleur, salle (ou salle par défaut du groupe), groupes, remarques, contrôles compris ; import à la main dans Hyperplanning. L'export s'arrête dès qu'un nombre de séances n'est pas entier",
-      "v2": "v2 : modules communs exportés vers les groupes de toutes leurs promotions ; type de salle avec le code Hyperplanning de sa famille ; un seul code Hyperplanning par enseignant ; séances sans enseignant exportées sans faux enseignant. Règles : le module est l'unité d'export, il part en entier ou pas du tout ; un module qui bloque (séances non entières, enseignant ou type de salle sans code) est exclu et listé, les autres partent. Chaque module a un état d'export : jamais exporté, exporté le…, modifié depuis l'export. Par défaut, seuls les modules jamais exportés partent, pour éviter les doublons. Un module modifié après export n'est pas réexporté automatiquement : il est signalé et l'utilisateur décide (réexport après suppression dans Hyperplanning, ou changement laissé dans Hyperplanning seul). Historique des exports (qui, quoi, quand) Question ouverte (10/12/2026) : faire correspondre les groupes du module (3.4.6) aux groupes Hyperplanning.",
+      "v2": "v2 : modules communs exportés vers les groupes de toutes leurs promotions ; type de salle avec le code Hyperplanning de sa famille ; un seul code Hyperplanning par enseignant ; séances sans enseignant exportées sans faux enseignant. Règles : le module est l'unité d'export, il part en entier ou pas du tout ; un module qui bloque (séances non entières, enseignant ou type de salle sans code) est exclu et listé, les autres partent. Chaque module a un état d'export : jamais exporté, exporté le…, modifié depuis l'export. Par défaut, seuls les modules jamais exportés partent, pour éviter les doublons. Un module modifié après export n'est pas réexporté automatiquement : il est signalé et l'utilisateur décide (réexport après suppression dans Hyperplanning, ou changement laissé dans Hyperplanning seul). Historique des exports (qui, quoi, quand) Règle (18/12/2026) : chaque séance part vers les identifiants Hyperplanning des groupes du découpage choisi pour son type, dans chaque promotion du module (1.2.3, 3.4.6) ; un groupe sans identifiant bloque le module, comme un enseignant sans code.",
       "tache": "6.1",
       "ordre": 1,
       "colonne": "v1",
@@ -3660,8 +3660,8 @@
       "acteurs": "toute personne qui a la modification en planification sur la formation.",
       "declencheur": "un nouveau public apparaît (ouverture d'un parcours, d'une modalité en alternance), ou une formation entre dans l'outil.",
       "preconditions": "la formation existe (UC-13) ; l'année est créée avec ses semaines (11.1.1) ; la formation a au moins une maquette (2.1.8).",
-      "scenario": "1. L'acteur choisit la formation et l'année, puis crée une promotion (1.2.1) : semestre, parcours et modalité dans des listes fermées, puis maquette suivie ; l'outil propose un libellé construit à partir de ces champs (par exemple « BUT Info S4 parcours A alternance »), modifiable.\n2. Il renseigne le code Hyperplanning (1.2.2).\n3. Il définit les groupes de CM, TD et TP (1.2.3) : libellé, effectif, code Hyperplanning.\n4. Il règle le calendrier (1.2.4) : l'outil propose toutes les semaines de l'année, l'acteur décoche celles où la promotion n'a pas cours (stage, période en entreprise) et peut les commenter ; il précise les jours d'ouverture type de la promotion (1.3.4).\n5. Il vérifie le volume horaire maximal (1.2.5) : hérité de la formation ou du département, le même plafond pour chaque semaine, que l'acteur peut remplacer pour une semaine, par exemple une semaine signalée parce qu'elle compte un férié ou une fermeture.\n6. L'outil enregistre la promotion, ouverte à la modification (1.2.8) ; elle peut recevoir des modules.",
-      "variantes": "- promotion de même semestre, parcours et modalité déjà existante pour l'année : refus, l'outil montre la promotion existante ;\n- semestre absent de la maquette choisie : refus ;\n- retirer une semaine qui contient des séances : l'outil montre ce qui serait perdu (modules, nombre de séances), demande confirmation, et le retrait reste annulable ;\n- changer la maquette suivie alors que des modules sont rattachés à des éléments de l'ancienne : les modules sont rattachés à l'élément de la nouvelle maquette copié de l'ancien ; ceux sans correspondance sont listés ;\n- supprimer un groupe : l'outil signale les modules qui l'utilisent ;\n- supprimer une promotion (1.2.6) : possible seulement si elle est vide (aucun module, aucune séance réalisée) ; une promotion qui a servi reste dans son année et n'est simplement pas reconduite (UC-2).",
+      "scenario": "1. L'acteur choisit la formation et l'année, puis crée une promotion (1.2.1) : semestre, parcours et modalité dans des listes fermées, puis maquette suivie ; l'outil propose un libellé construit à partir de ces champs (par exemple « BUT Info S4 parcours A alternance »), modifiable.\n2. Il renseigne le code Hyperplanning (1.2.2).\n3. Il définit les découpages en groupes (1.2.3) : pour chacun, un nom, une nature (CM, TD, TP, contrôle) et un nombre de groupes, par exemple « TP standard », 3 groupes, et « TP dangereux », 6 groupes ; pour chaque groupe, un libellé, un effectif et un ou plusieurs identifiants de groupe Hyperplanning.\n4. Il règle le calendrier (1.2.4) : l'outil propose toutes les semaines de l'année, l'acteur décoche celles où la promotion n'a pas cours (stage, période en entreprise) et peut les commenter ; il précise les jours d'ouverture type de la promotion (1.3.4).\n5. Il vérifie le volume horaire maximal (1.2.5) : hérité de la formation ou du département, le même plafond pour chaque semaine, que l'acteur peut remplacer pour une semaine, par exemple une semaine signalée parce qu'elle compte un férié ou une fermeture.\n6. L'outil enregistre la promotion, ouverte à la modification (1.2.8) ; elle peut recevoir des modules.",
+      "variantes": "- promotion de même semestre, parcours et modalité déjà existante pour l'année : refus, l'outil montre la promotion existante ;\n- semestre absent de la maquette choisie : refus ;\n- retirer une semaine qui contient des séances : l'outil montre ce qui serait perdu (modules, nombre de séances), demande confirmation, et le retrait reste annulable ;\n- changer la maquette suivie alors que des modules sont rattachés à des éléments de l'ancienne : les modules sont rattachés à l'élément de la nouvelle maquette copié de l'ancien ; ceux sans correspondance sont listés ;\n- changer le nombre de groupes d'un découpage utilisé, ou le supprimer : l'outil montre les modules touchés et l'effet sur leurs séances et leur coût, puis demande confirmation ;\n- groupe sans identifiant Hyperplanning : la promotion est enregistrée, le groupe est signalé et bloquera l'export des modules qui l'utilisent (1.6.4) ;\n- supprimer une promotion (1.2.6) : possible seulement si elle est vide (aucun module, aucune séance réalisée) ; une promotion qui a servi reste dans son année et n'est simplement pas reconduite (UC-2).",
       "resultat": "une promotion paramétrée (public, maquette, groupes, calendrier, volume), prête à recevoir des modules."
     },
     {
@@ -3765,7 +3765,7 @@
       "acteurs": "qui a la modification en planification sur le pôle ou au-dessus, du côté de la formation porteuse, pour créer et supprimer un module ; sur le module, pour le paramétrer et en créer un jumeau ; l'administrateur ; l'enseignant modifie l'entête de ses modules si toutes leurs promotions sont ouvertes (1.2.8).",
       "declencheur": "préparation d'un semestre ; nouvel enseignement ; même enseignement pour un public qui n'a pas cours aux mêmes semaines.",
       "preconditions": "la promotion existe (UC-15) ; sa maquette contient l'élément visé (UC-3, UC-20).",
-      "scenario": "1. L'acteur crée un module (3.2.1) à partir d'un élément de la maquette : code, libellé et heures prévues repris de l'élément.\n2. Il rattache le module à une ou plusieurs promotions (3.4.5), au besoin de formations différentes : la formation où il crée le module en est la formation porteuse ; pour une promotion d'une autre maquette, il rattache aussi l'élément correspondant de cette maquette (un élément par maquette) ; la grille n'offrira que leurs semaines communes.\n3. Il complète l'identité (3.4.1) : nom usuel (liste des modules) et nom emploi du temps (Hyperplanning), le nom officiel restant celui de l'élément ; pour chaque élément de maquette, le code Apogée à saisir ; pôle, couleur, éventuellement « hors présence des élèves ».\n4. Il choisit les types de séance (3.4.2) : chacun est un couple (type, durée), avec ses groupes (3.4.6) et sa salle par défaut (3.4.3) ; un TP de 3 h et un TP de 1,5 h coexistent. Les groupes sont déduits des promotions (un groupe de CM pour toutes, la somme de leurs groupes de TD et de TP), puis ajustés type par type (option, demi-groupes).\n5. Il choisit les enseignants et leur ordre (3.4.4) : d'abord parmi ceux des formations du module, ou par « Chercher quelqu'un d'autre » ; une personne extérieure à la formation y est ajoutée pour l'année. Pour chacun, il coche les types de séance qu'il assure : seules ces colonnes apparaissent dans la grille.\n6. Le module apparaît avec sa grille vide sous l'entête, sur le même écran (UC-4) ; chaque modification est enregistrée sans bouton.",
+      "scenario": "1. L'acteur crée un module (3.2.1) à partir d'un élément de la maquette : code, libellé et heures prévues repris de l'élément.\n2. Il rattache le module à une ou plusieurs promotions (3.4.5), au besoin de formations différentes : la formation où il crée le module en est la formation porteuse ; pour une promotion d'une autre maquette, il rattache aussi l'élément correspondant de cette maquette (un élément par maquette) ; la grille n'offrira que leurs semaines communes.\n3. Il complète l'identité (3.4.1) : nom usuel (liste des modules) et nom emploi du temps (Hyperplanning), le nom officiel restant celui de l'élément ; pour chaque élément de maquette, le code Apogée à saisir ; pôle, couleur, éventuellement « hors présence des élèves ».\n4. Il choisit les types de séance (3.4.2) : chacun est un couple (type, durée), avec sa salle par défaut (3.4.3) ; un TP de 3 h et un TP de 1,5 h coexistent. Pour chaque type et chaque promotion, il choisit un découpage en groupes de la promotion (3.4.6), par exemple « TP standard » ou « TP dangereux » ; le nombre de groupes en découle, il ne se saisit pas.\n5. Il choisit les enseignants et leur ordre (3.4.4) : d'abord parmi ceux des formations du module, ou par « Chercher quelqu'un d'autre » ; une personne extérieure à la formation y est ajoutée pour l'année. Pour chacun, il coche les types de séance qu'il assure : seules ces colonnes apparaissent dans la grille.\n6. Le module apparaît avec sa grille vide sous l'entête, sur le même écran (UC-4) ; chaque modification est enregistrée sans bouton.",
       "variantes": "- créer tous les modules d'un semestre (3.2.3) : l'acteur choisit la formation, l'année et le semestre ; l'outil liste, tout coché, les éléments de la maquette des promotions de ce semestre qui n'ont pas encore de module ; après confirmation, il crée un module par élément (rattaché à ses promotions, types repris de la maquette, sans enseignant, grille vide) ; un élément qui concerne plusieurs promotions donne un module commun, sauf si l'acteur demande un module par promotion (modules jumeaux) ; relancer ignore les éléments qui ont déjà un module ;\n- module hors maquette, comme « Événements divers » : créé sans élément, permis mais signalé dans la comparaison planif / maquette (5.1.1) ;\n- module jumeau pour un autre public (3.2.2), par exemple les maths du S4 pour les alternants : l'acteur crée le jumeau à partir du module existant ; il garde l'élément, les types et les enseignants, avec une grille vide et une autre promotion ;\n- module partagé entre formations (décidé le 10/12/2026) : il appartient à sa formation porteuse (droits, pôle, budget) et apparaît dans les autres formations avec la mention « partagé avec » ; seules les personnes qui ont la modification du côté de la formation porteuse le modifient ; les enseignants de toutes les formations le modifient tant que toutes ses promotions sont ouvertes ; une promotion dont la maquette n'a pas d'élément rattaché au module est signalée ;\n- retirer un type, un enseignant ou une promotion qui ferait perdre des séances : jamais fait directement ; l'outil montre ce qui serait perdu, demande confirmation, l'annonce aux présents, et le retrait reste annulable ;\n- changer la durée d'un type : l'outil affiche l'effet en heures ;\n- supprimer le module (3.3.1) : possible tant qu'aucune séance réalisée n'y est rattachée, avec une confirmation qui montre la planification perdue, sans avoir à vider la grille ; sinon refus, le module reste dans son année ; module déjà exporté : rappel de le supprimer aussi dans Hyperplanning.\n- entête de l'écran du module (wireframe validé le 10/12/2026) : repliée au-dessus de la grille, avec un résumé (promotions, types et groupes, nombre d'enseignants) ; dépliée, elle a une hauteur limitée et la grille reste visible dessous ; sections dans l'ordre du paramétrage : identité, promotions, types de séance, enseignants ; le lien affiche « Modifier l'entête », « Réduire l'entête » quand elle est ouverte, « Voir l'entête » en lecture seule ;\n- confirmation d'un retrait (wireframe validé le 10/12/2026) : elle s'affiche à côté de l'élément cliqué, une seule à la fois (les autres commandes sont désactivées pendant ce temps), avec le nombre de séances perdues et les semaines concernées, et trois choix : « Vider d'abord » (les cases concernées sont encadrées dans la grille), « Retirer quand même », « Annuler » ; après le retrait, un bandeau « Annuler » permet de revenir en arrière quelques secondes ; un retrait qui ne fait perdre aucune séance se fait sans confirmation, avec le même bandeau ;\n- ajouter une promotion qui n'a pas cours certaines semaines : l'outil liste les semaines qui disparaîtraient de la grille et les séances qu'elles portent ; ces séances ne sont pas supprimées mais signalées « à replacer » ; à maquetter : proposer une correspondance de semaines (3.4.5) ;\n- remplacer un enseignant (3.4.7), par exemple un vacataire : ses séances, types, salles et évaluations passent à la personne choisie ; annulable juste après ;\n- ajouter un enseignant : sa ligne est mise en évidence et l'outil invite à cocher ses types de séance, sans quoi aucune colonne n'apparaît ;\n- ordre des enseignants : boutons monter et descendre, utilisables au clavier ; « Sans enseignant » reste en dernier.",
       "resultat": "un ou plusieurs modules paramétrés, rattachés à leurs promotions, prêts à recevoir leurs enseignants et leur planification."
     },
@@ -4406,6 +4406,81 @@
       "aCompleter": true
     },
     {
+      "code": "nom_decoupage",
+      "libelle": "nom du découpage en groupes",
+      "type": "texte",
+      "taille": 40,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique dans la promotion",
+      "regle": "Par exemple « TP standard », « TP dangereux », « Option cybersécurité ».",
+      "actions": [
+        "1.2.3"
+      ]
+    },
+    {
+      "code": "nature_decoupage",
+      "libelle": "nature du découpage (CM, TD, TP, contrôle)",
+      "type": "liste",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Un type de séance du module ne peut choisir qu'un découpage de même nature (3.4.6).",
+      "actions": [
+        "1.2.3",
+        "3.4.6"
+      ]
+    },
+    {
+      "code": "libelle_groupe",
+      "libelle": "libellé d'un groupe du découpage",
+      "type": "texte",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique dans le découpage",
+      "regle": null,
+      "actions": [
+        "1.2.3"
+      ]
+    },
+    {
+      "code": "effectif_groupe",
+      "libelle": "effectif d'un groupe",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": null,
+      "actions": [
+        "1.2.3"
+      ]
+    },
+    {
+      "code": "identifiants_hyperplanning_groupe",
+      "libelle": "identifiants de groupe Hyperplanning d'un groupe de la planif",
+      "type": "liste de textes",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "un ou plusieurs ; nécessaires à l'export",
+      "regle": "Chaque séance exportée part vers ces identifiants (6.1.1) ; un groupe sans identifiant bloque l'export des modules qui l'utilisent.",
+      "actions": [
+        "1.2.3",
+        "6.1.1",
+        "1.6.4"
+      ]
+    },
+    {
+      "code": "decoupage_type_module",
+      "libelle": "découpage choisi pour un type de séance du module, dans une promotion",
+      "type": "référence à nom_decoupage",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "un par type de séance et par promotion du module",
+      "regle": "Le nombre de groupes du type en découle (3.4.6).",
+      "actions": [
+        "3.4.6"
+      ]
+    },
+    {
       "code": "statut_personne_annee",
       "libelle": "statut de la personne pour une année",
       "type": "référence à un statut",
@@ -4995,8 +5070,12 @@
       "definition": "public réel d'étudiants pour une année, décrit par son semestre, son parcours et sa modalité, avec son propre calendrier ; elle est rattachée à la maquette que suivent ses étudiants. Elle est ouverte, fermée (lecture seule pour les enseignants) ou verrouillée (lecture seule pour tous) à la modification (1.2.8, 1.2.9). Un parcours de BUT est une promotion. Un semestre ScoDoc peut regrouper plusieurs promotions."
     },
     {
+      "terme": "Découpage",
+      "definition": "manière de diviser une promotion en groupes pour une nature de séance (CM, TD, TP, contrôle), par exemple « TP standard », 3 groupes, ou « TP dangereux », 6 groupes (1.2.3). Les types de séance des modules choisissent un découpage (3.4.6)."
+    },
+    {
       "terme": "Groupe",
-      "definition": "subdivision d'une promotion par type d'enseignement (CM, TD, TP). Un module a aussi ses propres groupes, déduits de ses promotions puis ajustés (3.4.6)."
+      "definition": "subdivision d'une promotion, définie dans un découpage (1.2.3) ; elle porte un ou plusieurs identifiants de groupe Hyperplanning. Un module n'a pas de groupes à lui : chacun de ses types de séance choisit un découpage de ses promotions (3.4.6)."
     },
     {
       "terme": "Maquette",
@@ -5008,7 +5087,7 @@
     },
     {
       "terme": "Module",
-      "definition": "ce que construit la planification, comment l'enseignement est réalisé pour un ou plusieurs publics une année donnée : promotions, enseignants, type de salle, grille. Un élément peut donner plusieurs modules ; un module peut n'avoir aucun élément (« Événements divers »). Il appartient à une formation porteuse, mais ses promotions peuvent relever d'autres formations ; il porte alors au plus un élément par maquette concernée, et il a ses propres groupes (3.4.6)."
+      "definition": "ce que construit la planification, comment l'enseignement est réalisé pour un ou plusieurs publics une année donnée : promotions, enseignants, type de salle, grille. Un élément peut donner plusieurs modules ; un module peut n'avoir aucun élément (« Événements divers »). Il appartient à une formation porteuse, mais ses promotions peuvent relever d'autres formations ; il porte alors au plus un élément par maquette concernée, et chacun de ses types de séance choisit un découpage en groupes de chaque promotion (3.4.6)."
     },
     {
       "terme": "Grille",
@@ -5747,9 +5826,9 @@
     {
       "texte": "Pour exporter vers Hyperplanning, faut-il savoir quels groupes de promotion composent chaque groupe d'un module (option, demi-groupes de TP, promotions réunies), et comment l'export actuel associe-t-il les séances aux groupes Hyperplanning ?",
       "destinataire": "ancien-developpeur",
-      "statut": "ouverte",
-      "reponse": null,
-      "dateDecision": null,
+      "statut": "tranchee",
+      "reponse": "Oui. Les groupes se définissent dans la promotion, par découpages (« TP standard », 3 groupes ; « TP dangereux », 6 groupes), et chaque groupe reçoit un ou plusieurs identifiants de groupe Hyperplanning (1.2.3). Le module choisit un découpage pour chaque type de séance au lieu de saisir un nombre de groupes (3.4.6) ; l'export envoie chaque séance vers ces identifiants (6.1.1).",
+      "dateDecision": "2026-12-18",
       "actions": [
         "3.4.6",
         "6.1.1"
@@ -5906,6 +5985,18 @@
       "dateDecision": "2026-12-10",
       "reponse": "Par itérations, chacune utilisée et validée avant la suivante ; seules les fonctions sont simplifiées, pas le modèle de données. La planification d'abord, en quatre itérations : la liste et l'écran d'un module sur des données de démonstration, puis la connexion et les droits, puis la configuration et la reprise des données de la v1, puis les bilans et les exports. Viennent ensuite les services, les paiements, le passage à l'année suivante et les compléments. On n'écrit en détail que ce qui sert à l'itération en cours.",
       "actions": []
+    },
+    {
+      "texte": "Module commun à plusieurs promotions : pour un type de séance, les groupes des découpages choisis s'additionnent-ils (3 TD + 1 TD = 4 séances par semaine) ou les promotions sont-elles réunies (un seul CM pour les deux) ? Règle fixe (CM réunis, le reste additionné) ou choix par type dans le module ?",
+      "destinataire": "a-trancher",
+      "statut": "ouverte",
+      "reponse": null,
+      "dateDecision": null,
+      "actions": [
+        "3.4.6",
+        "6.1.1",
+        "3.6.2"
+      ]
     }
   ],
   "objectifs": [

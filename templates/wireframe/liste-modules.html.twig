@@ -1,0 +1,233 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — liste des modules — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-liste-modules.css">
+{% endblock %}
+
+{% block body %}
+<main class="pm lm" id="lm">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Liste des modules <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 18/12.</span></p>
+
+    <div class="pm-bandeau info" id="b-bilan" hidden>Vous venez du bilan « Comparaison planif / maquette ». <a href="#" id="retour-bilan">← Revenir au bilan</a> <span class="pm-ref">3.1.2</span></div>
+
+    <header class="lm-tete">
+        <h1>Modules <span class="lm-annee">2026-2027</span></h1>
+        <div class="lm-bascule" role="radiogroup" aria-label="Modules affichés">
+            <button type="button" role="radio" id="f-tous" aria-checked="true">Tous les modules</button>
+            <button type="button" role="radio" id="f-mes" aria-checked="false">Mes modules</button>
+        </div>
+        <span class="pm-ref">3.1.3</span>
+    </header>
+
+    <form class="lm-filtres" id="filtres" role="search" aria-label="Filtrer les modules" autocomplete="off">
+        <label class="lm-cherche">Chercher <input type="search" id="f-texte" placeholder="nom ou code Apogée"></label>
+        <label>Périmètre
+            <select id="f-perimetre">
+                <option value="">Tout mon périmètre</option>
+                <option value="dept">Département Informatique</option>
+                <option value="BUT">— BUT Informatique</option>
+                <option value="LP">— LP Développement web</option>
+            </select></label>
+        <label>Promotion <select id="f-promo"><option value="">Toutes</option></select></label>
+        <label>Parcours <select id="f-parcours"><option value="">Tous</option><option>A</option><option>D</option><option>commun</option></select></label>
+        <label>Nature <select id="f-nature"><option value="">Toutes</option><option>Ressource</option><option>SAÉ</option><option>Stage</option></select></label>
+        <label>Pôle <select id="f-pole"><option value="">Tous</option><option>Développement</option><option>Réseaux et systèmes</option><option>Données</option><option>Humanités et gestion</option></select></label>
+        <span class="pm-ref">0.2.2 · 3.1.1</span>
+        <label class="lm-regrouper">Regrouper <select id="f-groupe"><option value="">non</option><option value="promo">par promotion</option><option value="pole">par pôle</option></select></label>
+    </form>
+
+    <div class="lm-actifs"><span class="pm-discret" id="compte" role="status"></span><span id="actifs"></span></div>
+
+    <div class="lm-boite">
+        <table class="lm-table" id="table">
+            <caption class="pm-sr">Modules de l'année 2026-2027 ; cliquez sur une ligne pour ouvrir le module</caption>
+            <thead><tr id="tete"></tr></thead>
+            <tbody id="corps"></tbody>
+        </table>
+        <div class="lm-vide" id="vide" hidden></div>
+    </div>
+
+    <section class="pm-simu" aria-label="Simulation">
+        <strong>Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <label>Profil
+            <select id="s-profil">
+                <option value="resp">responsable de formation (BUT)</option>
+                <option value="ens">enseignant (B. Martin)</option>
+                <option value="sans">personne sans module</option>
+            </select></label>
+        <label><input type="checkbox" id="s-gros"> Grosse liste (80 modules)</label>
+        <button type="button" class="pm-btn" id="s-bilan">Arriver depuis un bilan</button>
+        <label><input type="checkbox" id="s-refs"> Afficher les références de l'analyse</label>
+        <button type="button" class="pm-btn" id="s-reinit">Oublier les filtres</button>
+    </section>
+</main>
+
+<script>
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const lm = $('lm');
+    const MODULE = "{{ path('wireframe_module') }}", PROMO = "{{ path('wireframe_promotion') }}";
+
+    // ---------- données fictives ----------
+    // a : heures planifiées / maquette ; al : alertes [bloquantes, à vérifier] ; f : formation porteuse
+    const BASE = [
+        {code: 'R1.01', nom: 'Initiation au dév.', off: 'Initiation au développement', promos: ['S1 FI'], parc: 'commun', nat: 'Ressource', pole: 'Développement', ens: ['A. Durand', 'C. Petit', 'G. Roux'], a: [84, 84], al: [0, 0], f: 'BUT'},
+        {code: 'R1.03', nom: 'Archi. des ordinateurs', off: 'Introduction à l\'architecture des ordinateurs', promos: ['S1 FI'], parc: 'commun', nat: 'Ressource', pole: 'Réseaux et systèmes', ens: ['D. Leroy'], a: [30, 30], al: [0, 0], f: 'BUT'},
+        {code: 'R1.08', nom: 'Gestion des organisations', off: 'Introduction à la gestion des organisations', promos: ['S1 FI'], parc: 'commun', nat: 'Ressource', pole: 'Humanités et gestion', ens: ['H. Fournier'], a: [24, 27], al: [0, 1], f: 'BUT'},
+        {code: 'SAÉ1.01', nom: 'Implémentation d\'un besoin', off: 'Implémentation d\'un besoin client', promos: ['S1 FI'], parc: 'commun', nat: 'SAÉ', pole: 'Développement', ens: ['A. Durand', 'B. Martin'], a: [12, 14], al: [0, 0], f: 'BUT'},
+        {code: 'R3.01', nom: 'Dév web', off: 'Développement web', promos: ['S3 A FI', 'S3 D FI'], parc: 'commun', nat: 'Ressource', pole: 'Développement', ens: ['A. Durand', 'B. Martin', 'C. Petit'], a: [52.5, 51], al: [0, 1], f: 'BUT', partage: 'LP Développement web'},
+        {code: 'R3.04', nom: 'Qualité de dév.', off: 'Qualité de développement', promos: ['S3 A FI'], parc: 'A', nat: 'Ressource', pole: 'Développement', ens: ['B. Martin', 'E. Moreau'], a: [26, 26], al: [0, 0], f: 'BUT'},
+        {code: 'R3.07', nom: 'SQL', off: 'SQL dans un langage de programmation', promos: ['S3 A FI', 'S3 A FA'], parc: 'A', nat: 'Ressource', pole: 'Données', ens: ['F. Garnier'], a: [22, 24], al: [1, 0], f: 'BUT'},
+        {code: 'R3.10', nom: 'Management des SI', off: 'Management des systèmes d\'information', promos: ['S3 A FI', 'S3 D FI'], parc: 'commun', nat: 'Ressource', pole: 'Humanités et gestion', ens: ['H. Fournier', 'G. Roux'], a: [21, 21], al: [0, 0], f: 'BUT'},
+        {code: 'R3.12', nom: 'Cybersécurité (option)', off: 'Cybersécurité', promos: ['S3 A FI'], parc: 'A', nat: 'Ressource', pole: 'Réseaux et systèmes', ens: ['D. Leroy'], a: [16, 16], al: [0, 0], f: 'BUT'},
+        {code: 'SAÉ3.01', nom: 'Développement d\'une appli', off: 'Développement d\'une application', promos: ['S3 A FI', 'S3 D FI'], parc: 'commun', nat: 'SAÉ', pole: 'Développement', ens: ['B. Martin', 'C. Petit'], a: [10, 20], al: [0, 2], f: 'BUT'},
+        {code: 'R3.D.01', nom: 'Admin. réseau', off: 'Administration avancée des réseaux', promos: ['S3 D FI', 'S3 D FA'], parc: 'D', nat: 'Ressource', pole: 'Réseaux et systèmes', ens: ['D. Leroy', 'G. Roux'], a: [30, 30], al: [0, 0], f: 'BUT'},
+        {code: 'R5.A.13', nom: 'Économie durable', off: 'Économie durable et numérique', promos: ['S5 A FI'], parc: 'A', nat: 'Ressource', pole: 'Humanités et gestion', ens: ['H. Fournier'], a: [18, 18], al: [0, 0], f: 'BUT'},
+        {code: 'ST5', nom: 'Stage S5', off: 'Stage', promos: ['S5 A FI'], parc: 'A', nat: 'Stage', pole: 'Développement', ens: ['A. Durand', 'B. Martin', 'E. Moreau', 'F. Garnier'], a: [0, 0], al: [0, 0], f: 'BUT'},
+        {code: 'LPDW-UE2', nom: 'Programmation web (LP)', off: 'Programmation web', promos: ['LP DW FA'], parc: 'commun', nat: 'Ressource', pole: 'Développement', ens: ['C. Petit'], a: [40, 42], al: [0, 1], f: 'LP'},
+    ];
+    const ETATS = {'S1 FI': 'fermée', 'S3 A FI': 'ouverte', 'S3 D FI': 'ouverte', 'S3 A FA': 'ouverte', 'S3 D FA': 'verrouillée', 'S5 A FI': 'ouverte', 'LP DW FA': 'ouverte'};
+    const MOI = 'B. Martin';
+    function grosse() {
+        const l = [...BASE], noms = ['Algorithmique', 'Bases de données', 'Réseaux', 'Systèmes', 'Anglais', 'Communication', 'Maths discrètes', 'Graphes', 'Droit', 'Économie', 'Projet', 'IHM', 'Qualité', 'Tests'];
+        const promos = Object.keys(ETATS).filter((p) => !p.startsWith('LP'));
+        for (let i = l.length; i < 80; i++) {
+            const s = 1 + 2 * (i % 3), n = noms[i % noms.length];
+            l.push({code: `R${s}.${String(i).padStart(2, '0')}`, nom: `${n} ${i}`, off: `${n} (élément ${i})`, promos: [promos[i % promos.length]], parc: ['A', 'D', 'commun'][i % 3], nat: i % 7 ? 'Ressource' : 'SAÉ', pole: ['Développement', 'Réseaux et systèmes', 'Données', 'Humanités et gestion'][i % 4], ens: ['A. Durand', 'B. Martin', 'C. Petit', 'D. Leroy', 'E. Moreau'].slice(0, 1 + (i % 3)), a: [20 + (i % 5), 24], al: [i % 11 === 0 ? 1 : 0, i % 4 === 0 ? 1 : 0], f: 'BUT'});
+        }
+        return l;
+    }
+
+    // ---------- état : filtres mémorisés dans le navigateur, page par page (0.2.2) ----------
+    const CLE = 'planif-filtres-liste-modules';
+    const defaut = () => ({mes: false, texte: '', perimetre: '', promo: '', parcours: '', nature: '', pole: '', groupe: '', tri: 'code', sens: 1});
+    let f = defaut();
+    try { Object.assign(f, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) { /* stockage indisponible */ }
+    const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(f)); } catch (e) { /* stockage indisponible */ } };
+    let profil = 'resp', modules = BASE;
+
+    // ---------- colonnes ----------
+    const COLS = [
+        {k: 'code', lib: 'Code Apogée', val: (m) => m.code},
+        {k: 'nom', lib: 'Module', val: (m) => m.nom},
+        {k: 'promos', lib: 'Promotions', val: (m) => m.promos.join(', ')},
+        {k: 'nat', lib: 'Nature', val: (m) => m.nat},
+        {k: 'pole', lib: 'Pôle', val: (m) => m.pole},
+        {k: 'ens', lib: 'Enseignants', val: (m) => m.ens.length},
+        {k: 'av', lib: 'Maquette (h étudiant)', val: (m) => m.a[1] ? m.a[0] / m.a[1] : 2, ref: '3.6'},
+        {k: 'al', lib: 'Alertes', val: (m) => m.al[0] * 100 + m.al[1]},
+        {k: 'etat', lib: 'Lecture seule', val: (m) => lectureSeule(m) || ''},
+    ];
+    function lectureSeule(m) {
+        const etats = m.promos.map((p) => [p, ETATS[p]]);
+        const v = etats.find(([, e]) => e === 'verrouillée'); if (v) return `planification de ${v[0]} verrouillée`;
+        if (profil === 'ens') { const fe = etats.find(([, e]) => e === 'fermée'); if (fe) return `promotion ${fe[0]} fermée`; if (!m.ens.includes(MOI)) return 'vous n\'enseignez pas dans ce module'; }
+        return '';
+    }
+    function visibles() {
+        if (profil === 'sans') return [];
+        const t = f.texte.trim().toLowerCase();
+        return modules.filter((m) => (!f.mes || m.ens.includes(MOI))
+            && (!t || m.code.toLowerCase().includes(t) || m.nom.toLowerCase().includes(t) || m.off.toLowerCase().includes(t))
+            && (!f.perimetre || f.perimetre === 'dept' || m.f === f.perimetre || (m.partage && f.perimetre === 'LP'))
+            && (!f.promo || m.promos.includes(f.promo)) && (!f.parcours || m.parc === f.parcours)
+            && (!f.nature || m.nat === f.nature) && (!f.pole || m.pole === f.pole));
+    }
+
+    function avancement(m) {
+        const [p, q] = m.a;
+        if (!q) return '<span class="pm-discret">sans heures</span>';
+        const r = p - q, t = `${String(p).replace('.', ',')} / ${q} h`;
+        return r === 0 ? `<span class="pm-pastille succes">✓ ${t}</span>`
+            : r > 0 ? `<span class="pm-pastille attention">⚠ ${t} · +${String(r).replace('.', ',')}</span>`
+            : `<span class="pm-pastille neutre">${t} · reste ${String(-r).replace('.', ',')}</span>`;
+    }
+    function ligne(m, groupe) {
+        const ro = lectureSeule(m);
+        return `<tr data-code="${esc(m.code)}" tabindex="-1">
+            <td><code>${esc(m.code)}</code></td>
+            <td><a href="${MODULE}" title="Nom officiel : ${esc(m.off)}">${esc(m.nom)}</a>${m.partage ? ` <span class="pm-badge" title="Module partagé : il apparaît aussi dans la LP">partagé avec ${esc(m.partage)}</span>` : ''}${m.f === 'LP' && f.perimetre !== 'LP' ? ' <span class="pm-badge">porteuse : LP</span>' : ''}</td>
+            <td>${groupe && m.promos.length > 1 ? `<span class="pm-discret">aussi dans ${esc(m.promos.filter((p) => p !== groupe).join(', '))}</span>` : m.promos.map((p) => `<span class="lm-promo">${esc(p)}${ETATS[p] === 'fermée' ? ' <span class="lm-etat" title="Promotion fermée à la modification">ⓘ fermée</span>' : ETATS[p] === 'verrouillée' ? ' <span class="lm-etat" title="Planification verrouillée">🔒</span>' : ''}</span>`).join(' ')}</td>
+            <td>${esc(m.nat)}</td>
+            <td class="lm-court" title="${esc(m.pole)}">${esc(m.pole)}</td>
+            <td class="lm-court" title="${esc(m.ens.join(', '))}">${esc(m.ens.slice(0, 2).join(', '))}${m.ens.length > 2 ? ` <span class="pm-discret">+${m.ens.length - 2}</span>` : ''}</td>
+            <td class="lm-droite">${avancement(m)}</td>
+            <td>${m.al[0] ? `<a class="pm-pastille bloquant" href="${MODULE}#alertes" aria-label="${m.al[0]} alerte${m.al[0] > 1 ? 's bloquent' : ' bloque'} l'export : ouvrir les alertes du module">⛔ ${m.al[0]}</a> ` : ''}${m.al[1] ? `<a class="pm-pastille attention" href="${MODULE}#alertes" aria-label="${m.al[1]} point${m.al[1] > 1 ? 's' : ''} à vérifier : ouvrir les alertes du module">⚠ ${m.al[1]}</a>` : ''}${!m.al[0] && !m.al[1] ? '<span class="pm-discret" aria-label="aucune alerte">—</span>' : ''}</td>
+            <td>${ro ? `<span class="pm-pastille info" title="Lecture seule : ${esc(ro)}">ⓘ lecture seule</span><span class="pm-sr"> : ${esc(ro)}</span>` : ''}</td>
+        </tr>`;
+    }
+
+    function dessiner() {
+        // filtres
+        $('f-tous').setAttribute('aria-checked', !f.mes); $('f-mes').setAttribute('aria-checked', f.mes);
+        ['texte', 'perimetre', 'promo', 'parcours', 'nature', 'pole', 'groupe'].forEach((k) => { $('f-' + k).value = f[k]; });
+        // en-têtes triables
+        $('tete').innerHTML = COLS.map((c) => `<th scope="col" aria-sort="${f.tri === c.k ? (f.sens > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-k="${c.k}">${esc(c.lib)}<span class="lm-tri" aria-hidden="true">${f.tri === c.k ? (f.sens > 0 ? '▲' : '▼') : '↕'}</span></button>${c.ref ? ` <span class="pm-ref">${c.ref}</span>` : ''}</th>`).join('');
+        $('tete').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { f.sens = f.tri === b.dataset.k ? -f.sens : 1; f.tri = b.dataset.k; garder(); dessiner(); $('tete').querySelector(`[data-k="${b.dataset.k}"]`).focus(); }));
+        // lignes
+        const col = COLS.find((c) => c.k === f.tri), l = visibles().sort((a, b) => { const x = col.val(a), y = col.val(b); return (x > y ? 1 : x < y ? -1 : 0) * f.sens; });
+        let h = '';
+        if (f.groupe) {
+            const cle = (m) => f.groupe === 'pole' ? [m.pole] : m.promos;
+            const g = new Map(); l.forEach((m) => cle(m).forEach((k) => { if (!f.promo || f.groupe !== 'promo' || k === f.promo) { if (!g.has(k)) g.set(k, []); g.get(k).push(m); } }));
+            [...g.keys()].sort().forEach((k) => {
+                h += `<tr class="lm-groupe"><th colspan="${COLS.length}" scope="colgroup">${esc(k)} <span class="pm-discret">· ${g.get(k).length} module${g.get(k).length > 1 ? 's' : ''}</span>${f.groupe === 'promo' ? ` <a href="${PROMO}" class="lm-lien-promo">Page de la promotion</a>` : ''}</th></tr>`;
+                h += g.get(k).map((m) => ligne(m, f.groupe === 'promo' ? k : null)).join('');
+            });
+        } else h = l.map((m) => ligne(m)).join('');
+        $('corps').innerHTML = h;
+        $('corps').querySelectorAll('tr[data-code]').forEach((tr) => tr.addEventListener('click', (e) => { if (!e.target.closest('a')) tr.querySelector('td a').click(); }));
+        // aucun résultat
+        const vide = $('vide');
+        vide.hidden = l.length > 0; $('table').hidden = !l.length;
+        vide.innerHTML = profil === 'sans'
+            ? '<p><strong>Aucun module pour vous en 2026-2027.</strong></p><p class="pm-discret">Vous n\'enseignez dans aucun module et n\'avez de droit sur aucune formation cette année. Si c\'est une erreur, contactez la ou le responsable de votre formation.</p>'
+            : `<p><strong>Aucun module ne correspond.</strong></p><p class="pm-discret">Filtres actifs : ${actifs().map((a) => esc(a.lib)).join(', ') || 'aucun'}.</p><button type="button" class="pm-btn" id="tout-effacer">Effacer tous les filtres</button>`;
+        $('tout-effacer')?.addEventListener('click', effacer);
+        // pastilles des filtres actifs
+        const a = actifs();
+        $('compte').textContent = `${l.length} module${l.length > 1 ? 's' : ''}${profil === 'sans' ? '' : ` sur ${modules.length}`}`;
+        $('actifs').innerHTML = a.map((x) => `<button type="button" class="lm-filtre" data-k="${x.k}" aria-label="Retirer le filtre ${esc(x.lib)}">${esc(x.lib)} <span aria-hidden="true">×</span></button>`).join('')
+            + (a.length > 1 ? '<button type="button" class="lm-lien" id="effacer">Tout effacer</button>' : '')
+            + (f.promo ? ` <a href="${PROMO}" class="lm-lien-promo">Ouvrir la page de la promotion ${esc(f.promo)} →</a>` : '');
+        $('actifs').querySelectorAll('.lm-filtre').forEach((b) => b.addEventListener('click', () => { f[b.dataset.k] = defaut()[b.dataset.k]; garder(); dessiner(); $('f-texte').focus(); }));
+        $('effacer')?.addEventListener('click', effacer);
+    }
+    function actifs() {
+        const l = [];
+        if (f.mes) l.push({k: 'mes', lib: 'Mes modules'});
+        if (f.texte) l.push({k: 'texte', lib: `« ${f.texte} »`});
+        if (f.perimetre) l.push({k: 'perimetre', lib: $('f-perimetre').selectedOptions[0].text.replace('— ', '')});
+        [['promo', ''], ['parcours', 'parcours '], ['nature', ''], ['pole', 'pôle ']].forEach(([k, p]) => { if (f[k]) l.push({k, lib: p + f[k]}); });
+        return l;
+    }
+    function effacer() { const g = f.groupe, t = f.tri, s = f.sens; f = defaut(); f.groupe = g; f.tri = t; f.sens = s; garder(); dessiner(); $('f-texte').focus(); }
+
+    // ---------- événements ----------
+    $('f-promo').innerHTML += Object.keys(ETATS).map((p) => `<option>${esc(p)}</option>`).join('');
+    ['perimetre', 'promo', 'parcours', 'nature', 'pole', 'groupe'].forEach((k) => $('f-' + k).addEventListener('change', (e) => { f[k] = e.target.value; garder(); dessiner(); }));
+    let minuterie;
+    $('f-texte').addEventListener('input', (e) => { clearTimeout(minuterie); minuterie = setTimeout(() => { f.texte = e.target.value; garder(); dessiner(); }, 150); });
+    $('filtres').addEventListener('submit', (e) => e.preventDefault());
+    const bascule = (mes) => { f.mes = mes; garder(); dessiner(); };
+    $('f-tous').addEventListener('click', () => bascule(false));
+    $('f-mes').addEventListener('click', () => bascule(true));
+    [$('f-tous'), $('f-mes')].forEach((b) => b.addEventListener('keydown', (e) => { if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); bascule(!f.mes); $(f.mes ? 'f-mes' : 'f-tous').focus(); } }));
+
+    // ---------- simuler ----------
+    $('s-profil').addEventListener('change', (e) => { profil = e.target.value; if (profil === 'ens' && !localStorage.getItem(CLE + '-vu')) { f.mes = true; try { localStorage.setItem(CLE + '-vu', '1'); } catch (x) { /* stockage indisponible */ } } dessiner(); });
+    $('s-gros').addEventListener('change', (e) => { modules = e.target.checked ? grosse() : BASE; dessiner(); });
+    $('s-bilan').addEventListener('click', () => { $('b-bilan').hidden = false; f.texte = 'SAÉ3.01'; dessiner(); });
+    $('retour-bilan').addEventListener('click', (e) => { e.preventDefault(); $('b-bilan').hidden = true; });
+    $('s-refs').addEventListener('change', (e) => lm.classList.toggle('pm-refs', e.target.checked));
+    $('s-reinit').addEventListener('click', () => { try { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '-vu'); } catch (e) { /* stockage indisponible */ } f = defaut(); dessiner(); });
+
+    dessiner();
+})();
+</script>
+{% endblock %}

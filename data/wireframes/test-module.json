@@ -334,8 +334,8 @@
         },
         {
           "id": "F33",
-          "nom": "Changer la durée, les groupes ou la salle par défaut d'un type",
-          "comment": "Sur la ligne du type ; un changement de durée montre l'effet en heures avant confirmation.",
+          "nom": "Changer la durée, le découpage en groupes ou la salle par défaut d'un type",
+          "comment": "Sur la ligne du type : un découpage par promotion (le nombre de groupes en découle, composition dépliable) ; un changement de durée ou de découpage montre l'effet en heures étudiant avant confirmation.",
           "refs": [
             "3.4.2",
             "3.4.3",
@@ -646,12 +646,13 @@
     {
       "num": 19,
       "optionnelle": true,
-      "consigne": "Les TP de 1,5 h se font finalement en demi-groupes : il y en a 6 et non 3. Et C. Petit doit apparaître en premier.",
+      "consigne": "Les TP de 1,5 h se font finalement en demi-groupes, comme les TP de 3 h. Et C. Petit doit apparaître en premier.",
       "fonctions": [
         "F33",
         "F35"
       ],
-      "reussite": "6 groupes sur le TP 1,5 h ; C. Petit en tête de liste et de grille."
+      "reussite": "TP 1,5 h sur le découpage « TP dangereux » dans les deux promotions (6 groupes) ; C. Petit en tête de liste et de grille.",
+      "observer": "Comprend-elle qu'on choisit un découpage de la promotion au lieu de taper un nombre de groupes ?"
     },
     {
       "num": 20,

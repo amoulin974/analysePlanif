@@ -57,6 +57,18 @@
   --pl-espace-4: 16px;
   --pl-espace-5: 24px;
   --pl-espace-6: 32px;
+  /* types de séance : une teinte par couple (type, durée), attribuée de façon stable (18/12/2026) */
+  --pl-type-1: #dbeafe;
+  --pl-type-2: #dcfce7;
+  --pl-type-3: #ccfbf1;
+  --pl-type-4: #e0f2fe;
+  --pl-type-5: #fae8d4;
+  --pl-type-6: #ede9fe;
+  --pl-type-7: #ecfccb;
+  --pl-type-8: #f1f5f9;
+  /* champs */
+  --pl-champ-hauteur: 32px;
+  --pl-champ-hauteur-compacte: 28px;
   /* grille */
   --pl-grille-ligne-compacte: 28px;
   --pl-grille-ligne-confort: 34px;

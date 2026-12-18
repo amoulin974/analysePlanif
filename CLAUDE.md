@@ -21,6 +21,7 @@ docker compose exec app php bin/console app:import                 # après une 
 ## Documentation à lire selon la tâche
 
 - `docs/projet.md` : contexte, organisation de l'analyse, structure de `analyse.json`, pages et code du site.
+- `docs/wireframe-liste-modules.md`, `docs/wireframe-promotion.md` : liste des modules et page d'une promotion (découpages en groupes, identifiants Hyperplanning).
 - `docs/wireframe-module.md` : écran de saisie d'un module (`/wireframes/module`) et décisions d'ergonomie à respecter.
 - `docs/deploiement.md` : production (o2switch), comptes, mise à jour du site.
 - `data/charte/charte-planif.md` : charte graphique.

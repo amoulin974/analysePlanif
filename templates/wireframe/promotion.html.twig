@@ -1,0 +1,388 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — page d'une promotion — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-promotion.css">
+{% endblock %}
+
+{% block body %}
+<main class="pm pp" id="pp">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › <a href="{{ path('wireframe_liste-modules') }}">Modules</a> › Page d'une promotion <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 18/12 : découpages en groupes et identifiants Hyperplanning.</span></p>
+
+    <div class="pm-bandeau annee" id="b-ro" hidden></div>
+    <header class="pm-barre pp-barre">
+        <div class="pm-barre-l1">
+            <h1>BUT Info S3 parcours A initial</h1>
+            <span class="pm-badge" title="Formation de la promotion">BUT Informatique</span>
+            <span class="pm-badge" title="Maquette que suivent ses étudiants (1.2.1)">Maquette BUT Informatique 2022</span>
+            <span class="pm-etat" id="etat" role="status"><span class="pm-point ok"></span>Enregistré</span>
+            <span id="etat-promo"></span>
+            <label class="pp-etat-choix">État
+                <select id="etat-choix" class="pm-ctrl">
+                    <option value="ouverte">Ouverte</option>
+                    <option value="fermée">Fermée</option>
+                    <option value="verrouillée">Verrouillée</option>
+                </select></label>
+        </div>
+        <div class="pp-motif-ligne">
+            <span class="pp-motif" id="motif" hidden>
+                <label>Motif (obligatoire) <input type="text" id="motif-texte" size="24"></label>
+                <button type="button" class="pm-btn pm-petit pm-principal" id="motif-ok">Confirmer</button>
+                <button type="button" class="pm-btn pm-petit pm-leger" id="motif-annuler">Annuler</button>
+            </span>
+        </div>
+        <div class="pm-barre-l2">
+            <span class="pm-libelle">Promotion 2026-2027 <span class="pm-ref">1.2</span></span>
+            <span class="pm-discret">Code Hyperplanning <code>S3A-FI</code> · 52 étudiants · 33 h par semaine au plus (hérité de la formation)</span>
+            <span class="pm-compteurs" id="compteurs"></span>
+        </div>
+    </header>
+
+    <div class="pp-onglets" role="tablist" aria-label="Rubriques de la promotion">
+        <button type="button" role="tab" id="o-identite" aria-controls="p-identite" aria-selected="false" tabindex="-1">Identité</button>
+        <button type="button" role="tab" id="o-groupes" aria-controls="p-groupes" aria-selected="true">Groupes</button>
+        <button type="button" role="tab" id="o-calendrier" aria-controls="p-calendrier" aria-selected="false" tabindex="-1">Calendrier</button>
+        <button type="button" role="tab" id="o-modules" aria-controls="p-modules" aria-selected="false" tabindex="-1">Modules <span class="pp-nb" id="nb-modules"></span></button>
+    </div>
+
+    {# ---------- Identité ---------- #}
+    <section class="pp-panneau" role="tabpanel" id="p-identite" aria-labelledby="o-identite" hidden>
+        <dl class="pm-dl">
+            <dt>Semestre</dt><dd><select class="pm-ctrl" disabled><option>S3</option></select> <span class="pm-discret">liste fermée, issue de la maquette</span></dd>
+            <dt>Parcours</dt><dd><select class="pm-ctrl" disabled><option>A — Réalisation d'applications</option></select></dd>
+            <dt>Modalité</dt><dd><select class="pm-ctrl" disabled><option>Formation initiale</option></select></dd>
+            <dt>Maquette suivie</dt><dd>BUT Informatique 2022 <span class="pm-ref">1.2.1</span></dd>
+            <dt><label for="i-libelle">Libellé</label></dt><dd><input id="i-libelle" class="pm-ctrl" type="text" value="BUT Info S3 parcours A initial" size="34"> <span class="pm-discret">proposé à partir du semestre, du parcours et de la modalité</span></dd>
+            <dt><label for="i-hp">Code Hyperplanning</label></dt><dd><input id="i-hp" class="pm-ctrl" type="text" value="S3A-FI" size="12"> <span class="pm-ref">1.2.2</span></dd>
+            <dt>Volume horaire maximal</dt><dd>33 h par semaine, hérité de la formation <span class="pm-ref">1.2.5</span> <span class="pm-discret">— modifiable semaine par semaine dans le calendrier</span></dd>
+        </dl>
+    </section>
+
+    {# ---------- Groupes : découpages ---------- #}
+    <section class="pp-panneau" role="tabpanel" id="p-groupes" aria-labelledby="o-groupes">
+        <div class="pp-intro">
+            <p>Un <strong>découpage</strong> divise la promotion en groupes pour une nature de séance. Dans chaque module, chaque type de séance choisit un découpage : le nombre de groupes en découle. Chaque groupe reçoit un ou plusieurs <strong>identifiants de groupe Hyperplanning</strong>, vers lesquels partent ses séances à l'export. <span class="pm-ref">1.2.3 · 3.4.6 · 6.1.1</span></p>
+            <div class="pm-alertes pp-alertes" id="alertes" hidden></div>
+        </div>
+        <div id="decoupages" class="pp-decoupages"></div>
+        <form class="pp-nouveau pm-edit" id="nouveau" autocomplete="off">
+            <strong>Nouveau découpage</strong>
+            <label>Nom <input type="text" id="n-nom" class="pm-ctrl" placeholder="TP dangereux" size="18" required></label>
+            <label>Nature <select id="n-nature" class="pm-ctrl"><option>CM</option><option>TD</option><option selected>TP</option><option>Contrôle</option></select></label>
+            <label>Groupes <input type="number" id="n-nb" class="pm-ctrl pp-nb-input" min="1" max="20" value="3"></label>
+            <button type="submit" class="pm-btn pm-ctrl">+ Créer</button>
+            <span class="pm-msg" id="n-msg" role="status"></span>
+        </form>
+        <datalist id="groupes-hp"></datalist>
+    </section>
+
+    {# ---------- Calendrier ---------- #}
+    <section class="pp-panneau" role="tabpanel" id="p-calendrier" aria-labelledby="o-calendrier" hidden>
+        <p class="pm-discret">Décochez les semaines sans cours (stage, période en entreprise). Le plafond de chaque semaine est le volume maximal de la promotion ; une semaine qui compte un férié ou une fermeture est signalée, et vous pouvez changer son plafond. <span class="pm-ref">1.2.4 · 1.2.5</span></p>
+        <table class="pp-table pp-cal">
+            <thead><tr><th scope="col">Semaine</th><th scope="col">Cours</th><th scope="col">Plafond (h)</th><th scope="col">Signalement</th></tr></thead>
+            <tbody id="calendrier"></tbody>
+        </table>
+    </section>
+
+    {# ---------- Modules ---------- #}
+    <section class="pp-panneau" role="tabpanel" id="p-modules" aria-labelledby="o-modules" hidden>
+        <p class="pm-discret">Modules de la promotion et découpages qu'ils utilisent.</p>
+        <table class="pp-table">
+            <thead><tr><th scope="col">Module</th><th scope="col">Découpages utilisés</th><th scope="col">Autres promotions</th></tr></thead>
+            <tbody id="modules"></tbody>
+        </table>
+    </section>
+
+    <section class="pm-simu" aria-label="Simulation">
+        <strong>Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <label>Lecture seule
+            <select id="s-lecture">
+                <option value="">non</option>
+                <option value="droit">pas de droit de modification sur la formation</option>
+                <option value="verrouillee">promotion verrouillée</option>
+            </select></label>
+        <button type="button" class="pm-btn" id="s-reconduite" title="Les identifiants Hyperplanning recopiés de l'année précédente sont à revoir (1.2.7)">Promotion reconduite de l'an dernier</button>
+        <label><input type="checkbox" id="s-refs"> Afficher les références de l'analyse</label>
+        <button type="button" class="pm-btn" id="s-reinit">Revenir aux données d'origine</button>
+    </section>
+
+    <div class="pm-toast" id="toast" role="status" hidden></div>
+</main>
+
+<script>
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const pp = $('pp');
+    const MODULE = "{{ path('wireframe_module') }}";
+
+    // ---------- données fictives ----------
+    const HP = ['S3A', 'S3A-TD1', 'S3A-TD2', 'S3A-TP1', 'S3A-TP2', 'S3A-TP1a', 'S3A-TP1b', 'S3A-TP2a', 'S3A-TP2b', 'S3A-CYBER'];
+    const origine = () => ({
+        decoupages: [
+            {id: 1, nom: 'CM', nature: 'CM', groupes: [{lib: 'Promo', eff: 52, ids: ['S3A']}]},
+            {id: 2, nom: 'TD', nature: 'TD', groupes: [{lib: 'TD1', eff: 26, ids: ['S3A-TD1']}, {lib: 'TD2', eff: 26, ids: ['S3A-TD2']}]},
+            {id: 3, nom: 'TP standard', nature: 'TP', groupes: [{lib: 'TP1', eff: 26, ids: ['S3A-TP1']}, {lib: 'TP2', eff: 26, ids: ['S3A-TP2']}]},
+            {id: 4, nom: 'TP dangereux', nature: 'TP', groupes: [{lib: 'TP1a', eff: 13, ids: ['S3A-TP1a']}, {lib: 'TP1b', eff: 13, ids: ['S3A-TP1b']}, {lib: 'TP2a', eff: 13, ids: ['S3A-TP2a']}, {lib: 'TP2b', eff: 13, ids: []}]},
+            {id: 5, nom: 'Option cybersécurité', nature: 'TD', groupes: [{lib: 'Cyber', eff: 14, ids: ['S3A-CYBER']}]},
+            {id: 6, nom: 'Contrôle', nature: 'Contrôle', groupes: [{lib: 'Promo', eff: 52, ids: ['S3A-TD1', 'S3A-TD2']}]},
+        ],
+        // modules de la promotion : découpage choisi par type de séance (3.4.6)
+        modules: [
+            {nom: 'R3.01 — Dév web', autres: 'S3 D FI', usages: [['CM 1,5 h', 'CM', 6, 0, 9], ['TD 1,5 h', 'TD', 30, 1, 18], ['TP 3 h', 'TP dangereux', 48, 2, 24], ['TP 1,5 h', 'TP standard', 21, 1, 24]]},
+            {nom: 'R3.04 — Qualité de développement', autres: '', usages: [['CM 1,5 h', 'CM', 4, 0, 6], ['TP 3 h', 'TP dangereux', 32, 0, 24]]},
+            {nom: 'R3.07 — SQL dans un langage', autres: 'S3 A FA', usages: [['TD 1,5 h', 'TD', 21, 1, 10.5], ['TP 1,5 h', 'TP standard', 24, 1, 12]]},
+            {nom: 'R3.12 — Cybersécurité (option)', autres: '', usages: [['TD 2 h', 'Option cybersécurité', 8, 0, 16]]},
+            {nom: 'R3.13 — Communication', autres: '', usages: [['TD 1,5 h', 'TD', 18, 0, 13.5], ['Contrôle 1 h', 'Contrôle', 2, 0, 2]]},
+        ],
+    });
+    let {decoupages, modules} = origine();
+    let nId = 10, etatPromo = 'ouverte', lecture = '', reconduite = false;
+    const ro = () => !!lecture || etatPromo === 'verrouillée';
+    const EFFECTIF = 52;
+    const utilisations = (dec) => modules.flatMap((m) => m.usages.filter(([, d]) => d === dec.nom).map(([t, , n, autres, maq]) => ({m, t, n, autres, maq, duree: Number(t.match(/([\d,]+) h/)[1].replace(',', '.'))})));
+    const nbModules = (u) => new Set(u.map(({m}) => m.nom)).size;
+    const fmt = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
+
+    // ---------- onglets (flèches gauche et droite entre les onglets) ----------
+    const onglets = [...document.querySelectorAll('[role=tab]')];
+    function ouvrir(o, focus) {
+        onglets.forEach((x) => { const oui = x === o; x.setAttribute('aria-selected', oui); x.tabIndex = oui ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !oui; });
+        if (focus) o.focus();
+        try { sessionStorage.setItem('planif-promo-onglet', o.id); } catch (e) { /* stockage indisponible */ }
+    }
+    onglets.forEach((o, i) => {
+        o.addEventListener('click', () => ouvrir(o));
+        o.addEventListener('keydown', (e) => {
+            const cible = {ArrowRight: onglets[(i + 1) % onglets.length], ArrowLeft: onglets[(i - 1 + onglets.length) % onglets.length], Home: onglets[0], End: onglets[onglets.length - 1]}[e.key];
+            if (!cible) return; e.preventDefault(); ouvrir(cible, true);
+        });
+    });
+
+    // ---------- toast avec annulation ----------
+    let minuterie;
+    function toast(texte, snap) {
+        const t = $('toast'); t.innerHTML = `<span>${esc(texte)}</span>`;
+        if (snap) {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'pm-btn pm-petit'; b.textContent = 'Annuler';
+            b.addEventListener('click', () => { ({decoupages, modules} = snap); t.hidden = true; tout(); });
+            t.append(b);
+        }
+        t.hidden = false; clearTimeout(minuterie); minuterie = setTimeout(() => { t.hidden = true; }, 7000);
+    }
+    const photo = () => structuredClone({decoupages, modules});
+    function enregistrer() {
+        const e = $('etat'); e.innerHTML = '<span class="pm-point encours"></span>Enregistrement…';
+        setTimeout(() => { e.innerHTML = '<span class="pm-point ok"></span>Enregistré'; }, 500);
+    }
+
+    // ---------- confirmation sous le contrôle qui l'a demandée ----------
+    function confirmer(carte, {titre, html, boutons, ancre}) {
+        carte.querySelector('.pp-confirm')?.remove();
+        const c = document.createElement('div'); c.className = 'pp-confirm'; c.setAttribute('role', 'alertdialog'); c.setAttribute('aria-label', titre);
+        c.innerHTML = `<p class="pm-confirm-titre"><span aria-hidden="true">⚠ </span>${esc(titre)}</p>${html}<div class="pm-confirm-actions"></div>`;
+        boutons.forEach((b) => {
+            const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pm-btn ' + (b.cls || ''); bt.textContent = b.lib;
+            bt.addEventListener('click', () => { c.remove(); b.action?.(); if (!b.action) ancre?.focus(); });
+            c.querySelector('.pm-confirm-actions').append(bt);
+        });
+        c.addEventListener('keydown', (e) => { if (e.key === 'Escape') { c.remove(); ancre?.focus(); } });
+        carte.querySelector('.pp-dec-pied').after(c);
+        (c.querySelector('.pm-leger') || c.querySelector('button')).focus(); // un Entrée réflexe n'applique rien
+    }
+    // effet d'un changement du nombre de groupes sur les modules qui utilisent le découpage
+    function effet(dec, nouveau) {
+        return `<ul class="pp-effet">${utilisations(dec).map(({m, t, n, autres, maq, duree}) => {
+            const avant = n * duree / (dec.groupes.length + autres), apres = nouveau ? n * duree / (nouveau + autres) : 0;
+            return `<li><strong>${esc(m.nom)}</strong>, ${esc(t)}${N}: ${n} séances = ${fmt(avant)} h étudiant${nouveau ? `, ${fmt(apres)} h avec ${nouveau + autres} groupes` : ''} (maquette${N}: ${fmt(maq)} h)${nouveau && (n % (nouveau + autres)) ? `${N}; les groupes n'auront pas tous le même nombre de séances` : ''}.</li>`; }).join('')}</ul>`;
+    }
+    const N = '\u00a0';
+
+    // ---------- découpages ----------
+    function dessiner() {
+        const z = $('decoupages'); z.innerHTML = '';
+        $('groupes-hp').innerHTML = HP.map((x) => `<option value="${x}">`).join('');
+        decoupages.forEach((dec) => {
+            const u = utilisations(dec), carte = document.createElement('article'), nm = nbModules(u);
+            const somme = dec.groupes.reduce((a, g) => a + (g.eff || 0), 0);
+            const ids = dec.groupes.flatMap((g) => g.ids);
+            carte.className = 'pp-dec'; carte.id = 'dec-' + dec.id; carte.dataset.nature = dec.nature;
+            carte.innerHTML = `
+                <header class="pp-dec-tete">
+                    <label class="pm-sr" for="nom-${dec.id}">Nom du découpage</label>
+                    <input type="text" class="pm-ctrl pp-dec-nom" id="nom-${dec.id}" value="${esc(dec.nom)}" size="${Math.max(10, dec.nom.length + 2)}">
+                    <span class="pp-nature" title="Nature${N}: seuls les types de séance ${esc(dec.nature)} des modules peuvent choisir ce découpage">${esc(dec.nature)}</span>
+                    <span class="pp-dec-info">${dec.groupes.length} groupe${dec.groupes.length > 1 ? 's' : ''}</span>
+                    <span class="pp-dec-info" title="Somme des effectifs des groupes / effectif de la promotion">${somme > EFFECTIF ? `<span class="pm-msg attention">⚠ ${somme} / ${EFFECTIF} étudiants${N}: plus que la promotion</span>` : `${somme} / ${EFFECTIF} étudiants${somme < EFFECTIF ? ' <span class="pm-discret">(partie de la promotion)</span>' : ''}`}</span>
+                    <details class="pp-usage"><summary>${nm ? `Utilisé dans ${nm} module${nm > 1 ? 's' : ''}` : 'Utilisé dans aucun module'}</summary>
+                        ${u.length ? `<ul>${u.map(({m, t, n}) => `<li><a href="${MODULE}">${esc(m.nom)}</a> · ${esc(t)} · ${n} séances</li>`).join('')}</ul>` : '<p class="pm-discret">Aucun module ne l\'a choisi.</p>'}
+                    </details>
+                    <details class="pp-menu"><summary aria-label="Autres actions sur ${esc(dec.nom)}">…</summary>
+                        <div class="pp-menu-corps"><button type="button" class="pm-btn pm-petit pm-danger pm-ctrl" data-act="suppr" ${u.length ? 'disabled' : ''}>Supprimer le découpage</button>
+                        ${u.length ? `<p class="pm-discret">Impossible${N}: il est utilisé. Choisissez d'abord un autre découpage dans ${nm > 1 ? 'ces modules' : 'ce module'}.</p>` : ''}</div>
+                    </details>
+                </header>
+                <table class="pp-table pp-groupes">
+                    <thead><tr><th scope="col">Groupe</th><th scope="col" class="pp-droite">Effectif</th><th scope="col">Identifiants de groupe Hyperplanning <span class="pm-ref">6.1.1</span></th></tr></thead>
+                    <tbody>${dec.groupes.map((g, i) => `
+                        <tr${g.ids.length ? '' : ' class="pp-manque"'}>
+                            <th scope="row"><input type="text" class="pm-ctrl pp-lib" data-i="${i}" value="${esc(g.lib)}" aria-label="Libellé du groupe ${i + 1} de ${esc(dec.nom)}" size="8"></th>
+                            <td class="pp-droite"><input type="text" inputmode="numeric" class="pm-ctrl pp-eff" data-i="${i}" value="${g.eff ?? ''}" aria-label="Effectif de ${esc(g.lib)}"></td>
+                            <td><div class="pp-ids">${g.ids.map((x, k) => { const inconnu = !HP.includes(x), doublon = ids.filter((y) => y === x).length > 1;
+                                return `<span class="pp-id${reconduite ? ' pp-revoir' : ''}${inconnu ? ' pp-inconnu' : ''}" title="${inconnu ? 'Identifiant inconnu d\'Hyperplanning : vérifiez-le' : reconduite ? 'Recopié de l\'an dernier : à revoir' : ''}"><code>${esc(x)}</code>${inconnu ? `<span class="pp-id-signe" aria-hidden="true">?</span><span class="pm-sr"> (inconnu d'Hyperplanning)</span>` : ''}${reconduite ? '<span class="pm-sr"> (à revoir)</span>' : ''}${doublon ? '<span class="pm-sr"> (en double)</span>' : ''}<button type="button" class="pp-id-x pm-ctrl" data-i="${i}" data-k="${k}" aria-label="Retirer ${esc(x)} de ${esc(g.lib)}">×</button></span>`; }).join('')}
+                                <input type="text" class="pm-ctrl pp-id-ajout" data-i="${i}" list="groupes-hp" placeholder="+ identifiant, Entrée" size="16" aria-label="Ajouter un identifiant Hyperplanning à ${esc(g.lib)} (Entrée pour valider)"></div>
+                                ${g.ids.length ? '' : `<p class="pm-msg bloquant">⛔ Sans identifiant${N}: bloque l'export des modules qui utilisent ce découpage.</p>`}
+                                ${g.ids.some((x) => !HP.includes(x)) ? `<p class="pm-msg attention">⚠ Identifiant inconnu d'Hyperplanning (marqué «${N}?${N}»)${N}: vérifiez-le.</p>` : ''}
+                                <p class="pm-msg" role="status" data-msg="${i}"></p></td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>
+                <div class="pp-dec-pied pm-edit">
+                    <button type="button" class="pm-btn pm-petit pm-ctrl" data-act="plus">+ Ajouter un groupe</button>
+                    <button type="button" class="pm-btn pm-petit pm-ctrl" data-act="moins" ${dec.groupes.length < 2 ? 'disabled' : ''}>− Retirer le dernier groupe</button>
+                </div>`;
+            const nomInput = carte.querySelector('.pp-dec-nom');
+            nomInput.addEventListener('change', () => {
+                const n = nomInput.value.trim();
+                if (!n || decoupages.some((x) => x !== dec && x.nom === n)) { nomInput.value = dec.nom; toast(n ? `Le découpage « ${n} » existe déjà dans la promotion.` : 'Un découpage a toujours un nom.'); return; }
+                modules.forEach((m) => m.usages.forEach((us) => { if (us[1] === dec.nom) us[1] = n; }));
+                dec.nom = n; enregistrer(); tout();
+            });
+            carte.querySelectorAll('.pp-lib').forEach((x) => x.addEventListener('change', () => { dec.groupes[x.dataset.i].lib = x.value.trim() || dec.groupes[x.dataset.i].lib; enregistrer(); tout(); }));
+            carte.querySelectorAll('.pp-eff').forEach((x) => x.addEventListener('change', () => {
+                const v = x.value.trim(), n = Number(v);
+                if (v !== '' && (!Number.isInteger(n) || n < 0)) { x.value = dec.groupes[x.dataset.i].eff ?? ''; toast('Effectif${N}: un nombre entier.'); return; }
+                dec.groupes[x.dataset.i].eff = v === '' ? null : n; enregistrer(); tout(); }));
+            carte.querySelectorAll('.pp-id-x').forEach((b) => b.addEventListener('click', () => {
+                const g = dec.groupes[b.dataset.i], x = g.ids[b.dataset.k], snap = photo();
+                g.ids.splice(b.dataset.k, 1); enregistrer(); tout(); toast(`${x} retiré de ${g.lib}.`, snap);
+                document.querySelector(`#dec-${dec.id} .pp-id-ajout[data-i="${b.dataset.i}"]`)?.focus();
+            }));
+            carte.querySelectorAll('.pp-id-ajout').forEach((x) => {
+                const msg = carte.querySelector(`[data-msg="${x.dataset.i}"]`);
+                const ajouter = () => {
+                    const val = x.value.trim(); if (!val) return;
+                    const g = dec.groupes[x.dataset.i];
+                    const ailleurs = dec.groupes.find((h) => h !== g && h.ids.includes(val));
+                    if (g.ids.includes(val) || ailleurs) { msg.className = 'pm-msg attention'; msg.textContent = `⚠ ${val} est déjà donné à ${ailleurs ? ailleurs.lib : g.lib} dans ce découpage${N}: non ajouté.`; x.select(); return; }
+                    g.ids.push(val); enregistrer(); tout();
+                    document.querySelector(`#dec-${dec.id} .pp-id-ajout[data-i="${x.dataset.i}"]`)?.focus();
+                };
+                // un identifiant s'ajoute sur Entrée ou sur un choix dans la liste, jamais en quittant le champ
+                x.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ajouter(); } });
+                x.addEventListener('input', (e) => { if (!e.inputType || e.inputType === 'insertReplacementText') { if (HP.includes(x.value)) ajouter(); } else msg.textContent = ''; });
+            });
+            const changerNombre = (b, nouveau, faire) => {
+                if (!u.length || u.every(({n}) => !n)) { const snap = photo(); faire(); enregistrer(); tout(); toast(`${dec.nom} : ${nouveau} groupe${nouveau > 1 ? 's' : ''}.`, snap); return; }
+                confirmer(carte, {ancre: b, titre: `Passer « ${dec.nom} » à ${nouveau} groupes ?`,
+                    html: `<p>Effet sur les modules qui l'utilisent${N}:</p>${effet(dec, nouveau)}<p class="pm-discret">Les personnes présentes sur ces modules sont prévenues ; le changement reste annulable.</p>`,
+                    boutons: [{lib: `Passer à ${nouveau} groupes`, cls: 'pm-principal', action: () => { const snap = photo(); faire(); enregistrer(); tout(); toast(`${dec.nom} : ${nouveau} groupes. Les modules concernés sont signalés.`, snap); }}, {lib: 'Annuler', cls: 'pm-leger'}]});
+            };
+            carte.querySelector('[data-act=plus]').addEventListener('click', (e) => changerNombre(e.currentTarget, dec.groupes.length + 1, () => dec.groupes.push({lib: dec.nature + (dec.groupes.length + 1), eff: null, ids: []})));
+            carte.querySelector('[data-act=moins]').addEventListener('click', (e) => changerNombre(e.currentTarget, dec.groupes.length - 1, () => dec.groupes.pop()));
+            carte.querySelector('[data-act=suppr]').addEventListener('click', () => {
+                if (u.length) return;
+                const snap = photo(); decoupages.splice(decoupages.indexOf(dec), 1); enregistrer(); tout(); toast(`Découpage «${N}${dec.nom}${N}» supprimé.`, snap);
+            });
+            z.append(carte);
+        });
+    }
+
+    $('nouveau').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nom = $('n-nom').value.trim(), nature = $('n-nature').value, nb = Number($('n-nb').value), msg = $('n-msg');
+        if (!nom) { msg.className = 'pm-msg bloquant'; msg.textContent = '⛔ Donnez un nom au découpage.'; $('n-nom').focus(); return; }
+        if (decoupages.some((x) => x.nom === nom)) { msg.className = 'pm-msg attention'; msg.textContent = `⚠ « ${nom} » existe déjà dans la promotion.`; return; }
+        if (!Number.isInteger(nb) || nb < 1) { msg.className = 'pm-msg bloquant'; msg.textContent = '⛔ Au moins un groupe.'; return; }
+        const snap = photo(), id = ++nId;
+        decoupages.push({id, nom, nature, groupes: Array.from({length: nb}, (_, i) => ({lib: `${nature}${i + 1}`, eff: null, ids: []}))});
+        msg.className = 'pm-msg info'; msg.textContent = `ⓘ « ${nom} » créé : donnez un identifiant Hyperplanning à chaque groupe.`;
+        $('n-nom').value = ''; enregistrer(); tout(); toast(`Découpage « ${nom} » créé.`, snap);
+        document.querySelector(`#dec-${id} .pp-id-ajout`)?.focus();
+    });
+
+    // ---------- alertes : groupes sans identifiant ----------
+    function alertes() {
+        const manques = decoupages.flatMap((d) => d.groupes.filter((g) => !g.ids.length).map((g) => ({d, g})));
+        const z = $('alertes');
+        const bloques = new Set(manques.flatMap(({d}) => utilisations(d).map(({m}) => m.nom)));
+        z.hidden = !manques.length && !reconduite;
+        z.innerHTML = (manques.length ? `<p class="pm-msg bloquant">⛔ ${manques.length} groupe${manques.length > 1 ? 's' : ''} sans identifiant Hyperplanning : ${bloques.size ? `bloque${bloques.size > 1 ? 'nt' : ''} l'export de ${bloques.size} module${bloques.size > 1 ? 's' : ''}` : 'aucun module ne les utilise encore'}. <span class="pm-ref">1.6.4</span></p>
+            <ul>${manques.map(({d, g}) => `<li><a href="#dec-${d.id}" data-dec="${d.id}" data-lib="${esc(g.lib)}">${esc(d.nom)} · ${esc(g.lib)}</a></li>`).join('')}</ul>` : '')
+            + (reconduite ? '<p class="pm-msg attention">⚠ Promotion reconduite de 2025-2026 : les identifiants Hyperplanning ont été recopiés et sont à revoir avant le premier export (1.2.7). <button type="button" class="pm-btn pm-petit" id="tout-vu">Tout est vérifié</button></p>' : '');
+        z.querySelectorAll('a[data-dec]').forEach((a) => a.addEventListener('click', (e) => {
+            e.preventDefault();
+            const carte = $('dec-' + a.dataset.dec); carte.scrollIntoView({block: 'center'});
+            [...carte.querySelectorAll('.pp-lib')].find((x) => x.value === a.dataset.lib)?.closest('tr').querySelector('.pp-id-ajout').focus();
+        }));
+        $('tout-vu')?.addEventListener('click', () => { reconduite = false; tout(); toast('Identifiants marqués comme vérifiés.'); });
+        const c = $('compteurs');
+        c.innerHTML = manques.length ? `<span class="pm-pastille bloquant">⛔ ${manques.length} sans identifiant</span>` : reconduite ? '<span class="pm-pastille attention">⚠ identifiants à revoir</span>' : '<span class="pm-pastille succes">✓ prête pour l\'export</span>';
+    }
+
+    // ---------- calendrier ----------
+    function calendrier() {
+        const lignes = [];
+        const lundi = new Date(2026, 7, 31);
+        for (let i = 0; i < 20; i++) {
+            const d = new Date(lundi); d.setDate(d.getDate() + 7 * i);
+            const iso = ((x) => { const t = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())); const j = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - j); const a = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - a) / 86400000 + 1) / 7); })(d);
+            const vac = [44, 52, 1].includes(iso), ferie = {45: '11/11 férié', 46: '', 52: ''}[iso];
+            lignes.push(`<tr${vac ? ' class="pp-vac"' : ''}><th scope="row">S${iso} <span class="pm-discret">${d.toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit'})}</span></th>
+                <td><input type="checkbox" class="pm-ctrl" ${vac ? '' : 'checked'} aria-label="Cours en semaine ${iso}"></td>
+                <td><input type="number" class="pm-ctrl pp-nb-input" placeholder="33" aria-label="Plafond de la semaine ${iso}, 33 h par défaut" ${vac ? 'disabled' : ''}></td>
+                <td>${vac ? '<span class="pm-discret">vacances</span>' : ferie ? `<span class="pm-pastille info">ⓘ ${ferie}</span>` : ''}</td></tr>`);
+        }
+        $('calendrier').innerHTML = lignes.join('');
+    }
+
+    function dessinerModules() {
+        $('nb-modules').textContent = modules.length;
+        $('modules').innerHTML = modules.map((m) => `<tr><th scope="row"><a href="${MODULE}">${esc(m.nom)}</a></th><td>${m.usages.map(([t, d]) => `${esc(t)} → <strong>${esc(d)}</strong>`).join('<br>')}</td><td>${esc(m.autres || '—')}</td></tr>`).join('');
+    }
+
+    // ---------- état et lecture seule ----------
+    function etat() {
+        const p = {ouverte: '<span class="pm-pastille succes">✓ ouverte</span>', 'fermée': '<span class="pm-pastille info">ⓘ fermée</span>', 'verrouillée': '<span class="pm-pastille info">🔒 verrouillée</span>'}[etatPromo];
+        $('etat-promo').innerHTML = p;
+        $('etat-choix').value = etatPromo;
+        const b = $('b-ro');
+        b.hidden = !ro();
+        b.innerHTML = lecture === 'droit' ? 'Lecture seule : vous n\'avez pas la modification en planification sur cette formation.'
+            : 'Lecture seule : la planification de la promotion est verrouillée. Les séances réalisées et les paiements restent possibles.';
+        pp.classList.toggle('pm-ro', ro());
+        pp.querySelectorAll('.pm-ctrl').forEach((x) => { if (x.id !== 'etat-choix') x.disabled = ro() || (x.dataset.act === 'moins' && x.closest('.pp-dec')?.querySelectorAll('tbody tr').length < 2); });
+        $('etat-choix').disabled = lecture === 'droit';
+    }
+    let etatDemande = null;
+    $('etat-choix').addEventListener('change', (e) => {
+        const n = e.target.value;
+        if (n === 'verrouillée' || etatPromo === 'verrouillée') { // motif obligatoire (1.2.9)
+            etatDemande = n; e.target.value = etatPromo; $('motif').hidden = false; $('motif-texte').value = ''; $('motif-texte').focus(); return;
+        }
+        etatPromo = n; enregistrer(); tout(); toast(`Promotion ${n}. Changement historisé.`);
+    });
+    $('motif-ok').addEventListener('click', () => {
+        if (!$('motif-texte').value.trim()) { $('motif-texte').focus(); toast('Le motif est obligatoire.'); return; }
+        etatPromo = etatDemande; $('motif').hidden = true; enregistrer(); tout(); toast(`Promotion ${etatPromo}. Changement historisé avec son motif.`); $('etat-choix').focus();
+    });
+    $('motif-annuler').addEventListener('click', () => { $('motif').hidden = true; $('etat-choix').focus(); });
+    $('motif-texte').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('motif-ok').click(); if (e.key === 'Escape') $('motif-annuler').click(); });
+
+    function tout() { dessiner(); alertes(); dessinerModules(); etat(); }
+
+    // ---------- simuler ----------
+    $('s-lecture').addEventListener('change', (e) => { lecture = e.target.value; if (lecture === 'verrouillee') { lecture = ''; etatPromo = 'verrouillée'; } else if (etatPromo === 'verrouillée' && !lecture) etatPromo = 'ouverte'; tout(); });
+    $('s-reconduite').addEventListener('click', () => { reconduite = true; tout(); ouvrir($('o-groupes')); });
+    $('s-refs').addEventListener('change', (e) => pp.classList.toggle('pm-refs', e.target.checked));
+    $('s-reinit').addEventListener('click', () => { ({decoupages, modules} = origine()); reconduite = false; lecture = ''; etatPromo = 'ouverte'; $('s-lecture').value = ''; tout(); });
+
+    calendrier(); tout();
+    try { const o = sessionStorage.getItem('planif-promo-onglet'); if (o && $(o)) ouvrir($(o)); } catch (e) { /* stockage indisponible */ }
+})();
+</script>
+{% endblock %}

@@ -1,7 +1,7 @@
 {
   "$meta": {
     "nom": "Charte graphique La planif v2 — jetons",
-    "version": "0.1 (10/12/2026, proposition)",
+    "version": "0.2 (18/12/2026)",
     "usage": "Chaque jeton donne une variable CSS (champ css) ; ex. color: var(--pl-texte).",
     "charte_uppa": "Charte UPPA non accessible publiquement (intranet, authentification) : les jetons du groupe « marque » sont PROVISOIRES et à remplacer par les valeurs officielles. Les autres jetons sont fonctionnels et ne dépendent pas de la marque."
   },
@@ -221,6 +221,46 @@
       "valeur": "#475569",
       "role": "Présence : 5e personne et suivantes (ardoise), avec initiales.",
       "css": "var(--pl-presence-5)"
+    },
+    "type-1": {
+      "nom": "--pl-type-1",
+      "valeur": "#dbeafe",
+      "role": "Teinte de type de séance n° 1 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 12,09:1"
+    },
+    "type-2": {
+      "nom": "--pl-type-2",
+      "valeur": "#dcfce7",
+      "role": "Teinte de type de séance n° 2 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 13,43:1"
+    },
+    "type-3": {
+      "nom": "--pl-type-3",
+      "valeur": "#ccfbf1",
+      "role": "Teinte de type de séance n° 3 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 13,09:1"
+    },
+    "type-4": {
+      "nom": "--pl-type-4",
+      "valeur": "#e0f2fe",
+      "role": "Teinte de type de séance n° 4 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 12,86:1"
+    },
+    "type-5": {
+      "nom": "--pl-type-5",
+      "valeur": "#fae8d4",
+      "role": "Teinte de type de séance n° 5 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 12,34:1"
+    },
+    "type-6": {
+      "nom": "--pl-type-6",
+      "valeur": "#ede9fe",
+      "role": "Teinte de type de séance n° 6 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 12,43:1"
+    },
+    "type-7": {
+      "nom": "--pl-type-7",
+      "valeur": "#ecfccb",
+      "role": "Teinte de type de séance n° 7 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 13,60:1"
+    },
+    "type-8": {
+      "nom": "--pl-type-8",
+      "valeur": "#f1f5f9",
+      "role": "Teinte de type de séance n° 8 : fond des en-têtes de colonne et de la pastille du type ; texte (#1f2933) : 13,47:1"
     }
   },
   "police": {
@@ -451,6 +491,18 @@
       "valeur": "120ms",
       "role": "Survols et changements d'état.",
       "css": "var(--pl-duree-transition)"
+    }
+  },
+  "champ": {
+    "hauteur": {
+      "nom": "--pl-champ-hauteur",
+      "valeur": "32px",
+      "role": "Champs et boutons hors tableau"
+    },
+    "hauteur-compacte": {
+      "nom": "--pl-champ-hauteur-compacte",
+      "valeur": "28px",
+      "role": "Champs placés dans un tableau (entête du module, groupes de la promotion)"
     }
   }
 }

@@ -317,4 +317,19 @@ body.pm-corps-seule > nav.barre { display: none; }
 /* une teinte par couple (type, durée) ; le libellé reste écrit, la couleur n'est qu'un repère */
 .pm-grille thead tr:nth-child(2) th[data-type] { background: var(--pm-teinte, var(--pl-fond-entete)) !important; }
 .pm-cel-type[data-type] { background: var(--pm-teinte, var(--pl-fond-entete)); }
-.pm-teinte { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--pl-trait-bloc); border-radius: 3px; background: var(--pm-teinte); }
+
+/* types de séance : pastille teintée et découpage en groupes par promotion (3.4.2, 3.4.6) */
+.pm-type-pastille { display: inline-block; font-size: 12px; font-weight: 600; color: var(--pl-texte); background: var(--pm-teinte); border: 1px solid var(--pl-trait-fin); border-radius: var(--pl-rayon-pastille); padding: 1px 8px; white-space: nowrap; }
+.pm-types select { min-height: var(--pl-champ-hauteur-compacte); }
+.pm-types .pm-dec select { width: 12em; }
+.pm-types .pm-dec .pm-msg { display: block; font-size: 12px; }
+.pm-types th a { color: var(--pl-texte-2); }
+.pm-types .pm-centre { text-align: center; }
+.pm-types .pm-droite, .pm-dec-total { text-align: right; }
+.pm-dec-total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pm-compo summary { cursor: pointer; }
+.pm-compo ol { list-style: none; text-align: left; margin: 4px 0 0; padding-left: 0; font-size: 12px; white-space: nowrap; }
+.pm-compo ol, .pm-compo li { font-family: var(--pl-police-famille-texte); }
+.pm-compo .pm-msg { white-space: normal; max-width: 22em; text-align: left; }
+.pm-entete-corps > .pm-large { grid-column: 1 / -1; }
+.pm-types th[scope=row] { white-space: nowrap; }

@@ -49,7 +49,7 @@ Contrastes calculés avec la formule du WCAG 2.x (`contrastes.py`, résultats da
 
 | Nom (jeton) | Valeur | Rôle | Contraste | Usages autorisés | Usages interdits |
 |---|---|---|---|---|---|
-| marque | #14365c **(provisoire)** | Identité de l'outil | blanc sur marque : 12,27:1 | Fond de la barre d'application, avec texte blanc | Statuts, boutons d'action, grille |
+| marque | #14365c **(provisoire)** | Identité de l'outil | blanc sur marque : 12,27:1 | Fond de la barre d'application et de la première ligne d'en-tête des tableaux, avec texte blanc | Statuts, boutons d'action, grille |
 | texte | #1f2933 | Texte principal, nombres | 14,76:1 sur blanc ; 13,76:1 sur fond de page | Tout texte | — |
 | texte-2 | #52606d | Texte secondaire | 6,46:1 sur blanc ; 5,70:1 sur fond d'en-tête | Libellés, dates, aides (≥ 12 px) | Valeurs saisies |
 | texte-lecture-seule | #3e4c59 | Valeur non modifiable | 8,01:1 sur fond lecture seule | Cases et champs en lecture seule | — |
@@ -74,7 +74,7 @@ Contrastes calculés avec la formule du WCAG 2.x (`contrastes.py`, résultats da
 Notes :
 - **Neutre en cours** : « reste 1,5 h » s'affiche en texte-2 sur fond-calcule. Ce n'est pas une alerte : c'était une erreur du wireframe de le mettre en orange.
 - **Couleur des modules et des pôles** (choisie par les utilisateurs) : elle ne s'affiche qu'en pastille de 12 px à côté d'un nom, jamais en fond de case ni de texte. Son contraste n'est pas garanti.
-- **Types de séance** : chaque couple (type, durée) a une teinte claire, la même dans tous les modules (par exemple CM 1,5 h bleu, TD 1,5 h vert, TP 3 h orange, TP 1,5 h rose). Elle colore le fond des en-têtes de colonne et la pastille du type, jamais les cases saisies ; le libellé (« TP 3 h ») est toujours écrit à côté.
+- **Types de séance** (revu le 18/12/2026) : huit teintes claires, `--pl-type-1` à `--pl-type-8` (#dbeafe, #dcfce7, #ccfbf1, #e0f2fe, #fae8d4, #ede9fe, #ecfccb, #f1f5f9), choisies loin des fonds de statut (à vérifier, bloquant, autre année). Chaque couple (type, durée) reçoit une teinte de façon stable, dans le catalogue des types et non selon son ordre dans le module : un TP de 3 h a la même teinte dans tous les modules. Texte (#1f2933) sur ces teintes : de 12,09 à 13,60:1. La teinte ne sert qu'au fond des en-têtes de colonne de la grille et à la pastille du type (« TP 3 h » sur fond teinté, rayon arrondi, 12 px, graisse 600) ; jamais dans les cases saisies ni en petit carré isolé ; le libellé est toujours écrit.
 - **Présence** : au-delà de cinq personnes, la couleur ardoise sert à toutes et les initiales départagent. L'olive (4,99:1) et la framboise restent distinctes des statuts parce qu'elles s'accompagnent toujours d'un nom.
 - **Violet « autre année » et indigo de présence** : ces deux teintes sont proches, mais elles ne servent jamais au même endroit (bandeau de page contre case).
 
@@ -104,10 +104,11 @@ Notes :
   - Secondaire : fond blanc, bordure trait-bloc.
   - Destructeur : texte et bordure « bloquant » sur fond blanc, avec un libellé explicite (« Retirer quand même », « Supprimer le module »), jamais placé à côté de l'action courante sans séparation.
   - Désactivé : il garde sa forme ; une infobulle ou un texte voisin dit pourquoi.
-- **Champs** : bordure trait-bloc (3,66:1), 32 px de haut, libellé visible au-dessus ou à gauche (pas seulement un texte indicatif dans le champ). En lecture seule : fond lecture seule, pas de bordure, texte lecture seule. Erreur : bordure et message « bloquant » sous le champ.
-- **Tableaux** (liste des modules, bilans) : en-tête figé sur fond d'en-tête ; lignes de 36 px ; une ligne entière cliquable pour ouvrir ; actions secondaires dans un menu « … » ; codes en chasse fixe.
+- **Champs** : bordure trait-bloc (3,66:1), 32 px de haut (`--pl-champ-hauteur`), 28 px dans un tableau (`--pl-champ-hauteur-compacte`, 18/12/2026), libellé visible au-dessus ou à gauche (pas seulement un texte indicatif dans le champ). En lecture seule : fond lecture seule, pas de bordure, texte lecture seule. Erreur : bordure et message « bloquant » sous le champ.
+- **Tableaux** (liste des modules, bilans) : en-tête figé ; la première ligne d'en-tête peut être à la couleur de marque, texte blanc (12,27:1), comme dans la grille (décidé le 18/12/2026) ; lignes de regroupement et en-têtes secondaires sur fond d'en-tête ; lignes de 36 px ; une ligne entière cliquable pour ouvrir ; actions secondaires dans un menu « … » ; codes en chasse fixe.
 - **Bandeaux** (pleine largeur, sous la barre du module) : icône, texte qui dit quoi et pourquoi, action si elle existe. Quatre variantes : bloquant ⛔, à vérifier ⚠, information ⓘ, succès ✓. Un bandeau bloquant reste visible tant que la cause dure.
 - **Pastilles d'état** : forme arrondie, icône et texte, couleur de statut. Exemples : promotion « ✓ ouverte », « ⓘ fermée », « 🔒 verrouillée » ; totaux « ✓ CM 9 / 9 h », « ⚠ TP 27 / 24 h · +3 h » ; compteurs d'alertes « ⛔ 1 bloque l'export », « ⚠ 2 à vérifier ».
+- **Jetons de valeur** (identifiants Hyperplanning d'un groupe, filtres actifs d'une liste) : neutres, fond d'en-tête, bordure trait-bloc, texte d'en-tête (7,63:1), croix de retrait de 24 px ; jamais la couleur info, réservée aux informations ⓘ (18/12/2026).
 - **Badges** (petits marqueurs dans un texte ou une case) : « É » (évaluation) en blanc sur info, « partagé avec … » en texte d'en-tête sur fond d'en-tête.
 - **Avatars de présence** : cercle de 26 px, initiales en blanc, couleur de présence, nom complet en infobulle et dans la liste des présents.
 - **Barre de cellule** : au-dessus de la grille, 40 px de haut. Elle donne la position (« S39 · B. Martin · TP 3 h »), le type de salle, l'évaluation, l'ordre des types de la semaine et un accès aux remarques. C'est le seul endroit où l'on règle le détail d'une case ; le double-clic n'en est qu'un raccourci.

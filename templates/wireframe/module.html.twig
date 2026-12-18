@@ -101,10 +101,10 @@
                 </div>
                 <p class="pm-discret">La grille ne propose que les semaines travaillées communes à ces promotions.</p>
             </section>
-            <section>
+            <section class="pm-large">
                 <h3>Types de séance <span class="pm-ref">3.4.2 · 3.4.3 · 3.4.6</span></h3>
                 <table class="pm-types">
-                    <thead><tr><th scope="col">Type</th><th scope="col">Durée</th><th scope="col">Groupes</th><th scope="col">Salle par défaut</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead>
+                    <thead id="types-tete"></thead>
                     <tbody id="types"></tbody>
                 </table>
                 <div class="pm-ajout pm-edit">
@@ -115,7 +115,7 @@
                     <button type="button" class="pm-btn pm-ctrl" id="type-ajout">+ Ajouter un type</button>
                     <span class="pm-msg" id="type-msg" role="status"></span>
                 </div>
-                <p class="pm-discret">Un type de séance est un couple (type, durée) : TP de 3 h et TP de 1,5 h coexistent. Groupes déduits des promotions, ajustables. Maquette : CM 9 h, TD 18 h, TP 24 h étudiant.</p>
+                <p class="pm-discret">Un type de séance est un couple (type, durée) : TP de 3 h et TP de 1,5 h coexistent. Pour chaque promotion, on choisit un de ses découpages en groupes (définis dans la page de la promotion : cliquez sur son nom) ; le nombre de groupes en découle, et la composition dépliée montre les groupes Hyperplanning de l'export. Maquette : CM 9 h, TD 18 h, TP 24 h étudiant.</p>
             </section>
             <section>
                 <h3>Enseignants <span class="pm-ref">3.4.4</span></h3>
@@ -185,6 +185,11 @@
         <label><input type="checkbox" id="s-annee"> Autre année que l'année par défaut</label>
         <label><input type="checkbox" id="s-coupe"> Couper la connexion</label>
         <button type="button" class="pm-btn" id="s-gros" title="8 enseignants, de début septembre à fin janvier">Gros module</button>
+        <label title="Question ouverte (3.4.6) : additionner ou réunir les groupes des promotions d'un module commun">Module commun
+            <select id="s-communs">
+                <option value="choix">case « Réunir » par type</option>
+                <option value="fixe">règle fixe : CM et contrôle réunis</option>
+            </select></label>
         <label><input type="checkbox" id="s-refs"> Afficher les références de l'analyse</label>
         <button type="button" class="pm-btn" id="s-reinit" title="Entre deux participants d'un test : détail ouvert, pas de grille seule, colonne Remarques à sa largeur d'origine, données d'origine">Réinitialiser l'affichage</button>
     </section>
@@ -210,15 +215,15 @@
     const PLAFOND = 33, SANS = 0;
     let nId = 10;
     let types = [
-        {id: 1, type: 'CM', duree: 1.5, groupes: 1, salle: 'Amphi'},
-        {id: 2, type: 'TD', duree: 1.5, groupes: 3, salle: 'TD'},
-        {id: 3, type: 'TP', duree: 3, groupes: 6, salle: 'TP'},
-        {id: 4, type: 'TP', duree: 1.5, groupes: 3, salle: 'TP'},
+        {id: 1, type: 'CM', duree: 1.5, groupes: 1, salle: 'Amphi', dec: {'S3 A FI': 'CM', 'S3 D FI': 'CM'}, reunir: true},
+        {id: 2, type: 'TD', duree: 1.5, groupes: 3, salle: 'TD', dec: {'S3 A FI': 'TD', 'S3 D FI': 'TD'}, reunir: false},
+        {id: 3, type: 'TP', duree: 3, groupes: 6, salle: 'TP', dec: {'S3 A FI': 'TP dangereux', 'S3 D FI': 'TP dangereux'}, reunir: false},
+        {id: 4, type: 'TP', duree: 1.5, groupes: 3, salle: 'TP', dec: {'S3 A FI': 'TP standard', 'S3 D FI': 'TP standard'}, reunir: false},
     ];
     // une teinte par couple (type, durée), la même dans tous les modules (paramétrée avec les types, 1.5.4)
-    const TEINTES = ['#dbeafe', '#dcfce7', '#ffedd5', '#fce7f3', '#f3e8ff', '#fef9c3', '#ccfbf1', '#e0e7ff', '#ecfccb', '#ffe4e6'];
-    const teintesCouples = new Map();
-    const teinte = (t) => { const k = t.type + '|' + t.duree; if (!teintesCouples.has(k)) teintesCouples.set(k, TEINTES[teintesCouples.size % TEINTES.length]); return teintesCouples.get(k); };
+    // attribution stable, dans le catalogue des types (charte : --pl-type-1 à --pl-type-8), et non selon l'ordre dans le module
+    const CATALOGUE = {'CM|1.5': 1, 'TD|1.5': 2, 'TP|1.5': 3, 'TD|2': 4, 'TP|3': 5, 'Contrôle|1': 6, 'TP|4': 7, 'CM|1': 8};
+    const teinte = (t) => { const k = t.type + '|' + t.duree; const n = CATALOGUE[k] ?? 1 + [...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 8; return `var(--pl-type-${n})`; };
     let enseignants = [
         {id: 1, nom: 'A. Durand', complet: 'Alexandra Durand-Etcheverry', t: new Set([1, 2])},
         {id: 2, nom: 'B. Martin', complet: 'Bertrand Martin', t: new Set([2, 3])},
@@ -227,6 +232,41 @@
     ];
     let autresEnseignants = ['D. Leroy', 'E. Moreau', 'F. Garnier'];
     let promotions = [{nom: 'S3 A FI', etat: 'ouverte', hors: []}, {nom: 'S3 D FI', etat: 'ouverte', hors: []}];
+    // découpages en groupes définis dans chaque promotion (1.2.3) ; le module en choisit un par type et par promotion (3.4.6)
+    const PREFIXE = {'S3 A FI': 'S3A', 'S3 D FI': 'S3D', 'S3 A FA': 'S3A-FA', 'S3 D FA': 'S3D-FA'};
+    const groupesHP = (promo, nom, n) => { const pre = PREFIXE[promo], abr = {CM: 'CM', TD: 'TD', 'TP standard': 'TP', 'TP dangereux': 'TPd', 'Option cybersécurité': 'CYBER', 'Contrôle': 'DS'}[nom] ?? nom;
+        // mêmes identifiants que dans la page de la promotion (wireframe promotion)
+        if (abr === 'CM') return [pre];
+        if (abr === 'DS') return [`${pre}-TD1 + ${pre}-TD2`];
+        if (abr === 'TPd') return Array.from({length: n}, (_, i) => `${pre}-TP${Math.floor(i / 2) + 1}${'ab'[i % 2]}`);
+        return Array.from({length: n}, (_, i) => n === 1 && abr === 'CYBER' ? `${pre}-${abr}` : `${pre}-${abr}${i + 1}`); };
+    const D = (promo, l) => l.map(([nom, nature, n]) => ({nom, nature, n, ids: groupesHP(promo, nom, n)}));
+    const DECOUPAGES = {
+        'S3 A FI': D('S3 A FI', [['CM', 'CM', 1], ['TD', 'TD', 2], ['TP standard', 'TP', 2], ['TP dangereux', 'TP', 4], ['Option cybersécurité', 'TD', 1], ['Contrôle', 'Contrôle', 1]]),
+        'S3 D FI': D('S3 D FI', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['TP dangereux', 'TP', 2], ['Contrôle', 'Contrôle', 1]]),
+        'S3 A FA': D('S3 A FA', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['Contrôle', 'Contrôle', 1]]),
+        'S3 D FA': D('S3 D FA', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['TP dangereux', 'TP', 2]]),
+    };
+    const PROMO = "{{ path('wireframe_promotion') }}";
+    let regleCommuns = 'choix'; // question ouverte : 'choix' (case « Réunir » par type) ou 'fixe' (CM et contrôle réunis, le reste additionné)
+    const decoupagesDe = (promo, nature) => (DECOUPAGES[promo] || []).filter((x) => x.nature === nature);
+    const reunit = (t) => promotions.length > 1 && (regleCommuns === 'fixe' ? (t.type === 'CM' || t.type === 'Contrôle') : t.reunir);
+    function groupesDe(t) {
+        // un seul découpage de cette nature : choisi d'office ; plusieurs : l'acteur doit choisir (pas de choix silencieux)
+        const ns = promotions.map((p) => { t.dec ??= {}; const ds = decoupagesDe(p.nom, t.type); if (t.dec[p.nom] === undefined && ds.length === 1) t.dec[p.nom] = ds[0].nom; return ds.find((x) => x.nom === t.dec[p.nom])?.n; });
+        if (ns.some((n) => !n)) return null; // une promotion n'a aucun découpage de cette nature
+        return reunit(t) ? Math.max(...ns) : ns.reduce((a, b) => a + b, 0);
+    }
+    // composition des groupes envoyée à Hyperplanning (6.1.1)
+    function composition(t) {
+        const parPromo = promotions.map((p) => ({p: p.nom, d: decoupagesDe(p.nom, t.type).find((x) => x.nom === t.dec?.[p.nom])})).filter((x) => x.d);
+        if (parPromo.length < promotions.length) return {lignes: [], inegal: false};
+        if (!reunit(t)) return {lignes: parPromo.flatMap(({p, d}) => d.ids.map((id) => [p, id])).map(([p, id], k) => `Groupe ${k + 1}${N}: ${id} <span class="pm-discret">(${p})</span>`), inegal: false};
+        const max = Math.max(...parPromo.map(({d}) => d.n));
+        return {lignes: Array.from({length: max}, (_, k) => `Groupe ${k + 1}${N}: ${parPromo.map(({d}) => d.ids[k]).filter(Boolean).join(' + ')}`), inegal: new Set(parPromo.map(({d}) => d.n)).size > 1};
+    }
+    const N = '\u00a0';
+    const majGroupes = () => types.forEach((t) => { t.groupes = groupesDe(t) || 1; t.sansDecoupage = groupesDe(t) === null; });
     let autresPromotions = [{nom: 'S3 A FA', etat: 'ouverte', hors: ['S41', 'S42']}, {nom: 'S3 D FA', etat: 'ouverte', hors: ['S48']}];
     // [semaine, date du lundi, note, semaine sans cours]
     const calendrier = [
@@ -310,7 +350,7 @@
     function confirmer({ancre, titre, html, boutons}) {
         fermerConfirm(false);
         const c = $('confirm'), corps = $('entete-corps');
-        c.innerHTML = `<p class="pm-confirm-titre" id="confirm-titre">${titre}</p>${html}<div class="pm-confirm-actions"></div>`;
+        c.innerHTML = `<p class="pm-confirm-titre" id="confirm-titre"><span aria-hidden="true">⚠ </span>${titre}</p>${html}<div class="pm-confirm-actions"></div>`;
         boutons.forEach((b) => {
             const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pm-btn ' + (b.cls || ''); bt.textContent = b.lib;
             bt.addEventListener('click', () => { fermerConfirm(false); b.action?.(); });
@@ -322,7 +362,7 @@
         c.style.top = (ra.bottom - rc.top + corps.scrollTop + 4) + 'px';
         c.style.left = Math.max(8, Math.min(ra.left - rc.left - 8, rc.width - c.offsetWidth - 8)) + 'px';
         ctxConfirm = {ancre};
-        c.querySelector('button').focus();
+        (c.querySelector('.pm-leger') || c.querySelector('button')).focus(); // un Entrée réflexe n'applique rien
     }
     function fermerConfirm(rendreFocus) {
         if (!ctxConfirm) return;
@@ -408,11 +448,18 @@
 
     function dessinerTypes() {
         const tb = $('types'); tb.innerHTML = '';
+        $('types-tete').innerHTML = `<tr><th scope="col">Type</th><th scope="col">Durée</th>${promotions.map((p) => `<th scope="col"><a href="${PROMO}" title="Découpages en groupes de ${esc(p.nom)} : ouvrir la page de la promotion">${esc(p.nom)}</a></th>`).join('')}${promotions.length > 1 && regleCommuns === 'choix' ? '<th scope="col" class="pm-centre">Réunir</th>' : ''}<th scope="col" class="pm-droite">Groupes</th><th scope="col">Salle par défaut</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr>`;
         types.forEach((t, i) => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `<th scope="row"><span class="pm-teinte" style="--pm-teinte: ${teinte(t)}" aria-hidden="true"></span>${esc(t.type)}</th>
+            const choixReunir = promotions.length > 1 && regleCommuns === 'choix', compo = composition(t);
+            tr.innerHTML = `<th scope="row"><span class="pm-type-pastille" style="--pm-teinte: ${teinte(t)}">${esc(libType(t))}</span></th>
                 <td><select class="pm-ctrl" data-k="duree" aria-label="Durée du ${esc(libType(t))}">${[1, 1.5, 2, 3, 4].map((d) => `<option value="${d}" ${d === t.duree ? 'selected' : ''}>${fmt(d)} h</option>`).join('')}</select></td>
-                <td><input class="pm-ctrl" type="text" inputmode="numeric" data-k="groupes" value="${t.groupes}" aria-label="Groupes du ${esc(libType(t))}"></td>
+                ${promotions.map((p) => { const ds = decoupagesDe(p.nom, t.type); return `<td class="pm-dec">${ds.length
+                    ? `<select class="pm-ctrl" data-promo="${esc(p.nom)}" aria-label="Découpage du ${esc(libType(t))} pour ${esc(p.nom)}">${t.dec[p.nom] ? '' : '<option value="" selected>— à choisir —</option>'}${ds.map((x) => `<option value="${esc(x.nom)}" ${x.nom === t.dec[p.nom] ? 'selected' : ''}>${esc(x.nom)} · ${x.n} gr.</option>`).join('')}</select>${t.dec[p.nom] ? '' : `<span class="pm-msg attention">⚠ ${ds.length} découpages ${esc(t.type)}${N}: à choisir</span>`}`
+                    : `<span class="pm-msg bloquant">⛔ aucun découpage ${esc(t.type)}</span> <a href="${PROMO}">Créer dans la promotion</a>`}</td>`; }).join('')}
+                ${choixReunir ? `<td class="pm-centre"><input type="checkbox" class="pm-ctrl" data-k="reunir" ${t.reunir ? 'checked' : ''} aria-label="Réunir les promotions pour le ${esc(libType(t))}"></td>` : ''}
+                <td class="pm-dec-total">${t.sansDecoupage ? '<span class="pm-discret">—</span>' : `<details class="pm-compo"><summary><strong>${t.groupes} gr.</strong>${promotions.length > 1 ? ` <span class="pm-discret">${reunit(t) ? 'réunies' : 'additionnés'}</span>` : ''}</summary>
+                    <ol>${compo.lignes.map((l) => `<li>${l}</li>`).join('')}</ol>${compo.inegal ? `<p class="pm-msg attention">⚠ Nombres de groupes différents${N}: certains groupes ne sont pas réunis.</p>` : ''}</details>`}</td>
                 <td><select class="pm-ctrl" data-k="salle" aria-label="Salle par défaut du ${esc(libType(t))}">${['Amphi', 'TD', 'TP', 'TP double', 'Pas de salle'].map((x) => `<option ${x === t.salle ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td></td>`;
             const sd = tr.querySelector('[data-k=duree]');
             sd.addEventListener('change', () => {
@@ -432,12 +479,25 @@
                     boutons: [{lib: 'Changer la durée', cls: 'pm-principal', action: faire}, {lib: 'Annuler', cls: 'pm-leger', action: () => sd.focus()}],
                 });
             });
-            const ig = tr.querySelector('[data-k=groupes]');
-            ig.addEventListener('change', () => {
-                const n = Number(ig.value.trim());
-                if (!Number.isInteger(n) || n < 1) { ig.value = t.groupes; $('type-msg').className = 'pm-msg bloquant'; $('type-msg').textContent = `⛔ Groupes : un nombre entier, au moins 1. Valeur précédente conservée (${t.groupes}).`; return; }
-                t.groupes = n; enregistrerSimple(); tout();
-            });
+            // changer de découpage : si le nombre de groupes change et que des séances existent, on montre l'effet avant
+            const changerGroupes = (ctrl, appliquer, annuler) => {
+                const avantN = t.groupes, essai = structuredClone({dec: t.dec, reunir: t.reunir});
+                appliquer(); const apresN = groupesDe(t); t.dec = essai.dec; t.reunir = essai.reunir; annuler();
+                const n = seances(([s, , ty]) => Number(ty) === t.id && !hors().has(s));
+                const faire = () => { const snap = photo(); appliquer(); enregistrerSimple(); tout(); toast(`${libType(t)} : ${apresN} groupes au lieu de ${avantN}.`, snap); };
+                if (!n || apresN === avantN || !apresN) { faire(); return; }
+                confirmer({
+                    ancre: ctrl, titre: `${libType(t)} : passer à ${apresN} groupes ?`,
+                    html: `<p>Les ${pluriel(n, 'séance planifiée', 'séances planifiées')} représenteront <strong>${fmt(n * t.duree / apresN)} h étudiant</strong> au lieu de ${fmt(n * t.duree / avantN)} h (maquette ${t.type} : ${maquette[t.type] ?? 0} h). Chaque groupe devra avoir le même nombre de séances.</p>`,
+                    boutons: [{lib: 'Changer de découpage', cls: 'pm-principal', action: faire}, {lib: 'Annuler', cls: 'pm-leger', action: () => ctrl.focus()}],
+                });
+            };
+            tr.querySelectorAll('select[data-promo]').forEach((sel) => sel.addEventListener('change', () => {
+                const choix = sel.value; sel.value = t.dec[sel.dataset.promo] ?? ''; if (!choix) return;
+                changerGroupes(sel, () => { t.dec[sel.dataset.promo] = choix; }, () => {});
+            }));
+            const cr = tr.querySelector('[data-k=reunir]');
+            if (cr) cr.addEventListener('change', () => { const oui = cr.checked; cr.checked = !oui; changerGroupes(cr, () => { t.reunir = oui; }, () => {}); });
             tr.querySelector('[data-k=salle]').addEventListener('change', (e) => { t.salle = e.target.value; enregistrerSimple(); tout(); });
             tr.lastElementChild.append(boutonRetirer(`Retirer le ${libType(t)}`, (b) => retrait(b, `le ${libType(t)}`, ([, , ty]) => Number(ty) === t.id,
                 () => { Object.keys(v).forEach((c) => { if (Number(c.split('|')[2]) === t.id) delete v[c]; }); enseignants.forEach((e) => e.t.delete(t.id)); types.splice(types.indexOf(t), 1); })));
@@ -447,7 +507,7 @@
     $('type-ajout').addEventListener('click', () => {
         const type = $('type-choix').value, duree = Number($('duree-choix').value), msg = $('type-msg');
         if (types.some((t) => t.type === type && t.duree === duree)) { msg.className = 'pm-msg attention'; msg.textContent = `⚠ ${type} ${fmt(duree)} h existe déjà.`; return; }
-        types.push({id: ++nId, type, duree, groupes: type === 'CM' || type === 'Contrôle' ? 1 : 3, salle: type === 'CM' || type === 'Contrôle' ? 'Amphi' : type});
+        types.push({id: ++nId, type, duree, groupes: 1, dec: {}, reunir: type === 'CM' || type === 'Contrôle', salle: type === 'CM' || type === 'Contrôle' ? 'Amphi' : type});
         msg.className = 'pm-msg info'; msg.textContent = `ⓘ ${type} ${fmt(duree)} h ajouté : cochez-le pour les enseignants qui l'assurent.`;
         enregistrerSimple(); tout();
     });
@@ -660,6 +720,7 @@
         alertes = [];
         // séances non entières : bloquent l'export
         Object.keys(v).filter((c) => v[c] % 1 !== 0 && !h.has(c.split('|')[0])).forEach((c) => alertes.push({niv: 'bloquant', txt: `${position(c)} : ${affiche(v[c])} séance, nombre non entier. Bloque l'export vers Hyperplanning.`, cle: c}));
+        types.filter((t) => t.sansDecoupage).forEach((t) => alertes.push({niv: 'bloquant', txt: `${libType(t)} : découpage en groupes à choisir pour ${promotions.filter((p) => !decoupagesDe(p.nom, t.type).some((x) => x.nom === t.dec?.[p.nom])).map((p) => p.nom).join(', ')} (entête). Bloque l'export vers Hyperplanning.`}));
         if (nonConfirmees.size) alertes.push({niv: 'bloquant', txt: `${pluriel(nonConfirmees.size, 'saisie non enregistrée', 'saisies non enregistrées')} : renvoi à la reconnexion.`, cle: [...nonConfirmees][0]});
         const nh = seances(([s]) => h.has(s));
         if (nh) alertes.push({niv: 'bloquant', txt: `${pluriel(nh, 'séance', 'séances')} sur des semaines qui ne sont plus communes aux promotions (${[...new Set(Object.keys(v).filter((c) => v[c] && h.has(c.split('|')[0])).map((c) => c.split('|')[0]))].join(', ')}) : à replacer.`});
@@ -1220,6 +1281,7 @@
         $('b-coupe').hidden = !coupe;
         tout();
     });
+    $('s-communs').addEventListener('change', (e) => { regleCommuns = e.target.value; tout(); });
     $('s-refs').addEventListener('change', (e) => { pm.classList.toggle('pm-refs', e.target.checked); mesurer(); });
     function voirSalles(oui) {
         pm.classList.toggle('pm-confort', oui);
@@ -1362,7 +1424,7 @@
         $('b-annee').innerHTML = lecture === 'close'
             ? "Vous travaillez sur <strong>2025-2026</strong>, pas sur l'année en cours. <strong>Année close : lecture seule.</strong>"
             : "Vous travaillez sur <strong>2028-2029</strong>, pas sur l'année en cours (2027-2028).";
-        dessinerPromos(); dessinerTypes(); dessinerEnseignants(); resume();
+        majGroupes(); dessinerPromos(); dessinerTypes(); dessinerEnseignants(); resume();
         ['id-pole', 'id-usuel', 'id-edt', 'id-couleur', 'id-hors', 'promo-choix', 'type-choix', 'duree-choix', 'type-ajout', 'ens-choix'].forEach((id) => { $(id).disabled = ro(); });
         if (ro()) $('entete-corps').querySelectorAll('.pm-ctrl').forEach((x) => { x.disabled = true; });
         dessinerGrille(); calculer(); etat(); majCellule();
@@ -1370,6 +1432,7 @@
         if (focusDansGrille) elementActif()?.focus({preventScroll: true});
     }
     tout();
+    if (location.hash === '#alertes') basculerAlertes(true);
 })();
 </script>
 {% endblock %}
