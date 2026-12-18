@@ -215,6 +215,10 @@
         {id: 3, type: 'TP', duree: 3, groupes: 6, salle: 'TP'},
         {id: 4, type: 'TP', duree: 1.5, groupes: 3, salle: 'TP'},
     ];
+    // une teinte par couple (type, durée), la même dans tous les modules (paramétrée avec les types, 1.5.4)
+    const TEINTES = ['#dbeafe', '#dcfce7', '#ffedd5', '#fce7f3', '#f3e8ff', '#fef9c3', '#ccfbf1', '#e0e7ff', '#ecfccb', '#ffe4e6'];
+    const teintesCouples = new Map();
+    const teinte = (t) => { const k = t.type + '|' + t.duree; if (!teintesCouples.has(k)) teintesCouples.set(k, TEINTES[teintesCouples.size % TEINTES.length]); return teintesCouples.get(k); };
     let enseignants = [
         {id: 1, nom: 'A. Durand', complet: 'Alexandra Durand-Etcheverry', t: new Set([1, 2])},
         {id: 2, nom: 'B. Martin', complet: 'Bertrand Martin', t: new Set([2, 3])},
@@ -406,7 +410,7 @@
         const tb = $('types'); tb.innerHTML = '';
         types.forEach((t, i) => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `<th scope="row">${esc(t.type)}</th>
+            tr.innerHTML = `<th scope="row"><span class="pm-teinte" style="--pm-teinte: ${teinte(t)}" aria-hidden="true"></span>${esc(t.type)}</th>
                 <td><select class="pm-ctrl" data-k="duree" aria-label="Durée du ${esc(libType(t))}">${[1, 1.5, 2, 3, 4].map((d) => `<option value="${d}" ${d === t.duree ? 'selected' : ''}>${fmt(d)} h</option>`).join('')}</select></td>
                 <td><input class="pm-ctrl" type="text" inputmode="numeric" data-k="groupes" value="${t.groupes}" aria-label="Groupes du ${esc(libType(t))}"></td>
                 <td><select class="pm-ctrl" data-k="salle" aria-label="Salle par défaut du ${esc(libType(t))}">${['Amphi', 'TD', 'TP', 'TP double', 'Pas de salle'].map((x) => `<option ${x === t.salle ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td></td>`;
@@ -554,8 +558,8 @@
         h += `<th colspan="${types.length}" scope="colgroup" class="pm-calc pm-bloc" title="Séances de la semaine divisées par le nombre de groupes : chaque groupe doit avoir le même nombre">Séances par groupe</th>
               <th rowspan="2" scope="col" class="pm-remcol pm-bloc">Remarques<button type="button" class="pm-poignee" id="poignee-rem" aria-label="Largeur de la colonne Remarques : flèches gauche et droite" title="Glisser pour élargir ou réduire la colonne Remarques"></button></th>
               <th rowspan="2" scope="col" class="pm-charge" title="Charge de la promotion, tous modules : heures étudiant de la semaine">Charge promo<br><span class="pm-unite">h / ${PLAFOND}</span></th></tr><tr>`;
-        cols.forEach((c, i) => { h += `<th scope="col" class="pm-type${debutBloc(i) ? ' pm-bloc' : ''}" data-type="${esc(c.t.type)}" data-c="${i}" data-ens="${c.e.id}" title="${esc(c.e.complet || c.e.nom)} — ${esc(libType(c.t))} — salle par défaut : ${esc(c.t.salle)}">${esc(libType(c.t))}</th>`; });
-        types.forEach((t, i) => { h += `<th scope="col" class="pm-calc${i === 0 ? ' pm-bloc' : ''}" data-type="${esc(t.type)}" title="${t.groupes} groupe(s)">${esc(libType(t))}</th>`; });
+        cols.forEach((c, i) => { h += `<th scope="col" class="pm-type${debutBloc(i) ? ' pm-bloc' : ''}" data-type="${esc(c.t.type)}" style="--pm-teinte: ${teinte(c.t)}" data-c="${i}" data-ens="${c.e.id}" title="${esc(c.e.complet || c.e.nom)} — ${esc(libType(c.t))} — salle par défaut : ${esc(c.t.salle)}">${esc(libType(c.t))}</th>`; });
+        types.forEach((t, i) => { h += `<th scope="col" class="pm-calc${i === 0 ? ' pm-bloc' : ''}" data-type="${esc(t.type)}" style="--pm-teinte: ${teinte(t)}" title="${t.groupes} groupe(s)">${esc(libType(t))}</th>`; });
         h += '</tr></thead><tbody>';
         let r = 0;
         semaines().forEach(([s, date, note, vac]) => {
@@ -1072,7 +1076,7 @@
         // pastille du type de séance, comme dans l'en-tête de colonne (une seule case)
         const tUnique = cles.length === 1 ? typeDe(Number(cles[0].split('|')[2])) : null;
         $('cel-type').hidden = !tUnique;
-        if (tUnique) { $('cel-type').dataset.type = tUnique.type; $('cel-type').textContent = libType(tUnique); }
+        if (tUnique) { $('cel-type').dataset.type = tUnique.type; $('cel-type').style.setProperty('--pm-teinte', teinte(tUnique)); $('cel-type').textContent = libType(tUnique); }
         $('cel-indice').innerHTML = ro()
             ? esc(lectureSeuleTexte())
             : '<kbd>Alt</kbd>+<kbd>Entrée</kbd> venir ici · <kbd>Échap</kbd> revenir à la grille';

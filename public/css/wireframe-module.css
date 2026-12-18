@@ -262,10 +262,6 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-grille thead tr:first-child th.pm-croix { background: var(--pl-accent) !important; color: #fff; }
 .pm-grille thead .pm-unite { color: #d5deea; }
 .pm-grille thead tr:nth-child(2) th { background: #dfe7f1 !important; color: var(--pl-texte); }
-.pm-grille thead tr:nth-child(2) th[data-type="CM"] { background: #dbeafe !important; }
-.pm-grille thead tr:nth-child(2) th[data-type="TD"] { background: #dcfce7 !important; }
-.pm-grille thead tr:nth-child(2) th[data-type="TP"] { background: #ffedd5 !important; }
-.pm-grille thead tr:nth-child(2) th[data-type="Contrôle"] { background: #f3e8ff !important; }
 .pm-grille thead tr:nth-child(2) th.pm-croix { box-shadow: inset 0 -3px 0 var(--pl-accent); color: var(--pl-accent); }
 .pm-grille tbody th.pm-sem { background: #e9eff7 !important; }
 .pm-grille tfoot th, .pm-grille tfoot td, .pm-grille tfoot .pm-calc, .pm-grille tfoot .pm-charge { background: #dfe7f1 !important; }
@@ -289,10 +285,6 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-cel-fermer { position: static; font-size: 18px; }
 .pm-cellule { padding-right: 12px; }
 .pm-cel-type { font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: var(--pl-rayon-pastille); border: 1px solid var(--pl-trait-bloc); background: #dfe7f1; color: var(--pl-texte); }
-.pm-cel-type[data-type="CM"] { background: #dbeafe; }
-.pm-cel-type[data-type="TD"] { background: #dcfce7; }
-.pm-cel-type[data-type="TP"] { background: #ffedd5; }
-.pm-cel-type[data-type="Contrôle"] { background: #f3e8ff; }
 .pm-pointe { position: absolute; bottom: -1px; width: 0; height: 0; margin-left: -9px; border: 9px solid transparent; border-bottom-color: var(--pl-accent); border-top: 0; pointer-events: none; z-index: 2; }
 .pm-cellule.pm-fermee .pm-pointe { display: none; }
 .pm-cellule.pm-fermee .pm-cel-indice { display: none; }
@@ -321,3 +313,8 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-elements { margin-top: 10px; }
 .pm-elements caption { text-align: left; font-size: 13px; font-weight: 600; color: var(--pl-texte-2); padding-bottom: 4px; }
 .pm-elements .pm-badge { margin-left: 4px; }
+
+/* une teinte par couple (type, durée) ; le libellé reste écrit, la couleur n'est qu'un repère */
+.pm-grille thead tr:nth-child(2) th[data-type] { background: var(--pm-teinte, var(--pl-fond-entete)) !important; }
+.pm-cel-type[data-type] { background: var(--pm-teinte, var(--pl-fond-entete)); }
+.pm-teinte { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--pl-trait-bloc); border-radius: 3px; background: var(--pm-teinte); }
