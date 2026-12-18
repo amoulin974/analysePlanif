@@ -238,6 +238,15 @@
           "refs": [
             "UC-4"
           ]
+        },
+        {
+          "id": "F47",
+          "nom": "Choisir les groupes d'une ou plusieurs séances",
+          "comment": "Ligne « Groupes » du détail ou clic droit, Groupes ; plusieurs cases à la fois ; « Réinitialiser » revient à l'ordre des colonnes.",
+          "refs": [
+            "3.4.6",
+            "UC-4"
+          ]
         }
       ]
     },
@@ -293,6 +302,15 @@
           "refs": [
             "3.5.10",
             "3.5.4"
+          ]
+        },
+        {
+          "id": "F48",
+          "nom": "Utiliser le menu du clic droit",
+          "comment": "Sur une case, une sélection ou une semaine ; aussi par la touche Menu ou Maj+F10 ; copier, coller, déplacer, vider.",
+          "refs": [
+            "3.5.10",
+            "UC-4"
           ]
         }
       ]
@@ -663,6 +681,16 @@
         "F39"
       ],
       "reussite": "Bouton « Salles » activé ; colonne Remarques élargie."
+    },
+    {
+      "num": 21,
+      "optionnelle": true,
+      "consigne": "Cette semaine, B. Martin échange ses groupes de TP avec C. Petit : il prend les groupes 2b et S3D-TP1a.",
+      "fonctions": [
+        "F47"
+      ],
+      "reussite": "Groupes de la case de B. Martin choisis (TP2b, S3D-TP1a) ; ceux de C. Petit adaptés ; pas d'alerte de groupes inégaux.",
+      "observer": "Trouve-t-elle la ligne « Groupes » ou le clic droit ? Comprend-elle la répartition automatique ?"
     }
   ]
 }
