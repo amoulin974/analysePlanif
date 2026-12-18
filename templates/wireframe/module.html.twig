@@ -45,6 +45,8 @@
                     <tr><th scope="row"><kbd>Entrée</kbd> · <kbd>Tab</kbd></th><td>valide et descend · valide et passe à droite</td></tr>
                     <tr><th scope="row"><kbd>Échap</kbd></th><td>annule la saisie en cours, ou la sélection</td></tr>
                     <tr><th scope="row"><kbd>Suppr</kbd></th><td>vide la case ou la sélection</td></tr>
+                    <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></th><td>copie les cases sélectionnées, les colle à partir de la case active</td></tr>
+                    <tr><th scope="row">clic droit, <kbd>Menu</kbd> ou <kbd>Maj</kbd>+<kbd>F10</kbd></th><td>actions sur la sélection (groupes, salle, déplacer, copier…) ; sur la colonne Semaine ou Remarques, actions sur la semaine</td></tr>
                     <tr><th scope="row"><kbd>F2</kbd></th><td>modifie sans effacer</td></tr>
                     <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Z</kbd></th><td>annule votre dernière saisie</td></tr>
                     <tr><th scope="row"><kbd>Alt</kbd>+<kbd>Entrée</kbd> · double-clic</th><td>aller dans le détail · afficher le détail (salle, évaluation)</td></tr>
@@ -196,6 +198,8 @@
         <button type="button" class="pm-btn" id="s-reinit" title="Entre deux participants d'un test : détail ouvert, pas de grille seule, colonne Remarques à sa largeur d'origine, données d'origine">Réinitialiser l'affichage</button>
     </section>
 
+    <div class="pm-menu-ctx" id="menu-ctx" role="menu" aria-label="Actions" hidden></div>
+    <div class="pm-menu-ctx pm-sous" id="menu-sous" role="menu" hidden></div>
     <div class="pm-toast" id="toast" role="status" hidden></div>
     <div class="pm-sr" id="annonce" aria-live="polite"></div>
     <div class="pm-sr" id="annonce-forte" aria-live="assertive"></div>
@@ -1326,6 +1330,174 @@
         });
     }
     ['cel-salle', 'cel-eval'].forEach((id) => $(id).addEventListener('keydown', retourGrille));
+
+    // ---------- copier, coller (cases) ----------
+    let pressePapier = null; // {cases: [[dr, dc, valeur, détails]], h, l}
+    function copier() {
+        const cles = clesSelection(); if (!cles.length) return;
+        const pos = cles.map((c) => { const i = inputDe(c); return [Number(i.dataset.r), Number(i.dataset.c), c]; });
+        const r0 = Math.min(...pos.map((x) => x[0])), c0 = Math.min(...pos.map((x) => x[1]));
+        pressePapier = {cases: pos.map(([r, c, cle]) => [r - r0, c - c0, v[cle] || 0, structuredClone(details[cle] || {})])};
+        const n = pos.length;
+        try { navigator.clipboard?.writeText(pos.map(([, , cle]) => affiche(v[cle])).join('\t')); } catch (e) { /* presse-papiers indisponible */ }
+        message(`ⓘ ${pluriel(n, 'case copiée', 'cases copiées')}${N}: placez-vous sur une case puis <kbd>Ctrl</kbd>+<kbd>V</kbd> (ou clic droit, Coller).`, 'info', true);
+    }
+    function coller() {
+        if (!pressePapier || ro()) return;
+        const p = posActif(); if (!p) return;
+        const snap = photo(); let n = 0, hors = 0;
+        pressePapier.cases.forEach(([dr, dc, val, det]) => {
+            const el = elem(p.r + dr, p.c + dc);
+            if (!el?.dataset.cle) { hors++; return; }
+            const cle = el.dataset.cle;
+            if (val) { v[cle] = val; details[cle] = structuredClone(det); } else { delete v[cle]; delete details[cle]; }
+            el.value = affiche(v[cle]); envoyer(cle); decorer(cle); n++;
+        });
+        calculer(); majCellule();
+        toast(`${pluriel(n, 'case collée', 'cases collées')}${hors ? ` (${hors} hors de la grille, ignorée${hors > 1 ? 's' : ''})` : ''}.`, snap);
+    }
+    grille.addEventListener('keydown', (e) => {
+        if (!e.target.matches('.pm-saisie') || e.target.dataset.mode || !(e.ctrlKey || e.metaKey)) return;
+        if (e.key === 'c') { e.preventDefault(); copier(); }
+        if (e.key === 'v') { e.preventDefault(); coller(); }
+    });
+
+    // ---------- menu du clic droit (et touche Menu, Maj+F10) ----------
+    // il agit sur la sélection en cours ; un clic droit hors de la sélection sélectionne d'abord la case cliquée
+    const menu = $('menu-ctx'), sous = $('menu-sous');
+    let retourMenu = null;
+    function fermerMenus(focus) { menu.hidden = sous.hidden = true; if (focus) retourMenu?.focus(); }
+    function placer(el, x, y) {
+        el.hidden = false; el.style.left = '0px'; el.style.top = '0px';
+        const r = el.getBoundingClientRect();
+        el.style.left = Math.max(4, Math.min(x, innerWidth - r.width - 4)) + 'px';
+        el.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 4)) + 'px';
+    }
+    // une entrée : {lib, raccourci, action, coche ('true'|'false'|'mixed'), sous: () => entrées, inactif: 'raison', sep}
+    function remplir(el, entrees, estSous) {
+        el.innerHTML = '';
+        entrees.forEach((x) => {
+            if (x.sep) { const hr = document.createElement('div'); hr.setAttribute('role', 'separator'); hr.className = 'pm-menu-sep'; el.append(hr); return; }
+            if (x.titre) { const t = document.createElement('div'); t.className = 'pm-menu-titre'; t.textContent = x.titre; t.setAttribute('role', 'presentation'); el.append(t); return; }
+            const b = document.createElement('button'); b.type = 'button';
+            b.setAttribute('role', x.coche !== undefined ? (x.radio ? 'menuitemradio' : 'menuitemcheckbox') : 'menuitem');
+            if (x.coche !== undefined) b.setAttribute('aria-checked', x.coche);
+            if (x.sous) { b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); }
+            if (x.inactif) { b.setAttribute('aria-disabled', 'true'); b.title = x.inactif; }
+            b.innerHTML = `<span class="pm-menu-coche" aria-hidden="true">${x.coche === 'true' ? '✓' : x.coche === 'mixed' ? '–' : ''}</span><span class="pm-menu-lib">${esc(x.lib)}</span>${x.raccourci ? `<kbd>${esc(x.raccourci)}</kbd>` : ''}${x.sous ? '<span aria-hidden="true">▸</span>' : ''}`;
+            b.tabIndex = -1;
+            const ouvrirSous = () => {
+                if (!x.sous || x.inactif) return;
+                el.querySelectorAll('[aria-expanded=true]').forEach((y) => y.setAttribute('aria-expanded', 'false'));
+                b.setAttribute('aria-expanded', 'true');
+                remplir(sous, x.sous(), true); sous.setAttribute('aria-label', x.lib);
+                const r = b.getBoundingClientRect(); placer(sous, r.right - 2, r.top - 4);
+                if (sous.getBoundingClientRect().left < r.right - 10) placer(sous, r.left - sous.offsetWidth + 2, r.top - 4);
+                return true;
+            };
+            b.addEventListener('click', () => {
+                if (x.inactif) return;
+                if (x.sous) { if (ouvrirSous()) sous.querySelector('button')?.focus(); return; }
+                fermerMenus(true); x.action();
+            });
+            b.addEventListener('mouseenter', () => { b.focus(); if (!estSous) { if (x.sous) ouvrirSous(); else sous.hidden = true; } });
+            b.addEventListener('keydown', (e) => {
+                const items = [...el.querySelectorAll('button')], i = items.indexOf(b);
+                const vers = {ArrowDown: items[(i + 1) % items.length], ArrowUp: items[(i - 1 + items.length) % items.length], Home: items[0], End: items[items.length - 1]}[e.key];
+                if (vers) { e.preventDefault(); vers.focus(); return; }
+                if (e.key === 'ArrowRight' && x.sous && !estSous) { e.preventDefault(); if (ouvrirSous()) sous.querySelector('button')?.focus(); }
+                if ((e.key === 'ArrowLeft' || e.key === 'Escape') && estSous) { e.preventDefault(); sous.hidden = true; menu.querySelector('[aria-expanded=true]')?.focus(); return; }
+                if (e.key === 'Escape') { e.preventDefault(); fermerMenus(true); }
+                if (e.key === 'Tab') { e.preventDefault(); fermerMenus(true); }
+            });
+            el.append(b);
+        });
+    }
+    function entreesCases() {
+        const cles = clesSelection(), pleines = cles.filter((c) => v[c]), tys = [...new Set(cles.map((c) => c.split('|')[2]))];
+        const sems = [...new Set(cles.map((c) => c.split('|')[0]))];
+        const t = tys.length === 1 ? typeDe(Number(tys[0])) : null, ro_ = ro() ? lectureSeuleTexte() : '';
+        const salles = [...new Set(pleines.map((c) => details[c]?.salle || ''))], evals = [...new Set(pleines.map((c) => !!details[c]?.eval))];
+        const etatGroupe = (g) => { const n = cles.filter((c) => v[c] && groupesCase(c).includes(g)).length; return n === cles.length ? 'true' : n ? 'mixed' : 'false'; };
+        const qui = cles.length > 1 ? `${cles.length} cases` : position(cles[0]);
+        return [
+            {titre: qui},
+            {lib: 'Groupes', inactif: ro_ || (!t ? "Sélectionnez des cases d'un même type de séance" : !listeGroupes(t).length ? "Choisissez d'abord le découpage du type dans l'entête" : ''),
+                sous: () => [...listeGroupes(t).map((g) => ({lib: g.lib, coche: etatGroupe(g.id), action: () => { majCellule(); $('cel-groupes').querySelector(`[data-g="${g.id}"]`)?.click(); }})),
+                    {sep: true}, {lib: 'Réinitialiser (ordre des colonnes)', inactif: cles.some((c) => details[c]?.grp) ? '' : 'Aucun groupe choisi à la main', action: () => { majCellule(); $('grp-auto')?.click(); }}]},
+            {lib: 'Salle', inactif: ro_ || (!pleines.length ? 'Aucune séance dans la sélection' : ''),
+                sous: () => ['', ...SALLES].map((x) => ({lib: x || 'Par défaut', radio: true, coche: salles.length === 1 && salles[0] === x ? 'true' : 'false', action: () => appliquer('salle', x, `Salle ${x || 'par défaut'}`)}))},
+            {lib: 'Évaluation pendant la séance', coche: evals.length === 1 ? String(evals[0]) : evals.length ? 'mixed' : 'false', inactif: ro_ || (!pleines.length ? 'Aucune séance dans la sélection' : ''), action: () => appliquer('eval', !(evals.length === 1 && evals[0]), evals.length === 1 && evals[0] ? 'Évaluation retirée' : 'Évaluation ajoutée')},
+            {sep: true},
+            {lib: 'Déplacer vers la semaine', inactif: ro_ || (!pleines.length ? 'Aucune séance dans la sélection' : sems.length > 1 ? 'Sélectionnez des cases d\'une seule semaine' : ''),
+                sous: () => travaillees().filter(([x]) => x !== sems[0]).map(([x, d]) => ({lib: `${x} (${d})`, action: () => deplacerCases(pleines, x)}))},
+            {lib: 'Copier', raccourci: 'Ctrl+C', action: copier},
+            {lib: 'Coller', raccourci: 'Ctrl+V', inactif: ro_ || (!pressePapier ? 'Rien à coller : copiez d\'abord des cases' : ''), action: coller},
+            {lib: 'Vider', raccourci: 'Suppr', inactif: ro_ || (!pleines.length ? 'Aucune séance dans la sélection' : ''), action: viderSelection},
+        ];
+    }
+    function deplacerCases(cles, vers) {
+        const snap = photo(); let n = 0;
+        cles.forEach((c) => {
+            const [, e2, t2] = c.split('|'), cible = k(vers, e2, t2);
+            v[cible] = (v[cible] || 0) + v[c]; n += v[c];
+            if (details[c] && !details[cible]) details[cible] = details[c];
+            delete v[c]; delete details[c]; envoyer(c); envoyer(cible);
+        });
+        deselect(); dessinerGrille(); calculer();
+        toast(`${pluriel(n, 'séance déplacée', 'séances déplacées')} vers ${vers}.`, snap);
+        const premiere = k(vers, ...cles[0].split('|').slice(1)); allerCle(premiere); majCellule();
+    }
+    function entreesSemaine(s) {
+        const ro_ = ro() ? lectureSeuleTexte() : '', cles = Object.keys(v).filter((c) => v[c] && c.split('|')[0] === s);
+        const noms = new Set(types.map((t) => t.type)), paires = [['cmtd', 'CM', 'TD'], ['tdtp', 'TD', 'TP']].filter(([, a, b]) => noms.has(a) && noms.has(b));
+        const allerRem = (champ) => { grille.querySelector(`button.pm-rem[data-s="${s}"]`)?.focus(); if ($('cellule').classList.contains('pm-fermee')) basculerDetail(true); majCellule(); $(champ).focus(); };
+        return [
+            {titre: `Semaine ${s}`},
+            {lib: 'Remarque de planification…', inactif: ro_, action: () => allerRem('rem-plan')},
+            {lib: 'Remarque pédagogique…', inactif: ro_, action: () => allerRem('rem-peda')},
+            ...(paires.length ? [{lib: 'Ordre dans la semaine', inactif: ro_, sous: () => paires.map(([cle, a, b]) => ({lib: `${a} avant ${b}`, coche: String(!!ordre[s]?.[cle]), action: () => { ordre[s] = ordre[s] || {}; ordre[s][cle] = !ordre[s][cle]; enregistrerSimple(); majCellule(); toast(`${a} avant ${b} ${ordre[s][cle] ? 'coché' : 'décoché'} en ${s}.`); }}))}] : []),
+            {sep: true},
+            {lib: 'Copier la semaine vers', inactif: ro_ || (!cles.length ? 'Aucune séance cette semaine' : ''), sous: () => travaillees().filter(([x]) => x !== s).map(([x, d]) => ({lib: `${x} (${d})`, action: () => {
+                const snap = photo(), avant = Object.keys(v).filter((c) => c.split('|')[0] === x);
+                avant.forEach((c) => { delete v[c]; delete details[c]; });
+                cles.forEach((c) => { const cible = k(x, ...c.split('|').slice(1)); v[cible] = v[c]; if (details[c]) details[cible] = structuredClone(details[c]); envoyer(cible); });
+                dessinerGrille(); calculer(); toast(`${s} copiée vers ${x}${avant.length ? ` (${pluriel(avant.length, 'case remplacée', 'cases remplacées')})` : ''}.`, snap);
+                grille.querySelector(`button.pm-rem[data-s="${x}"]`)?.focus();
+            }}))},
+            {lib: 'Vider la semaine', inactif: ro_ || (!cles.length ? 'Aucune séance cette semaine' : ''), action: () => {
+                const snap = photo(), n = cles.reduce((a, c) => a + v[c], 0);
+                cles.forEach((c) => { delete v[c]; envoyer(c); });
+                dessinerGrille(); calculer(); toast(`${s} vidée (${pluriel(n, 'séance supprimée', 'séances supprimées')}).`, snap);
+                grille.querySelector(`button.pm-rem[data-s="${s}"]`)?.focus();
+            }},
+        ];
+    }
+    grille.addEventListener('contextmenu', (e) => {
+        const td = e.target.closest('td.pm-case'), sem = e.target.closest('tr[data-r]')?.querySelector('th.pm-sem, button.pm-rem') && (e.target.closest('th.pm-sem') || e.target.closest('td.pm-remcol'));
+        if (!td && !sem) return; // ailleurs : menu habituel du navigateur
+        e.preventDefault(); fermerMenus();
+        let entrees;
+        if (td) {
+            const cle = td.dataset.cle;
+            if (!clesSelection().includes(cle)) { deselect(); allerCle(cle); }
+            retourMenu = inputDe(actif?.slice(2)) || inputDe(cle);
+            entrees = entreesCases();
+        } else {
+            const s = e.target.closest('tr').dataset.s;
+            retourMenu = grille.querySelector(`button.pm-rem[data-s="${s}"]`); retourMenu?.focus({preventScroll: true});
+            entrees = entreesSemaine(s);
+        }
+        remplir(menu, entrees);
+        const clavier = !e.clientX && !e.clientY, r = (retourMenu?.closest('td') || td)?.getBoundingClientRect();
+        placer(menu, clavier && r ? r.left + 8 : e.clientX, clavier && r ? r.bottom : e.clientY);
+        menu.querySelector('button:not([aria-disabled])')?.focus({preventScroll: true});
+        ouvertA = performance.now();
+    });
+    let ouvertA = 0;
+    const fermerSiDefile = () => { if (performance.now() - ouvertA > 400) fermerMenus(); }; // le défilement dû à l'ouverture ne ferme pas le menu
+    document.addEventListener('mousedown', (e) => { if (!menu.hidden && !e.target.closest('.pm-menu-ctx')) fermerMenus(); });
+    addEventListener('scroll', fermerSiDefile, true);
 
     // ---------- simulations ----------
     const garderFocus = (e) => e.preventDefault(); // le clic sur un bouton de simulation n'interrompt pas la saisie

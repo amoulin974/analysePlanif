@@ -353,3 +353,17 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-grille td.pm-grp-choisi input, .pm-ex.pm-grp-choisi { text-decoration: underline dotted var(--pl-accent) 2px; text-underline-offset: 3px; }
 .pm-ex.pm-grp-choisi { display: inline-block; width: 14px; height: 14px; border-bottom: 2px dotted var(--pl-accent); vertical-align: -2px; }
 .pm-cellule.pm-fermee .pm-cel-groupes { display: none; }
+
+/* menu du clic droit (18/12/2026) */
+.pm-menu-ctx { position: fixed; z-index: 50; min-width: 240px; max-height: 70vh; overflow: auto; background: var(--pl-surface); border: 1px solid var(--pl-trait-bloc); border-radius: var(--pl-rayon-m); box-shadow: var(--pl-ombre-flottant); padding: 4px 0; font-size: 13px; }
+.pm-menu-ctx[hidden] { display: none; }
+.pm-menu-ctx button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 0 12px 0 6px; border: 0; background: none; font: inherit; color: var(--pl-texte); text-align: left; cursor: pointer; }
+.pm-menu-ctx button:hover, .pm-menu-ctx button:focus { background: var(--pl-accent-fond); outline: none; }
+.pm-menu-ctx button:focus-visible { box-shadow: inset 0 0 0 2px var(--pl-focus-anneau, var(--pl-accent)); }
+.pm-menu-ctx button[aria-disabled=true] { color: var(--pl-texte-lecture-seule); cursor: default; }
+.pm-menu-ctx button[aria-expanded=true] { background: var(--pl-fond-entete); }
+.pm-menu-coche { width: 14px; text-align: center; font-weight: 700; color: var(--pl-accent); }
+.pm-menu-lib { flex: 1; }
+.pm-menu-ctx kbd { font: 11px var(--pl-police-famille-code); color: var(--pl-texte-2); }
+.pm-menu-sep { height: 1px; margin: 4px 0; background: var(--pl-trait-fin); }
+.pm-menu-titre { padding: 4px 12px 6px 28px; font-size: 12px; font-weight: 600; color: var(--pl-texte-2); border-bottom: 1px solid var(--pl-trait-fin); margin-bottom: 4px; }

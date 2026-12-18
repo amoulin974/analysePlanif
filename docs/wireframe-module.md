@@ -39,3 +39,11 @@ Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre 
 - Le détail d'une case montre un bouton par groupe (identifiant Hyperplanning, ou G1, G2… si les promotions sont réunies) ; cliquer ajoute le groupe ou le retire, et le nombre de la case en découle. Avec plusieurs cases sélectionnées (une colonne entière, des cases non adjacentes avec Ctrl), le clic s'applique à toutes : le bouton est coché si le groupe est dans toutes les cases, en pointillé s'il n'est que dans certaines.
 - Une case aux groupes choisis a son nombre souligné en pointillé. « ↺ Réinitialiser » remet les cases sélectionnées dans l'ordre des colonnes, sans changer le nombre de séances ; taper un autre nombre dans une case fait de même.
 - Alerte « à vérifier » quand un groupe a plus de séances qu'un autre dans la semaine.
+
+## Menu du clic droit (18/12/2026, demandé par le responsable)
+
+- Sur une case ou une sélection : Groupes ▸ (cocher, réinitialiser), Salle ▸, Évaluation, Déplacer vers la semaine ▸ (sélection d'une seule semaine ; les séances s'ajoutent), Copier, Coller, Vider. Un clic droit hors de la sélection sélectionne d'abord la case cliquée.
+- Sur la colonne Semaine ou Remarques : remarque de planification ou pédagogique (ouvre le détail sur le champ), Ordre dans la semaine ▸, Copier la semaine vers ▸ (remplace les cases de la semaine choisie), Vider la semaine.
+- Ouvrable au clavier (touche Menu, Maj+F10) ; flèches, Entrée, Échap ; chaque action reste disponible ailleurs (détail, raccourcis). Les actions de plusieurs cases sont annulables.
+- Copier et coller : aussi par Ctrl+C et Ctrl+V dans la grille (valeurs, salles, évaluations et groupes choisis).
+- L'historique d'une case s'ajoutera au menu quand l'historique sera traité.
