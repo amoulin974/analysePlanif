@@ -74,6 +74,7 @@ Contrastes calculés avec la formule du WCAG 2.x (`contrastes.py`, résultats da
 Notes :
 - **Neutre en cours** : « reste 1,5 h » s'affiche en texte-2 sur fond-calcule. Ce n'est pas une alerte : c'était une erreur du wireframe de le mettre en orange.
 - **Couleur des modules et des pôles** (choisie par les utilisateurs) : elle ne s'affiche qu'en pastille de 12 px à côté d'un nom, jamais en fond de case ni de texte. Son contraste n'est pas garanti.
+- **Types de séance** : chaque couple (type, durée) a une teinte claire, la même dans tous les modules (par exemple CM 1,5 h bleu, TD 1,5 h vert, TP 3 h orange, TP 1,5 h rose). Elle colore le fond des en-têtes de colonne et la pastille du type, jamais les cases saisies ; le libellé (« TP 3 h ») est toujours écrit à côté.
 - **Présence** : au-delà de cinq personnes, la couleur ardoise sert à toutes et les initiales départagent. L'olive (4,99:1) et la framboise restent distinctes des statuts parce qu'elles s'accompagnent toujours d'un nom.
 - **Violet « autre année » et indigo de présence** : ces deux teintes sont proches, mais elles ne servent jamais au même endroit (bandeau de page contre case).
 
