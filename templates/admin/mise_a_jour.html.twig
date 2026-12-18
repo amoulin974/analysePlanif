@@ -5,16 +5,36 @@
 {% block body %}
 <main class="page">
     <h1>Mise à jour du site</h1>
-    <p>Après chaque dépôt des fichiers sur le serveur&nbsp;: met la base à jour, puis réimporte l'analyse (<code>data/import/analyse.json</code>{% if json_modifie %}, modifié le {{ json_modifie|date('d/m/Y à H:i') }}{% endif %}). Les remarques et les validations sont conservées.</p>
+    <p>Récupère la dernière version publiée sur GitHub, puis met la base à jour et réimporte l'analyse (<code>data/import/analyse.json</code>{% if json_modifie %}, modifié le {{ json_modifie|date('d/m/Y à H:i') }}{% endif %}). Les remarques et les validations sont conservées. Cette page remplace <code>sh outils/deployer.sh</code> quand SSH n'est pas accessible.</p>
     {% if version %}<p class="discret">Version déployée&nbsp;: {{ version }}</p>{% endif %}
 
-    <form method="post">
-        <input type="hidden" name="_jeton" value="{{ csrf_token('admin') }}">
-        <button type="submit" class="bouton">Mettre à jour la base et importer l'analyse</button>
-    </form>
+    {% if suite %}
+        {# étape 2 dans une nouvelle requête, pour tourner avec le code qui vient d'arriver #}
+        <form method="post" id="suite">
+            <input type="hidden" name="_jeton" value="{{ csrf_token('admin') }}">
+            <input type="hidden" name="etape" value="base">
+            <p><strong>Version récupérée.</strong> Mise à jour de la base et import de l'analyse…</p>
+            <button type="submit" class="bouton">Continuer&nbsp;: mettre à jour la base et importer l'analyse</button>
+        </form>
+        <script>document.getElementById('suite').submit();</script>
+    {% else %}
+        {% if git %}
+            <form method="post">
+                <input type="hidden" name="_jeton" value="{{ csrf_token('admin') }}">
+                <input type="hidden" name="etape" value="recuperer">
+                <button type="submit" class="bouton">Mettre le site à jour depuis GitHub</button>
+            </form>
+            <p class="discret">Ou seulement&nbsp;:</p>
+        {% endif %}
+        <form method="post">
+            <input type="hidden" name="_jeton" value="{{ csrf_token('admin') }}">
+            <input type="hidden" name="etape" value="base">
+            <button type="submit" class="bouton{{ git ? ' bouton-secondaire' : '' }}">Mettre à jour la base et importer l'analyse</button>
+        </form>
+    {% endif %}
 
     {% if sortie is not null %}
-        <h2>{{ reussi ? 'Mise à jour terminée' : 'La mise à jour a échoué' }}</h2>
+        <h2>{% if etape == 'recuperer' %}{{ reussi ? 'Version récupérée' : 'La récupération a échoué' }}{% else %}{{ reussi ? 'Mise à jour terminée' : 'La mise à jour a échoué' }}{% endif %}</h2>
         <pre class="sortie-console">{{ sortie }}</pre>
     {% endif %}
 </main>
