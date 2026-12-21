@@ -9,7 +9,7 @@
 
 {% block body %}
 <main class="pm" id="pm">
-    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Écran d'un module <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 10/12 : <a href="{{ path('charte') }}">charte graphique</a> et revues d'ergonomie et de web design appliquées.</span></p>
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Écran d'un module <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 10/12 : <a href="{{ path('charte') }}">charte graphique</a> et revues d'ergonomie et de web design appliquées.</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
 
     {# l'écran tient dans la fenêtre : la barre, l'entête et la barre de cellule restent en place, seule la grille défile #}
     <div class="pm-ecran" id="ecran">
@@ -38,7 +38,7 @@
             </div>
             <div class="pm-alertes" id="alertes" hidden></div>
             <div class="pm-aide-panneau" id="aide-panneau" role="dialog" aria-labelledby="aide-titre" hidden>
-                <div class="pm-aide-tete"><h2 id="aide-titre">Raccourcis clavier</h2><button type="button" class="pm-btn pm-petit pm-leger" id="aide-fermer" aria-label="Fermer les raccourcis">×</button></div>
+                <div class="pm-aide-tete"><h2 id="aide-titre">Raccourcis clavier et légende</h2><button type="button" class="pm-btn pm-petit pm-leger" id="aide-fermer" aria-label="Fermer les raccourcis et la légende">×</button></div>
                 <table>
                     <tr><th scope="row"><kbd>flèches</kbd></th><td>se déplacer d'une case</td></tr>
                     <tr><th scope="row">taper un nombre</th><td>remplace la valeur de la case ; la virgule est acceptée (1,5)</td></tr>
@@ -56,6 +56,17 @@
                     <tr><th scope="row">colonne Remarques</th><td>remarques et ordre entre les types de la semaine (<kbd>Maj</kbd> ou <kbd>Ctrl</kbd>+clic pour plusieurs semaines)</td></tr>
                     <tr><th scope="row"><kbd>?</kbd></th><td>ouvrir ou fermer cette aide</td></tr>
                 </table>
+                <h3 class="pm-aide-sous">Légende de la grille</h3>
+                <p class="pm-legende">
+                    <span><span class="pm-ex pm-salle-changee"></span> salle différente de la salle par défaut (bouton « Salles » pour les voir toutes)</span>
+                    <span><span class="pm-e" style="position:static">É</span> évaluation</span>
+                    <span><span class="pm-ic bloquant">⛔</span> bloque l'export ou non enregistrée</span>
+                    <span><span class="pm-ic attention">⚠</span> à vérifier</span>
+                    <span>bande hachurée : semaine sans cours</span>
+                    <span>🔒 ligne grisée : une promotion du module n'a pas cours, lecture seule</span>
+                    <span><span class="pm-ex pm-grp-choisi"></span> groupes choisis à la main (sinon répartis dans l'ordre des colonnes)</span>
+                    <span>cadre de couleur et initiales : case où travaille quelqu'un d'autre (nom au survol)</span>
+                </p>
             </div>
         </header>
         <section class="pm-maquette" id="maq-panneau" aria-labelledby="maq-titre" tabindex="-1" hidden></section>
@@ -172,19 +183,10 @@
     </div>
     </div>
 
-    <p class="pm-legende">
-        <span><span class="pm-ex pm-salle-changee"></span> salle différente de la salle par défaut (bouton « Salles » pour les voir toutes)</span>
-        <span><span class="pm-e" style="position:static">É</span> évaluation</span>
-        <span><span class="pm-ic bloquant">⛔</span> bloque l'export ou non enregistrée</span>
-        <span><span class="pm-ic attention">⚠</span> à vérifier</span>
-        <span>bande hachurée : semaine sans cours</span>
-        <span>🔒 ligne grisée : une promotion du module n'a pas cours, lecture seule</span>
-        <span><span class="pm-ex pm-grp-choisi"></span> groupes choisis à la main (sinon répartis dans l'ordre des colonnes)</span>
-        <span>cadre de couleur et initiales : case où travaille quelqu'un d'autre (nom au survol)</span>
-    </p>
 
-    <section class="pm-simu" aria-label="Simulation">
-        <strong>Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+    <section class="pm-simu" id="simu" aria-labelledby="simu-titre" hidden>
+        <strong id="simu-titre">Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <button type="button" class="pm-btn pm-petit pm-leger pm-simu-fermer" id="simu-fermer" aria-label="Fermer la simulation">×</button>
         <button type="button" class="pm-btn" id="s-autre">B. Martin saisit une valeur</button>
         <button type="button" class="pm-btn" id="s-conflit" title="Sélectionnez une case et commencez à taper, puis cliquez ici">B. Martin modifie la case où vous êtes</button>
         <label>Lecture seule
@@ -1730,6 +1732,16 @@
         tout();
     });
     $('s-refs').addEventListener('change', (e) => { pm.classList.toggle('pm-refs', e.target.checked); mesurer(); });
+    // zone de simulation : panneau flottant, pour que l'écran tienne dans la fenêtre sans ascenseur de page
+    function basculerSimu(ouvrir) {
+        const p = $('simu'); p.hidden = ouvrir === undefined ? !p.hidden : !ouvrir;
+        $('simu-btn').setAttribute('aria-expanded', !p.hidden);
+        if (!p.hidden) p.querySelector('button, select, input')?.focus(); else $('simu-btn').focus();
+    }
+    $('simu-btn').addEventListener('click', () => basculerSimu());
+    $('simu-fermer').addEventListener('click', () => basculerSimu(false));
+    $('simu').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); basculerSimu(false); } });
+
     function voirSalles(oui) {
         pm.classList.toggle('pm-confort', oui);
         $('voir-salles').setAttribute('aria-pressed', oui ? 'true' : 'false');
@@ -1800,15 +1812,21 @@
 
     // ---------- mise en page : hauteurs des zones collantes ----------
     function mesurer() {
-        // la grille va jusqu'en bas de la fenêtre ; ce qui suit (légende, simulation) vient en dessous, sans la recouvrir
+        // la grille va jusqu'en bas de la fenêtre : rien en dessous, un seul ascenseur, celui de la grille (légende dans l'aide, simulation flottante)
         const haut = $('boite').getBoundingClientRect().top + window.scrollY;
-        pm.style.setProperty('--pm-haut-boite', Math.max(240, window.innerHeight - haut - 8) + 'px');
+        const bas = parseFloat(getComputedStyle(pm).paddingBottom) || 0;
+        pm.style.setProperty('--pm-haut-boite', Math.max(240, Math.floor(window.innerHeight - haut - bas)) + 'px');
         const cel = $('cellule'), largeur = Math.min(grille.offsetWidth, $('boite').clientWidth);
         if (largeur > 0) cel.style.width = largeur + 'px';
         const th = grille.tHead;
         if (th) { grille.style.setProperty('--pm-h1', th.rows[0].getBoundingClientRect().height + 'px'); $('boite').style.setProperty('--pm-haut-thead', th.getBoundingClientRect().height + 'px'); }
     }
     window.addEventListener('resize', mesurer);
+    // ce qui est au-dessus de la grille change de hauteur (entête ouverte, onglet, panneau Maquette, bandeaux, détail) : la grille s'ajuste
+    if ('ResizeObserver' in window) {
+        const obs = new ResizeObserver(() => requestAnimationFrame(mesurer));
+        [...pm.querySelectorAll('.pm-barre, #entete, #maq-panneau, #cellule, .pm-bandeau')].forEach((x) => obs.observe(x));
+    }
 
     // ---------- largeur de la colonne Remarques (glisser la poignée, ou flèches au clavier), mémorisée ----------
     const memo = (cle, valeur) => { try { if (valeur === undefined) return localStorage.getItem(cle); localStorage.setItem(cle, valeur); } catch (e) { return null; } };

@@ -71,3 +71,10 @@ Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre 
 - Motif d'onglets ARIA : un seul arrêt de tabulation, ← → Début Fin, activation immédiate ; onglets désactivés pendant une confirmation de retrait ; navigables en lecture seule.
 - Blocages visibles hors de l'onglet : « ⛔ n » sur l'onglet (nom accessible complet), « ⛔ n découpages à choisir » dans le résumé replié ; l'alerte « découpage à choisir » a un lien « choisir dans l'entête » qui ouvre l'onglet Types de séance avec le focus sur la liste « — à choisir — » (aussi par l'adresse `#entete-types`).
 - Liens d'un onglet à l'autre : après l'ajout d'un type, « → Le cocher pour les enseignants qui l'assurent » ; après l'ajout d'une promotion qui laisse des découpages à choisir, « → Choisir dans Types de séance ». Le bandeau « Annuler » d'un type retiré nomme les enseignants pour qui il était coché.
+
+## Un seul ascenseur (21/12/2026, demande du responsable)
+
+- L'écran tient dans la fenêtre : seule la grille défile (en-têtes et colonne Semaine figés, barre, entête et détail visibles au-dessus). Rien n'est placé sous la grille.
+- La légende de la grille passe dans le panneau d'aide (« Raccourcis clavier et légende », bouton « Raccourcis » ou touche « ? »).
+- La zone « Simuler », propre au wireframe, devient un panneau flottant ouvert par « Simuler… » dans le fil d'Ariane (Échap le ferme).
+- La hauteur de la grille se recalcule quand ce qui est au-dessus change de hauteur (entête ouverte, onglet, panneau Maquette, bandeaux, détail). Sur un petit écran (1366 × 768), avec l'entête ouverte ou le panneau Maquette, la grille garde au moins 240 px et la page défile alors un peu : « Réduire l'entête », « Grille seule » ou la fermeture du détail rendent la place.

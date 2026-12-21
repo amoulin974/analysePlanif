@@ -1,7 +1,7 @@
 /* Wireframe de l'écran d'un module (version 2 du 10/12/2026).
    Applique la charte graphique : toutes les couleurs viennent des variables --pl-* de /charte/charte-planif.css. */
 
-.pm { padding: 12px 24px 40px; background: var(--pl-fond-page); color: var(--pl-texte); font-family: var(--pl-police-famille-texte); font-size: var(--pl-police-taille-m); line-height: var(--pl-police-interligne); }
+.pm { padding: 12px 24px 8px; background: var(--pl-fond-page); color: var(--pl-texte); font-family: var(--pl-police-famille-texte); font-size: var(--pl-police-taille-m); line-height: var(--pl-police-interligne); }
 .pm .fil { margin: 0 0 8px; font-size: 13px; color: var(--pl-texte-2); }
 .pm-ref { display: none; font-size: 12px; font-weight: 400; color: var(--pl-texte-2); background: var(--pl-fond-entete); border-radius: var(--pl-rayon-s); padding: 0 4px; }
 .pm.pm-refs .pm-ref { display: inline; }
@@ -201,9 +201,12 @@ button.pm-pastille { cursor: pointer; }
 .pm-ro .pm-saisie, .pm-coupe .pm-saisie { color: var(--pl-texte-lecture-seule); cursor: default; }
 
 /* légende, simulation, annonce d'annulation */
-.pm-legende { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--pl-texte-2); }
+.pm-legende { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--pl-texte); }
+.pm-aide-sous { font-size: 14px; margin: 14px 0 4px; }
 .pm-legende .pm-ex { display: inline-block; position: relative; width: 22px; height: 16px; vertical-align: middle; border: 1px solid var(--pl-trait-fin); background: var(--pl-surface); }
-.pm-simu { margin-top: 16px; padding: 10px 12px; border: 1px dashed var(--pl-trait-bloc); border-radius: var(--pl-rayon-m); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; background: var(--pl-surface); }
+.pm-simu { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: min(640px, calc(100vw - 32px)); padding: 10px 12px; border: 1px dashed var(--pl-trait-bloc); border-radius: var(--pl-rayon-m); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; background: var(--pl-surface); box-shadow: var(--pl-ombre-flottant); }
+.pm-simu[hidden] { display: none; }
+.pm-simu-fermer { margin-left: auto; order: -1; }
 .pm-simu label { display: inline-flex; align-items: center; gap: 6px; }
 .pm-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--pl-texte); color: #fff; border-radius: var(--pl-rayon-m); padding: 8px 12px; display: flex; gap: 12px; align-items: center; font-size: 13px; box-shadow: var(--pl-ombre-flottant); }
 .pm-toast button { font: inherit; font-size: 13px; min-height: 28px; padding: 0 10px; color: #fff; background: transparent; border: 1px solid #fff; border-radius: var(--pl-rayon-s); cursor: pointer; }
