@@ -237,8 +237,8 @@
     const PLAFOND = 33, SANS = 0, POURVOIR = -1;
     // colonnes particulières, toujours en fin de liste : « À pourvoir » (enseignant à trouver, 3.5.11) puis « Autonomie » (sans enseignant, 3.5.3)
     const special = (id) => id === SANS || id === POURVOIR;
-    const ENS_SANS = () => ({id: SANS, nom: 'Autonomie', complet: 'Autonomie : séances sans enseignant', t: new Set()});
-    const ENS_POURVOIR = () => ({id: POURVOIR, nom: 'À pourvoir', complet: 'À pourvoir : enseignant à trouver (bloque l\'export)', t: new Set()});
+    const ENS_SANS = () => ({id: SANS, nom: 'Autonomie', complet: 'Autonomie : séances sans enseignant', t: new Set()});
+    const ENS_POURVOIR = () => ({id: POURVOIR, nom: 'À pourvoir', complet: 'À pourvoir : enseignant à trouver (bloque l\'export)', t: new Set()});
     let nId = 10;
     let types = [
         {id: 1, type: 'CM', duree: 1.5, groupes: 1, salle: 'Amphi', dec: {'S3 A FI': 'CM', 'S3 D FI': 'CM'}, reunir: true},
@@ -663,7 +663,7 @@
             // la personne trouvée prend sa place parmi les enseignants, avant les colonnes particulières
             if (attribuer) { enseignants.splice(enseignants.indexOf(e), 1); const pos = enseignants.findIndex((x) => special(x.id)); enseignants.splice(pos < 0 ? enseignants.length : pos, 0, e); }
             enregistrerSimple(); tout();
-            toast(attribuer ? `Séances à pourvoir attribuées à ${nouveau} : ${pluriel(n, 'séance', 'séances')}.` : `${ancien} remplacé par ${nouveau} : ${pluriel(n, 'séance conservée', 'séances conservées')}.`, snap);
+            toast(attribuer ? `Séances à pourvoir attribuées à ${nouveau}${N}: ${pluriel(n, 'séance', 'séances')}.` : `${ancien} remplacé par ${nouveau} : ${pluriel(n, 'séance conservée', 'séances conservées')}.`, snap);
         });
         li.append(f); sel.focus();
     }
