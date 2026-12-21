@@ -1752,7 +1752,7 @@
       "nom": "Définir les groupes du module",
       "qui": null,
       "v1": "N'existe pas : le module utilise les groupes de sa promotion (1.2.3)",
-      "v2": "v2 : le nombre de groupes dépend du module, pas seulement de la promotion (option suivie par une partie de la promotion, TP en demi-groupes, promotions réunies). Règle (18/12/2026, remplace celle du 10/12/2026 où le module ajustait un nombre de groupes) : chaque type de séance du module (couple type, durée) choisit, dans chacune de ses promotions, un découpage de même nature (1.2.3) ; plusieurs types peuvent utiliser le même découpage (un TP de 3 h et un TP de 1,5 h sur « TP standard »). Le nombre de groupes du type vient des découpages choisis : on ne le saisit plus. Une option suivie par une partie de la promotion est un découpage de la promotion (« Option cybersécurité », 1 groupe). Ces groupes servent au contrôle du coût (3.6.2) et à l'export vers Hyperplanning (6.1.1). Règle (18/12/2026) : pour un module commun à plusieurs promotions, chaque type de séance a une case « Réunir les promotions », cochée d'office pour le CM et le contrôle. Non cochée, les groupes des promotions s'additionnent (S3A-TD1, S3A-TD2, S3D-TD1 : 3 groupes, 3 séances par semaine) ; cochée, ils sont réunis rang par rang (S3A-TD1 + S3D-TD1, puis S3A-TD2 seul : 2 groupes) et une séance part vers plusieurs groupes Hyperplanning ; si les nombres de groupes diffèrent, l'outil le signale. La composition des groupes se déplie dans l'entête. Règle (18/12/2026) : le découpage fait partie de l'identité du type de séance (3.4.2) : pour avoir deux découpages sur une même durée, on crée deux types. Règle (18/12/2026, décidée par le responsable sur la maquette) : chaque séance part vers des groupes précis. Par défaut, les groupes d'une semaine sont répartis dans l'ordre des colonnes, comme en v1 : le premier enseignant prend les premiers groupes du découpage, le suivant continue. Dans le détail d'une case ou par le clic droit, on choisit les groupes de la séance (un bouton par groupe, ou G1, G2… si les promotions sont réunies), pour une case ou plusieurs à la fois ; le nombre de la case en découle et la case est marquée ; « Réinitialiser » revient à l'ordre des colonnes, de même que taper un autre nombre. Une alerte « à vérifier » signale une semaine où un groupe a plus de séances qu'un autre. Règle (18/12/2026, revue après essai par le responsable) : dans le détail d'une case, les groupes se choisissent dans un tableau, une ligne par séance par groupe de la semaine (1re séance, 2e séance…) et une colonne par groupe ; le tableau est désactivé quand les séances de la semaine ne font pas un nombre entier par groupe. Cocher ou décocher ne change jamais le nombre de séances de la case : si le nombre de groupes cochés ne lui correspond pas (trois groupes pour deux séances), la case et les alertes le signalent ; un groupe sans séance ou pris deux fois dans la semaine aussi.",
+      "v2": "v2 : le nombre de groupes dépend du module, pas seulement de la promotion (option suivie par une partie de la promotion, TP en demi-groupes, promotions réunies). Règle (18/12/2026, remplace celle du 10/12/2026 où le module ajustait un nombre de groupes) : chaque type de séance du module (couple type, durée) choisit, dans chacune de ses promotions, un découpage de même nature (1.2.3) ; plusieurs types peuvent utiliser le même découpage (un TP de 3 h et un TP de 1,5 h sur « TP standard »). Le nombre de groupes du type vient des découpages choisis : on ne le saisit plus. Une option suivie par une partie de la promotion est un découpage de la promotion (« Option cybersécurité », 1 groupe). Ces groupes servent au contrôle du coût (3.6.2) et à l'export vers Hyperplanning (6.1.1). Règle (18/12/2026) : pour un module commun à plusieurs promotions, chaque type de séance a une case « Réunir les promotions », cochée d'office pour le CM et le contrôle. Non cochée, les groupes des promotions s'additionnent (S3A-TD1, S3A-TD2, S3D-TD1 : 3 groupes, 3 séances par semaine) ; cochée, ils sont réunis rang par rang (S3A-TD1 + S3D-TD1, puis S3A-TD2 seul : 2 groupes) et une séance part vers plusieurs groupes Hyperplanning ; si les nombres de groupes diffèrent, l'outil le signale. La composition des groupes se déplie dans l'entête. Règle (18/12/2026) : le découpage fait partie de l'identité du type de séance (3.4.2) : pour avoir deux découpages sur une même durée, on crée deux types. Règle (18/12/2026, décidée par le responsable sur la maquette) : chaque séance part vers des groupes précis. Par défaut, les groupes d'une semaine sont répartis dans l'ordre des colonnes, comme en v1 : le premier enseignant prend les premiers groupes du découpage, le suivant continue. Dans le détail d'une case ou par le clic droit, on choisit les groupes de la séance (un bouton par groupe, ou G1, G2… si les promotions sont réunies), pour une case ou plusieurs à la fois ; le nombre de la case en découle et la case est marquée ; « Réinitialiser » revient à l'ordre des colonnes, de même que taper un autre nombre. Une alerte « à vérifier » signale une semaine où un groupe a plus de séances qu'un autre. Règle (18/12/2026, revue après essai par le responsable) : dans le détail d'une case, les groupes se choisissent dans un tableau, une ligne par séance par groupe de la semaine (1re séance, 2e séance…) et une colonne par groupe ; le tableau est désactivé quand les séances de la semaine ne font pas un nombre entier par groupe. Cocher ou décocher ne change jamais le nombre de séances de la case : si le nombre de groupes cochés ne lui correspond pas (trois groupes pour deux séances), la case et les alertes le signalent ; un groupe sans séance ou pris deux fois dans la semaine aussi. Règle (21/12/2026) : la promotion qui porte un type de séance aux promotions réunies est indiquée dans le module, à côté de la case « Réunir les promotions » ; les heures de ce type comptent sur l'élément de sa maquette.",
       "tache": "3.4",
       "ordre": 6,
       "colonne": "v2-minimum",
@@ -1996,7 +1996,7 @@
       "nom": "Contrôler les totaux du module",
       "qui": null,
       "v1": "Totaux par enseignant et par type sous la grille, recalculés à la saisie",
-      "v2": "Comparaison avec la maquette dans un autre écran (étape 5). v2 : afficher ici le reste à planifier, calculé par élément pédagogique en additionnant tous ses modules (ex. R4.03 initiaux + R4.03 alternants)",
+      "v2": "Comparaison avec la maquette dans un autre écran (étape 5). v2 : afficher ici le reste à planifier, calculé par élément pédagogique en additionnant tous ses modules (ex. R4.03 initiaux + R4.03 alternants) Règle (21/12/2026) : les heures étudiant se comptent par élément, tous modules de l'élément confondus ; pour un type de séance aux promotions réunies, elles comptent sur l'élément de la promotion qui porte, indiquée dans le module ; sinon, chaque promotion compte ses heures sur l'élément de sa maquette. L'écran du module montre, sous la barre, un tableau par élément : une ligne par module (lien vers ce module), puis planifié, maquette et reste.",
       "tache": "3.6",
       "ordre": 1,
       "colonne": "v1",
@@ -4345,7 +4345,7 @@
       "taille": null,
       "nature": "calculee",
       "contraintes": null,
-      "regle": "Somme des séances × durée ÷ nombre de groupes, sur les semaines communes ; comparée aux heures de maquette (heures_maquette), avec le reste ou le dépassement (3.6.1).",
+      "regle": "Somme des séances × durée ÷ nombre de groupes, sur les semaines communes ; comptée sur l'élément de la promotion qui porte si les promotions sont réunies, sinon sur l'élément de chaque promotion ; additionnée sur tous les modules de l'élément et comparée aux heures de maquette (heures_maquette), avec le reste ou le dépassement (3.6.1).",
       "actions": [
         "3.6.1"
       ]
@@ -4598,10 +4598,11 @@
       "type": "référence à une promotion du module",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "seulement si reunir_promotions_type ; à trancher : saisie dans le module ou définie par la maquette",
-      "regle": null,
+      "contraintes": "seulement si reunir_promotions_type ; une promotion du module ; saisie dans le module (21/12/2026)",
+      "regle": "Les heures étudiant du type comptent sur l'élément de maquette de cette promotion (3.6.1).",
       "actions": [
-        "3.4.6"
+        "3.4.6",
+        "3.6.1"
       ]
     },
     {
@@ -6243,9 +6244,9 @@
     {
       "texte": "Quand les promotions d'un module commun sont réunies pour un type de séance, quelle promotion porte la séance (export vers Hyperplanning, rattachement des groupes) : choisie dans le module, à côté de la case « Réunir les promotions », ou définie par la maquette ?",
       "destinataire": "a-trancher",
-      "statut": "ouverte",
-      "reponse": null,
-      "dateDecision": null,
+      "statut": "tranchee",
+      "reponse": "Elle est indiquée dans le module, à côté de la case « Réunir les promotions ». Les heures du type comptent alors sur l'élément de sa maquette ; quand les promotions ne sont pas réunies, chaque promotion compte ses heures sur l'élément de sa maquette.",
+      "dateDecision": "2026-12-21",
       "actions": [
         "3.4.6",
         "6.1.1"

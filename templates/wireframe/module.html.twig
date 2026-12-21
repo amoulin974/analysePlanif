@@ -32,7 +32,7 @@
                 <button type="button" class="pm-btn" disabled title="Panneau prévu dans une itération ultérieure">Historique <span class="pm-ref">3.5.9</span></button>
             </div>
             <div class="pm-barre-l2">
-                <span class="pm-libelle" title="Heures étudiant planifiées face à la maquette, calculées sur l'élément R3.01, tous modules confondus">Maquette (h étudiant) <span class="pm-ref">3.6</span></span>
+                <span class="pm-libelle" id="maq-libelle">Maquette R3.01 (h étudiant) <span class="pm-ref">3.6</span></span>
                 <span class="pm-totaux" id="totaux"></span>
                 <span class="pm-compteurs" id="compteurs"></span>
             </div>
@@ -58,6 +58,7 @@
                 </table>
             </div>
         </header>
+        <section class="pm-maquette" id="maq-panneau" aria-labelledby="maq-titre" tabindex="-1" hidden></section>
         <div class="pm-bandeau info" id="b-lecture" hidden></div>
         <div class="pm-bandeau bloquant" id="b-coupe" hidden></div>
         <div class="pm-bandeau succes" id="b-reco" hidden></div>
@@ -213,7 +214,17 @@
     const pluriel = (n, un, plusieurs) => `${fmt(n)} ${n > 1 ? plusieurs : un}`;
 
     // ---------- données fictives ----------
-    const maquette = {CM: 9, TD: 18, TP: 24, 'Contrôle': 0};
+    // éléments de maquette du module (un par maquette concernée) ; les autres modules de chaque élément sont fictifs
+    // règle (21/12/2026) : un type de séance aux promotions réunies compte sur l'élément de la promotion qui porte ;
+    // sinon, chaque promotion compte ses heures sur l'élément de sa maquette
+    const ELEMENTS = [
+        {code: 'R3.01', libelle: 'Développement web', maquette: 'BUT Informatique 2022', court: 'BUT', porteuse: true, heures: {CM: 9, TD: 24, TP: 30},
+            autres: [{nom: 'R3.01 — Dév web alternants', heures: {TD: 6, TP: 4}}]},
+        {code: 'UE2', libelle: 'Programmation web', maquette: 'LP Développement web 2024', court: 'LP', porteuse: false, heures: {CM: 6, TD: 12, TP: 18},
+            autres: [{nom: 'UE2 — Projet tutoré LP', heures: {TD: 4, TP: 6}}]},
+    ];
+    const ELEMENT_DE = {'S3 A FI': 'R3.01', 'S3 D FI': 'R3.01', 'S3 A FA': 'R3.01', 'S3 D FA': 'R3.01', 'LP DW': 'UE2'};
+    const maquette = Object.fromEntries(Object.entries(ELEMENTS[0].heures));
     const PLAFOND = 33, SANS = 0;
     let nId = 10;
     let types = [
@@ -236,7 +247,7 @@
     let autresEnseignants = ['D. Leroy', 'E. Moreau', 'F. Garnier'];
     let promotions = [{nom: 'S3 A FI', etat: 'ouverte', hors: []}, {nom: 'S3 D FI', etat: 'ouverte', hors: []}];
     // découpages en groupes définis dans chaque promotion (1.2.3) ; le module en choisit un par type et par promotion (3.4.6)
-    const PREFIXE = {'S3 A FI': 'S3A', 'S3 D FI': 'S3D', 'S3 A FA': 'S3A-FA', 'S3 D FA': 'S3D-FA'};
+    const PREFIXE = {'S3 A FI': 'S3A', 'S3 D FI': 'S3D', 'S3 A FA': 'S3A-FA', 'S3 D FA': 'S3D-FA', 'LP DW': 'LPDW'};
     const groupesHP = (promo, nom, n) => { const pre = PREFIXE[promo], abr = {CM: 'CM', TD: 'TD', 'TP standard': 'TP', 'TP dangereux': 'TPd', 'Option cybersécurité': 'CYBER', 'Contrôle': 'DS'}[nom] ?? nom;
         // mêmes identifiants que dans la page de la promotion (wireframe promotion)
         if (abr === 'CM') return [pre];
@@ -249,6 +260,7 @@
         'S3 D FI': D('S3 D FI', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['TP dangereux', 'TP', 2], ['Contrôle', 'Contrôle', 1]]),
         'S3 A FA': D('S3 A FA', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['Contrôle', 'Contrôle', 1]]),
         'S3 D FA': D('S3 D FA', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 1], ['TP dangereux', 'TP', 2]]),
+        'LP DW': D('LP DW', [['CM', 'CM', 1], ['TD', 'TD', 1], ['TP standard', 'TP', 2], ['TP dangereux', 'TP', 2]]),
     };
     const PROMO = "{{ path('wireframe_promotion') }}";
     const regleCommuns = 'choix'; // décidé le 18/12/2026 : case « Réunir les promotions » par type
@@ -301,7 +313,7 @@
     // une case dont les groupes cochés ne correspondent pas à son nombre de séances : signalée, le nombre n'est jamais changé
     const incoherente = (cle) => !!(details[cle]?.grp && v[cle] && details[cle].grp.length !== v[cle]);
     const majGroupes = () => types.forEach((t) => { t.groupes = groupesDe(t) || 1; t.sansDecoupage = groupesDe(t) === null; });
-    let autresPromotions = [{nom: 'S3 A FA', etat: 'ouverte', hors: ['S41', 'S42']}, {nom: 'S3 D FA', etat: 'ouverte', hors: ['S48']}];
+    let autresPromotions = [{nom: 'S3 A FA', etat: 'ouverte', hors: ['S41', 'S42']}, {nom: 'S3 D FA', etat: 'ouverte', hors: ['S48']}, {nom: 'LP DW', etat: 'ouverte', hors: []}];
     // [semaine, date du lundi, note, semaine sans cours]
     const calendrier = [
         ['S36', '01/09'], ['S37', '08/09'], ['S38', '15/09'], ['S39', '22/09'], ['S40', '29/09'], ['S41', '06/10'],
@@ -500,7 +512,7 @@
                     ? `<select class="pm-ctrl" data-promo="${esc(p.nom)}" aria-label="Découpage du ${esc(libType(t))} pour ${esc(p.nom)}">${t.dec[p.nom] ? '' : '<option value="" selected>— à choisir —</option>'}${ds.map((x) => `<option value="${esc(x.nom)}" ${x.nom === t.dec[p.nom] ? 'selected' : ''}>${esc(x.nom)} · ${x.n} gr.</option>`).join('')}</select>${t.dec[p.nom] ? '' : `<span class="pm-msg attention">⚠ ${ds.length} découpages ${esc(t.type)}${N}: à choisir</span>`}`
                     : `<span class="pm-msg bloquant">⛔ aucun découpage ${esc(t.type)}</span> <a href="${PROMO}">Créer dans la promotion</a>`}</td>`; }).join('')}
                 ${choixReunir ? `<td class="pm-reunir"><input type="checkbox" class="pm-ctrl" data-k="reunir" ${t.reunir ? 'checked' : ''} aria-label="Réunir les promotions pour le ${esc(libType(t))}">
-                    <select class="pm-ctrl" data-k="porteuse" ${t.reunir ? '' : 'disabled'} title="Promotion qui porte la séance quand les promotions sont réunies (à trancher : choisie ici ou définie par la maquette)" aria-label="Promotion qui porte le ${esc(libType(t))}">${promotions.map((p) => `<option ${p.nom === (t.porteuse || promotions[0].nom) ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select></td>` : ''}
+                    <select class="pm-ctrl" data-k="porteuse" ${t.reunir ? '' : 'disabled'} title="Promotion qui porte la séance quand les promotions sont réunies : ses heures comptent sur l'élément de sa maquette" aria-label="Promotion qui porte le ${esc(libType(t))}">${promotions.map((p) => `<option ${p.nom === (t.porteuse || promotions[0].nom) ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select></td>` : ''}
                 <td class="pm-dec-total">${t.sansDecoupage ? '<span class="pm-discret">—</span>' : `<details class="pm-compo"><summary><strong>${t.groupes} gr.</strong>${promotions.length > 1 ? ` <span class="pm-discret">${reunit(t) ? 'réunies' : 'additionnés'}</span>` : ''}</summary>
                     <ol>${compo.lignes.map((l) => `<li>${l}</li>`).join('')}</ol>${compo.inegal ? `<p class="pm-msg attention">⚠ Nombres de groupes différents${N}: certains groupes ne sont pas réunis.</p>` : ''}</details>`}</td>
                 <td><select class="pm-ctrl" data-k="salle" aria-label="Salle par défaut du ${esc(libType(t))}">${['Amphi', 'TD', 'TP', 'TP double', 'Pas de salle'].map((x) => `<option ${x === t.salle ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td></td>`;
@@ -779,7 +791,39 @@
     }
 
     // ---------- calculs : totaux, séances par groupe, charge, alertes ----------
-    let alertes = [];
+    let alertes = [], bilanMaquette = [], retourMaq = null;
+    function dessinerMaquette() {
+        const p = $('maq-panneau'); if (p.hidden) return;
+        const fr = (n) => n ? fmt(n) : '–';
+        const reste = (l) => l.reste === 0 ? '<span aria-hidden="true">✓</span> 0<span class="pm-sr"> : conforme</span>'
+            : l.reste > 0 ? `${fmt(l.reste)}<span class="pm-sr"> h à planifier</span>` : `<strong>⚠ +${fmt(-l.reste)}</strong><span class="pm-sr"> : ${fmt(-l.reste)} h de trop</span>`;
+        const total = (f) => fmt(bilanMaquette.length ? f : 0);
+        p.innerHTML = `<div class="pm-maq-tete"><h2 id="maq-titre">Heures étudiant face à la maquette <span class="pm-ref">3.6.1</span></h2>
+            <button type="button" class="pm-btn pm-petit pm-leger" id="maq-fermer" aria-label="Fermer le détail de la maquette">×</button></div>
+            <p class="pm-discret">Par élément, tous modules de l'élément confondus. Un type aux promotions réunies compte sur l'élément de la promotion qui porte ; sinon, chaque promotion compte ses heures sur l'élément de sa maquette.</p>` +
+            bilanMaquette.map((bm) => {
+                const L = bm.lignes, S = (f) => L.reduce((a, l) => a + f(l), 0);
+                const rTot = Math.round(S((l) => l.reste) * 10) / 10;
+                return `<table class="pm-maq-table">
+                <caption>${esc(bm.el.code)} ${esc(bm.el.libelle)}, ${esc(bm.el.maquette)}${bm.el.porteuse ? ' (porteuse)' : ''}</caption>
+                <thead><tr><th scope="col">Module</th>${L.map((l) => `<th scope="col">${esc(l.nature)}</th>`).join('')}<th scope="col">Total</th></tr></thead>
+                <tbody>
+                    <tr class="pm-maq-ce"><th scope="row">Dév web <span class="pm-discret">(ce module${bm.promosEl.length ? ' : ' + esc(bm.promosEl.join(', ')) : ', aucune promotion de cette maquette'})</span></th>${L.map((l) => `<td>${fr(l.ce)}</td>`).join('')}<td>${fr(S((l) => l.ce))}</td></tr>
+                    ${bm.el.autres.map((m) => `<tr><th scope="row"><a href="{{ path('wireframe_liste-modules') }}">${esc(m.nom)}</a></th>${L.map((l) => `<td>${fr(m.heures[l.nature] ?? 0)}</td>`).join('')}<td>${fr(Object.values(m.heures).reduce((a, b) => a + b, 0))}</td></tr>`).join('')}
+                    <tr class="pm-maq-somme"><th scope="row">Planifié</th>${L.map((l) => `<td>${fmt(l.planifie)}</td>`).join('')}<td>${fmt(S((l) => l.planifie))}</td></tr>
+                    <tr><th scope="row">Maquette</th>${L.map((l) => `<td>${fmt(l.maq)}</td>`).join('')}<td>${fmt(S((l) => l.maq))}</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">Reste</th>${L.map((l) => `<td class="${l.reste < 0 ? 'pm-maq-trop' : l.reste === 0 ? 'pm-maq-ok' : ''}">${reste(l)}</td>`).join('')}<td class="${rTot < 0 ? 'pm-maq-trop' : ''}">${reste({reste: rTot})}</td></tr></tfoot>
+            </table>${bm === bilanMaquette[bilanMaquette.length - 1] && bm.nonComptes.length ? `<p class="pm-discret">⛔ Non compté : ${esc(bm.nonComptes.join(', '))} (découpage en groupes à choisir dans l'entête).</p>` : ''}`;
+            }).join('');
+        $('maq-fermer').addEventListener('click', () => basculerMaquette(false));
+    }
+    function basculerMaquette(forcer, depuis) {
+        const p = $('maq-panneau'); p.hidden = forcer !== undefined ? !forcer : !p.hidden;
+        if (!p.hidden) { retourMaq = depuis ?? null; $('alertes').hidden = true; dessinerAlertes(); }
+        calculer();
+        if (!p.hidden) p.focus(); else (retourMaq && document.body.contains(retourMaq) ? retourMaq : $('totaux').querySelector('button'))?.focus();
+    }
     function calculer() {
         const h = hors();
         colonnes().forEach((c) => {
@@ -793,19 +837,46 @@
         if (nonConfirmees.size) alertes.push({niv: 'bloquant', txt: `${pluriel(nonConfirmees.size, 'saisie non enregistrée', 'saisies non enregistrées')} : renvoi à la reconnexion.`, cle: [...nonConfirmees][0]});
         const nh = seances(([s]) => h.has(s));
         if (nh) alertes.push({niv: 'bloquant', txt: `${pluriel(nh, 'séance', 'séances')} sur des semaines où une promotion du module n'a pas cours (lignes grisées)${N}: à replacer sur d'autres semaines.`, semaines: [...new Set(Object.keys(v).filter((c) => v[c] && h.has(c.split('|')[0])).map((c) => c.split('|')[0]))]});
-        // maquette
+        // maquette (3.6.1) : heures étudiant par élément, tous modules de l'élément confondus
+        bilanMaquette = ELEMENTS.map((el) => {
+            const natures = [...new Set([...Object.keys(el.heures), ...el.autres.flatMap((m) => Object.keys(m.heures))])];
+            const promosEl = promotions.filter((p) => ELEMENT_DE[p.nom] === el.code).map((p) => p.nom);
+            const ce = {}; natures.forEach((x) => { ce[x] = 0; });
+            types.forEach((t) => {
+                const porte = reunit(t) ? ELEMENT_DE[t.porteuse || promotions[0].nom] === el.code : promosEl.length > 0;
+                if (!porte || t.sansDecoupage) return;
+                const x = seances(([s, , ty]) => !h.has(s) && Number(ty) === t.id);
+                ce[t.type] = (ce[t.type] ?? 0) + x * t.duree / t.groupes;
+                if (!natures.includes(t.type)) natures.push(t.type);
+            });
+            const lignes = natures.map((nat) => {
+                const planifie = Math.round(((ce[nat] ?? 0) + el.autres.reduce((a, m) => a + (m.heures[nat] ?? 0), 0)) * 10) / 10;
+                const maq = el.heures[nat] ?? 0;
+                return {nature: nat, ce: ce[nat] ?? 0, planifie, maq, reste: Math.round((maq - planifie) * 10) / 10};
+            });
+            return {el, promosEl, natures, ce, lignes, nonComptes: types.filter((t) => t.sansDecoupage).map(libType)};
+        });
         const tot = $('totaux'); tot.innerHTML = '';
-        for (const nom of [...new Set(types.map((t) => t.type))]) {
-            let n = 0, hEtu = 0;
-            types.filter((t) => t.type === nom).forEach((t) => { const x = seances(([s, , ty]) => !h.has(s) && Number(ty) === t.id); n += x; hEtu += x * t.duree / t.groupes; });
-            const maq = maquette[nom] ?? 0, reste = Math.round((maq - hEtu) * 10) / 10;
-            const p = document.createElement('span');
-            p.className = 'pm-pastille ' + (reste < 0 ? 'attention' : reste === 0 ? 'succes' : 'neutre');
-            p.title = `${fmt(n)} séances, soit ${fmt(hEtu)} h étudiant, pour ${maq} h dans la maquette. Calculé sur l'élément R3.01, tous modules confondus (1 module).`;
-            p.textContent = reste === 0 ? `✓ ${nom} ${fmt(hEtu)} / ${maq} h` : reste > 0 ? `${nom} ${fmt(hEtu)} / ${maq} h · reste ${fmt(reste)} h` : `⚠ ${nom} ${fmt(hEtu)} / ${maq} h · +${fmt(-reste)} h`;
-            tot.append(p);
-            if (reste < 0) alertes.push({niv: 'attention', txt: `${nom} : ${fmt(-reste)} h étudiant de plus que la maquette.`});
-        }
+        const ouvertMaq = !$('maq-panneau').hidden;
+        bilanMaquette[0].lignes.forEach((l) => {
+            const b = document.createElement('button'); b.type = 'button';
+            b.className = 'pm-pastille ' + (l.reste < 0 ? 'attention' : l.reste === 0 ? 'succes' : 'neutre');
+            b.setAttribute('aria-controls', 'maq-panneau'); b.setAttribute('aria-expanded', ouvertMaq);
+            b.innerHTML = esc(l.reste === 0 ? `✓ ${l.nature} ${fmt(l.planifie)} / ${fmt(l.maq)} h` : l.reste > 0 ? `${l.nature} ${fmt(l.planifie)} / ${fmt(l.maq)} h · reste ${fmt(l.reste)} h` : `⚠ ${l.nature} ${fmt(l.planifie)} / ${fmt(l.maq)} h · +${fmt(-l.reste)} h`) + '<span class="pm-sr">, détail</span> <span aria-hidden="true">▾</span>';
+            tot.append(b);
+            if (l.reste < 0) alertes.push({niv: 'attention', txt: `${bilanMaquette[0].el.code} ${l.nature} : ${fmt(-l.reste)} h étudiant de plus que la maquette, tous modules de l'élément confondus.`, maq: true});
+        });
+        bilanMaquette.slice(1).forEach((bm) => {
+            const trop = bm.lignes.filter((l) => l.reste < 0);
+            if (!trop.length) return;
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'pm-pastille attention';
+            b.setAttribute('aria-controls', 'maq-panneau'); b.setAttribute('aria-expanded', ouvertMaq);
+            b.innerHTML = esc(`⚠ ${bm.el.code} ${bm.el.court} : écart`) + '<span class="pm-sr">, détail</span> <span aria-hidden="true">▾</span>';
+            tot.append(b);
+            trop.forEach((l) => alertes.push({niv: 'attention', txt: `${bm.el.code} ${bm.el.court} ${l.nature} : ${fmt(-l.reste)} h étudiant de plus que la maquette.`, maq: true}));
+        });
+        tot.querySelectorAll('button').forEach((x) => x.addEventListener('click', () => basculerMaquette(undefined, x)));
+        dessinerMaquette();
         // séances par groupe
         types.forEach((t) => {
             let total = 0, premiere = null;
@@ -858,18 +929,23 @@
             return `<h2>${titre}</h2><ul>${l.map((x, i) => `<li><span class="pm-ic ${niv}">${ic[niv]}</span><span>${esc(x.txt)}
                 ${x.cle ? ` <button type="button" class="pm-lien" data-aller="${x.cle}">aller à la case</button>` : ''}
                 ${x.s ? ` <button type="button" class="pm-lien" data-sem="${x.s}">aller à ${x.s}</button>` : ''}
+                ${x.maq ? ` <button type="button" class="pm-lien" data-maq="1">voir le détail par module</button>` : ''}
                 ${x.semaines ? x.semaines.map((s) => ` <button type="button" class="pm-lien" data-sem="${s}">${s}</button>`).join('') : ''}</span></li>`).join('')}</ul>`;
         };
         const p = $('alertes');
         p.innerHTML = section('bloquant', "Bloque l'export") + section('attention', 'À vérifier') || '<p>✓ Aucune alerte.</p>';
         p.querySelectorAll('[data-aller]').forEach((x) => x.addEventListener('click', () => { p.hidden = true; dessinerAlertes(); allerCle(x.dataset.aller); }));
+        p.querySelectorAll('[data-maq]').forEach((x) => x.addEventListener('click', () => basculerMaquette(true)));
         p.querySelectorAll('[data-sem]').forEach((x) => x.addEventListener('click', () => { p.hidden = true; dessinerAlertes(); const tr = grille.querySelector(`tr[data-s="${x.dataset.sem}"]`); if (tr?.dataset.r) aller(Number(tr.dataset.r), 0); else tr?.scrollIntoView({block: 'center'}); }));
     }
     function basculerAlertes(forcer) {
-        const p = $('alertes'); p.hidden = forcer !== undefined ? !forcer : !p.hidden; dessinerAlertes();
+        const p = $('alertes'); p.hidden = forcer !== undefined ? !forcer : !p.hidden;
+        if (!p.hidden && !$('maq-panneau').hidden) { $('maq-panneau').hidden = true; calculer(); }
+        dessinerAlertes();
         if (!p.hidden) p.querySelector('button')?.focus();
     }
     $('alertes').addEventListener('keydown', (e) => { if (e.key === 'Escape') { basculerAlertes(false); $('compteurs').querySelector('button')?.focus(); } });
+    $('maq-panneau').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); basculerMaquette(false); } });
 
     // ---------- navigation et saisie de type tableur ----------
     function aller(r, c) {

@@ -53,11 +53,12 @@
         },
         {
           "id": "F3",
-          "nom": "Comparer le module à la maquette",
-          "comment": "Pastilles de totaux par type dans la barre : ✓ atteint, « reste … h », ⚠ « +… h » en surplus.",
+          "nom": "Comparer le module à la maquette et voir le détail par module",
+          "comment": "Pastilles de totaux par type dans la barre : ✓ atteint, « reste … h », ⚠ « +… h » en surplus, calculées sur l'élément, tous modules confondus. Un clic ouvre le panneau « Maquette » : un tableau par élément (porteur en premier), une ligne par module avec lien, puis planifié, maquette et reste. Pastille « ⚠ UE2 LP : écart » pour un autre élément en dépassement.",
           "refs": [
             "3.6.1",
-            "3.6.2"
+            "3.6.2",
+            "3.4.6"
           ]
         },
         {

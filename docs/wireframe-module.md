@@ -51,6 +51,14 @@ Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre 
 ## Revu après essai (18/12/2026, demandes du responsable)
 
 - Sélection de plusieurs cases : bordure pointillée épaisse, pour ne pas la confondre avec la croix.
-- Types de séance : libellé type, sous-type, durée (« TP dangereux 3 h »). À côté de « Réunir les promotions », une liste « promotion qui porte » (à trancher : choisie dans le module ou définie par la maquette).
+- Types de séance : libellé type, sous-type, durée (« TP dangereux 3 h »). À côté de « Réunir les promotions », une liste « promotion qui porte » (tranché le 21/12/2026 : choisie dans le module).
 - Ligne repliée de l'entête : les promotions, puis chaque découpage utilisé et son nombre de groupes (« S3 A FI, S3 D FI · CM 1 · TD 3 · TP dangereux 6 »).
 - Groupes d'une case : un tableau dans le détail, une ligne par séance par groupe de la semaine (1re séance, 2e séance…) et une colonne par groupe ; désactivé quand les séances de la semaine ne font pas un nombre entier par groupe. Cocher ne change jamais le nombre de séances ; un nombre de groupes cochés différent est signalé dans la case (⚠), dans le détail et dans les alertes, comme un groupe pris deux fois ou sans séance. Taper un autre nombre garde les groupes cochés et signale l'incohérence.
+
+## Détail de la maquette (21/12/2026, proposition de l'ergonome retenue par le responsable)
+
+- Les pastilles de la barre (élément porteur) sont des boutons : un clic ouvre, sous la barre, le panneau « Maquette », qui pousse la grille (hauteur bornée, défilement interne). Un seul panneau à la fois : il ferme celui des alertes, et inversement. `Échap` le ferme et rend le focus à la pastille.
+- Un tableau par élément de maquette, l'élément porteur en premier : une ligne par module (ce module en premier, repéré par le texte « ce module » et ses promotions ; les autres modules sont des liens), puis Planifié, Maquette et Reste ; « – » quand l'élément n'a pas ce type ; ✓ et ⚠ en plus de la teinte, reste rédigé pour le lecteur d'écran.
+- Règle du responsable : un type aux promotions réunies compte sur l'élément de la promotion qui porte ; sinon, chaque promotion compte ses heures sur l'élément de sa maquette. Un type dont le découpage n'est pas choisi n'est pas compté (signalé sous le tableau).
+- Autre élément (module commun BUT + LP) : une pastille « ⚠ UE2 LP : écart » seulement en cas de dépassement ; les alertes de maquette mènent au panneau (« voir le détail par module »). Pour l'essayer : ajouter la promotion LP DW dans l'entête.
+- Plus d'infobulle porteuse d'information sur ces pastilles.

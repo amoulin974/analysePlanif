@@ -381,3 +381,21 @@ body.pm-corps-seule > nav.barre { display: none; }
 .pm-grille .pm-i.pm-i-att { color: var(--pl-attention); }
 .pm-types .pm-reunir { white-space: nowrap; }
 .pm-types .pm-reunir select { margin-left: 6px; width: 8em; }
+
+/* Détail de la maquette (3.6.1) : panneau sous la barre, un tableau par élément ; pousse la grille, hauteur bornée */
+.pm-maquette { margin-top: 6px; max-height: 38vh; overflow: auto; background: var(--pl-surface); border: 1px solid var(--pl-trait-bloc); border-radius: var(--pl-rayon-m); padding: 4px 12px 10px; }
+.pm-maquette:focus-visible { outline: none; box-shadow: var(--pl-focus-anneau); }
+.pm-maq-tete { display: flex; justify-content: space-between; align-items: center; }
+.pm-maq-tete h2 { font-size: 14px; margin: 6px 0; }
+.pm-maquette > p { margin: 0 0 6px; font-size: 12px; }
+.pm-maq-table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin: 6px 0 10px; min-width: 520px; }
+.pm-maq-table caption { text-align: left; font-weight: 600; padding: 2px 0 4px; }
+.pm-maq-table th, .pm-maq-table td { border-bottom: 1px solid var(--pl-trait-fin); padding: 3px 10px; }
+.pm-maq-table thead th { background: var(--pl-fond-entete); color: var(--pl-texte-entete); }
+.pm-maq-table td { text-align: right; min-width: 56px; }
+.pm-maq-table tbody th { text-align: left; font-weight: 400; }
+.pm-maq-ce th { font-weight: 600 !important; }
+.pm-maq-somme th, .pm-maq-somme td { border-top: 2px solid var(--pl-trait-bloc); font-weight: 600; }
+.pm-maq-table tfoot th, .pm-maq-table tfoot td { background: var(--pl-fond-calcule); font-weight: 600; }
+.pm-maq-table td.pm-maq-trop { color: var(--pl-attention); background: var(--pl-attention-fond); }
+.pm-maq-table td.pm-maq-ok { color: var(--pl-succes); }
