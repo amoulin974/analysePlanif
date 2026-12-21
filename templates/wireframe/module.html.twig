@@ -1441,7 +1441,7 @@
         const r0 = Math.min(...pos.map((x) => x[0])), c0 = Math.min(...pos.map((x) => x[1]));
         pressePapier = {cases: pos.map(([r, c, cle]) => [r - r0, c - c0, v[cle] || 0, structuredClone(details[cle] || {})])};
         const n = pos.length;
-        try { navigator.clipboard?.writeText(pos.map(([, , cle]) => affiche(v[cle])).join('\t')); } catch (e) { /* presse-papiers indisponible */ }
+        navigator.clipboard?.writeText(pos.map(([, , cle]) => affiche(v[cle])).join('\t')).catch(() => { /* presse-papiers indisponible */ });
         message(`ⓘ ${pluriel(n, 'case copiée', 'cases copiées')}${N}: placez-vous sur une case puis <kbd>Ctrl</kbd>+<kbd>V</kbd> (ou clic droit, Coller).`, 'info', true);
     }
     function coller() {
