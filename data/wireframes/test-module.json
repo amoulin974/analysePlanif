@@ -321,8 +321,8 @@
       "fonctions": [
         {
           "id": "F29",
-          "nom": "Ouvrir et réduire l'entête",
-          "comment": "Lien « Modifier l'entête » / « Réduire l'entête ».",
+          "nom": "Ouvrir et réduire l'entête, passer d'un onglet à l'autre",
+          "comment": "Lien « Modifier l'entête » / « Réduire l'entête » ; onglets « Noms et maquette · Quoi ? », « Promotions · Qui étudie ? », « Types de séance · Comment ? », « Enseignants · Avec qui ? » (flèches ← → au clavier) ; dernier onglet retenu ; ⛔ sur l'onglet qui contient un blocage ; liens d'un onglet à l'autre (« → Le cocher pour les enseignants »).",
           "refs": [
             "UC-21"
           ]
@@ -589,7 +589,7 @@
         "F34"
       ],
       "reussite": "Type TD 2 h ajouté et coché pour B. Martin ; nouvelle colonne visible dans la grille.",
-      "observer": "Comprend-elle qu'il faut cocher le type pour B. Martin pour voir la colonne ?"
+      "observer": "Comprend-elle qu'il faut cocher le type pour B. Martin pour voir la colonne ? Trouve-t-elle l'onglet Enseignants (lien « → Le cocher pour les enseignants » ou onglet) ?"
     },
     {
       "num": 12,
@@ -671,7 +671,7 @@
         "F35"
       ],
       "reussite": "TP 1,5 h sur le découpage « TP dangereux » dans les deux promotions (6 groupes) ; C. Petit en tête de liste et de grille.",
-      "observer": "Comprend-elle qu'on choisit un découpage de la promotion au lieu de taper un nombre de groupes ?"
+      "observer": "Comprend-elle qu'on choisit un découpage de la promotion au lieu de taper un nombre de groupes ? Passe-t-elle sans peine de l'onglet Types de séance à l'onglet Enseignants ?"
     },
     {
       "num": 20,

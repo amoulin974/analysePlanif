@@ -62,3 +62,12 @@ Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre 
 - Règle du responsable : un type aux promotions réunies compte sur l'élément de la promotion qui porte ; sinon, chaque promotion compte ses heures sur l'élément de sa maquette. Un type dont le découpage n'est pas choisi n'est pas compté (signalé sous le tableau).
 - Autre élément (module commun BUT + LP) : une pastille « ⚠ UE2 LP : écart » seulement en cas de dépassement ; les alertes de maquette mènent au panneau (« voir le détail par module »). Pour l'essayer : ajouter la promotion LP DW dans l'entête.
 - Plus d'infobulle porteuse d'information sur ces pastilles.
+
+## Entête en onglets (21/12/2026, proposition du responsable, avis de l'ergonome retenu sauf l'ordre)
+
+- Quatre onglets, dans cet ordre en création comme en modification (on repère un onglet à sa place ; WCAG 3.2.3) : « Noms et maquette · Quoi ? » (identité, pôle, couleur, hors présence, éléments et codes Apogée), « Promotions · Qui étudie ? », « Types de séance · Comment ? » (dont « Réunir » et la promotion qui porte, sur la ligne de chaque type), « Enseignants · Avec qui ? ». L'ordre suit la création (les noms d'abord) et les dépendances (les types dépendent des promotions, les enseignants des types). Choix du responsable ; l'ergonome proposait les noms en dernier.
+- En modification, l'entête s'ouvre sur le dernier onglet utilisé, retenu par navigateur (« Enseignants » à la première visite). En création (hors itération 1) : sur « Noms et maquette », avec « Suivant → » d'un onglet au suivant.
+- Corps à hauteur fixe (min(40vh, 360 px)), défilement interne : la grille ne bouge pas quand on change d'onglet.
+- Motif d'onglets ARIA : un seul arrêt de tabulation, ← → Début Fin, activation immédiate ; onglets désactivés pendant une confirmation de retrait ; navigables en lecture seule.
+- Blocages visibles hors de l'onglet : « ⛔ n » sur l'onglet (nom accessible complet), « ⛔ n découpages à choisir » dans le résumé replié ; l'alerte « découpage à choisir » a un lien « choisir dans l'entête » qui ouvre l'onglet Types de séance avec le focus sur la liste « — à choisir — » (aussi par l'adresse `#entete-types`).
+- Liens d'un onglet à l'autre : après l'ajout d'un type, « → Le cocher pour les enseignants qui l'assurent » ; après l'ajout d'une promotion qui laisse des découpages à choisir, « → Choisir dans Types de séance ». Le bandeau « Annuler » d'un type retiré nomme les enseignants pour qui il était coché.
