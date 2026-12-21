@@ -447,7 +447,7 @@
       "nom": "Donner des droits à une personne",
       "qui": "Chacun sur son propre périmètre, sans dépasser ses propres droits",
       "v1": "Lignes saisies en base (FormationUsager, PoleUsager, ModuleUsager)",
-      "v2": "v2 : sur la fiche de la personne, arborescence à cases à cocher Lecture et Modification pour chaque domaine (UC-1) ; historique des droits. Règle (anciennement 0.3.5, revue le 09/12/2026) : le droit de modification d'un enseignant ne se donne pas, il découle des modules où il enseigne, tant que leurs promotions sont ouvertes.",
+      "v2": "v2 : sur la fiche de la personne, arborescence à cases à cocher Lecture et Modification pour chaque domaine (UC-1) ; historique des droits. Règle (anciennement 0.3.5, revue le 09/12/2026) : le droit de modification d'un enseignant ne se donne pas, il découle des modules où il enseigne, tant que leurs promotions sont ouvertes. Règle (21/12/2026) : modèle des droits : une seule table des droits donnés (affectations), une colonne par niveau du nœud et une seule renseignée ; vérification par un service unique qui remonte l'arborescence ; pas de cache des droits effectifs pour l'instant.",
       "tache": "0.3",
       "ordre": 1,
       "colonne": "v1",
@@ -5168,6 +5168,34 @@
         "1.2.7"
       ],
       "aCompleter": true
+    },
+    {
+      "code": "perimetre_affectation",
+      "libelle": "nœud sur lequel porte l'affectation",
+      "type": "référence à une composante, un département, une formation, un pôle ou un module",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; exactement une des cinq références (une colonne par niveau, contrainte « une seule renseignée »)",
+      "regle": "Vaut pour tout ce que le nœud contient ; pour un module commun, la formation porteuse détient les droits (tranché le 21/12/2026).",
+      "actions": [
+        "0.3.1",
+        "0.3.2"
+      ],
+      "aCompleter": false
+    },
+    {
+      "code": "domaine_affectation",
+      "libelle": "domaine de l'affectation",
+      "type": "liste",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; liste des domaines à compléter",
+      "regle": "Droits par domaine et par niveau (lecture ou modification) ; une affectation avec seulement la lecture donne un droit de lecture seule (0.3.2).",
+      "actions": [
+        "0.3.1",
+        "0.3.2"
+      ],
+      "aCompleter": true
     }
   ],
   "exigences": [
@@ -5650,9 +5678,9 @@
     {
       "texte": "Pour le MCD : un droit (domaine, niveau) porte sur un seul nœud parmi composante, département, formation, pôle ou module ; comment le modéliser (une association par niveau, ou un périmètre générique) ?",
       "destinataire": "a-trancher",
-      "statut": "ouverte",
-      "dateDecision": null,
-      "reponse": null,
+      "statut": "tranchee",
+      "dateDecision": "2026-12-21",
+      "reponse": "Une seule table des droits donnés, avec une colonne par niveau (composante, département, formation, pôle, module) et une contrainte « une seule renseignée » ; la base garantit que le nœud existe. Le droit vaut pour tout ce que le nœud contient ; un service unique le vérifie en remontant l'arborescence (par la formation porteuse pour un module commun). Pas de table des droits effectifs (cache) pour l'instant : elle pourra s'ajouter si les tests de charge l'exigent, calculée par un seul service et reconstruite entièrement à chaque changement.",
       "actions": [
         "0.3.1"
       ]
