@@ -1,0 +1,381 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — droits d'une personne — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-personne.css">
+{% endblock %}
+
+{% block body %}
+{# Fiche d'une personne, partie Droits (UC-1 ; 0.3.1, 0.3.2, 0.3.6, 0.3.8), itération 2.
+   Repris de l'exemple validé de la page « Droits et rôles » : un arbre, deux colonnes Lecture et Modification.
+   Version 2 (22/12/2026) : relectures de l'ergonome et du webdesigner appliquées (recommandations 1 à 9). #}
+<main class="pm pe" id="pe">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › <a href="#" class="pe-provisoire" title="Lien provisoire : la liste des personnes reste à concevoir">Personnes</a> › Droits d'une personne <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 22/12 (itération 2).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+
+    <div class="pm-bandeau annee" id="b-annee" hidden></div>
+    <div class="pm-bandeau info" id="b-ro" hidden></div>
+
+    <header class="pm-barre">
+        <div class="pm-barre-l1">
+            <span class="pe-avatar" aria-hidden="true" id="avatar">CM</span>
+            <h1 id="nom">Camille Martin</h1>
+            <span class="pm-badge" id="statut">Enseignante titulaire · département Informatique</span>
+            <span class="pm-etat" id="etat" role="status"><span class="pm-point ok"></span>Enregistré</span>
+        </div>
+    </header>
+
+    <div class="pe-corps">
+        <section class="pe-droits" aria-labelledby="titre-droits">
+            <h2 class="pm-sr" id="titre-droits">Droits de la personne</h2>
+            <div class="pm-onglets" role="tablist" aria-label="Domaines des droits">
+                <button type="button" role="tab" id="ong-planif" aria-selected="true" aria-controls="pan-planif" tabindex="0"><span class="pm-onglet-nom">Planification</span> <span class="pm-onglet-q">· maquettes, promotions, modules, exports</span></button>
+                <button type="button" role="tab" id="ong-fin" aria-selected="false" aria-disabled="true" tabindex="-1" aria-describedby="fin-plus-tard"><span class="pm-onglet-nom">Financier</span> <span class="pm-onglet-q">· services, réalisé, paiements</span></button>
+                <span class="pm-discret pe-plus-tard" id="fin-plus-tard">Financier : prévu à l'itération 5 (0.3.3)</span>
+            </div>
+            <div role="tabpanel" id="pan-planif" aria-labelledby="ong-planif" class="pe-panneau">
+                <p class="pe-acteur" id="acteur"></p>
+                <div class="pe-outils">
+                    <label class="pe-cherche"><span class="pm-sr">Chercher dans l'arborescence</span>
+                        <input type="search" id="cherche" placeholder="Chercher une formation, un pôle, un module…" aria-describedby="cherche-n"></label>
+                    <span class="pm-discret" id="cherche-n" role="status"></span>
+                    <button type="button" class="pm-btn pm-petit pm-leger" id="tout-ouvrir">Tout déplier</button>
+                    <button type="button" class="pm-btn pm-petit pm-leger" id="tout-fermer">Tout replier</button>
+                    <details class="pe-regle"><summary>Comment cocher ?</summary>
+                        <p>Cocher une ligne coche tout ce qu'elle contient. Modification coche aussi Lecture ; décocher Lecture décoche aussi Modification ; décocher Modification laisse la Lecture. L'outil enregistre les lignes les plus hautes entièrement cochées : un module créé plus tard sous une ligne cochée est couvert.</p>
+                    </details>
+                </div>
+                <div class="pe-arbre" id="arbre">
+                    <div class="pe-ligne pe-tete" aria-hidden="true"><span>Périmètre</span><span class="pe-case">Lecture</span><span class="pe-case">Modification</span></div>
+                    <ul class="pe-niv" id="racine"></ul>
+                </div>
+                <div class="pe-bas">
+                    <div class="pe-retenu" id="retenu"></div>
+                    <div class="pe-alertes" id="alertes" aria-live="polite"></div>
+                    <div class="pe-actions">
+                        <button type="button" class="pm-btn pm-principal" id="enregistrer" disabled>Enregistrer les droits</button>
+                        <button type="button" class="pm-btn" id="annuler" disabled>Annuler les changements</button>
+                        <span class="pm-discret">Administrateur compris. Les nouveaux droits valent dès la prochaine action de la personne.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="pe-cote">
+            <section class="pe-carte">
+                <h2>Administrateur <span class="pm-ref">0.3.6</span></h2>
+                <label class="pe-admin"><input type="checkbox" id="admin"> <span id="admin-lib">Administratrice de la planif</span></label>
+                <p class="pm-discret" id="admin-aide"></p>
+            </section>
+            <section class="pe-carte">
+                <h2>Déduit, sans case à cocher</h2>
+                <p><strong>Modules où elle enseigne</strong> <span class="pm-ref">3.4.4</span></p>
+                <ul class="pe-liste" id="modules"></ul>
+                <p class="pm-discret">Elle modifie leur entête et leur grille tant que leurs promotions sont ouvertes.</p>
+                <p><strong>Contact pour</strong> <span class="pm-ref">0.3.8</span></p>
+                <ul class="pe-liste" id="roles"></ul>
+                <p class="pm-discret">Un rôle se désigne sur l'objet lui-même (formation, pôle, module) et ne donne aucun droit.</p>
+            </section>
+            <section class="pe-carte">
+                <h2>Historique des droits</h2>
+                <ol class="pe-histo" id="histo"></ol>
+            </section>
+        </aside>
+    </div>
+
+    <section class="pm-simu" id="simu" aria-labelledby="simu-titre" hidden>
+        <strong id="simu-titre">Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <button type="button" class="pm-btn pm-petit pm-leger pm-simu-fermer" id="simu-fermer" aria-label="Fermer la simulation">×</button>
+        <label>Qui modifie
+            <select id="s-acteur">
+                <option value="dept" selected>Responsable du département Informatique</option>
+                <option value="but">Responsable du BUT Informatique</option>
+                <option value="admin">Administratrice (modification sur l'IUT)</option>
+                <option value="ens">Simple enseignant (aucun droit à donner)</option>
+            </select></label>
+        <label>Personne affichée
+            <select id="s-personne">
+                <option value="cm" selected>Camille Martin (droits et modules)</option>
+                <option value="lb">Lucas Bernard (vacataire, aucun droit)</option>
+                <option value="moi">Vous-même</option>
+            </select></label>
+        <label>Année de travail
+            <select id="s-annee">
+                <option value="2026-2027" selected>2026-2027 (en cours)</option>
+                <option value="2027-2028">2027-2028 (en préparation)</option>
+                <option value="2025-2026">2025-2026 (close)</option>
+            </select></label>
+        <a href="{{ path('wireframe_acces') }}">Page « pas encore accès » (0.1.2)</a>
+    </section>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const N = '\u00a0';
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    const nb = (t) => t.replace(/ ([:;?!»])/g, N + '$1').replace(/« /g, '«' + N);
+
+    // ---------- données fictives : composante › département › formation › pôle › module ----------
+    const ORGA = {l: 'IUT de Bayonne Pays Basque', k: 'composante', c: [
+        {l: 'Informatique', k: 'département', c: [
+            {l: 'BUT Informatique', k: 'formation', c: [
+                {l: 'Développement', k: 'pôle', c: [{l: 'R1.01 Initiation au dév.', k: 'module'}, {l: 'R2.01 Dév. orienté objets', k: 'module'}, {l: 'R3.01 Dév web', k: 'module'}, {l: 'R3.04 Qualité de dév.', k: 'module'}]},
+                {l: 'Données', k: 'pôle', c: [{l: 'R1.05 Bases de données', k: 'module'}, {l: 'R3.07 SQL', k: 'module'}]},
+                {l: 'Organisation', k: 'pôle', c: [{l: 'R1.08 Gestion des organisations', k: 'module'}, {l: 'R3.10 Management des SI', k: 'module'}, {l: 'R5.A.13 Économie durable', k: 'module'}]}]},
+            {l: 'LP Développement web', k: 'formation', c: [
+                {l: 'Tronc commun', k: 'pôle', c: [{l: 'UE1 Bases du web', k: 'module'}, {l: 'UE2 Programmation web', k: 'module'}]}]}]},
+        {l: 'GEA', k: 'département', c: [{l: 'BUT GEA', k: 'formation', c: [{l: 'Gestion', k: 'pôle', c: [{l: 'R1.02 Comptabilité', k: 'module'}, {l: 'R2.02 Fiscalité', k: 'module'}]}]}]},
+        {l: 'GIM', k: 'département', c: [{l: 'BUT GIM', k: 'formation', c: [{l: 'Mécanique', k: 'pôle', c: [{l: 'R1.04 Statique', k: 'module'}]}]}]}]};
+    (function numeroter(n, id) { n.id = id; (n.c || []).forEach((x, i) => { x.parent = n; numeroter(x, id + '.' + i); }); })(ORGA, 'n');
+    const tous = []; (function t(n) { tous.push(n); (n.c || []).forEach(t); })(ORGA);
+    const trouver = (id) => tous.find((n) => n.id === id);
+    const feuilles = (n) => n.c ? n.c.flatMap(feuilles) : [n.id];
+    const etatDe = (ens, n) => { const f = feuilles(n), k = f.filter((x) => ens.has(x)).length; return k === 0 ? 0 : (k === f.length ? 2 : 1); };
+    const poser = (ens, n, v) => feuilles(n).forEach((x) => v ? ens.add(x) : ens.delete(x));
+    const contient = (a, b) => b.id === a.id || b.id.startsWith(a.id + '.');
+    // nom complet, pour le lecteur d'écran : « pôle Développement, BUT Informatique »
+    const nomComplet = (n) => {
+        const f = n.k === 'composante' ? n.l : `${n.k} ${n.l}`;
+        let p = n.parent; while (p && !['formation', 'département', 'composante'].includes(p.k)) p = p.parent;
+        return p && n.k !== 'composante' ? `${f}, ${p.l}` : f;
+    };
+    const nomNoeud = (n) => n.k === 'composante' ? n.l : `${n.k} ${n.l}`;
+
+    const ACTEURS = {
+        dept: {nom: 'Dominique Leroy', noeud: 'n.0', txt: 'la modification en planification sur le département Informatique'},
+        but: {nom: 'Alex Durand', noeud: 'n.0.0', txt: 'la modification en planification sur le BUT Informatique'},
+        admin: {nom: 'Isabelle Lambert', noeud: 'n', txt: "la modification en planification sur l'IUT de Bayonne Pays Basque", admin: true},
+        ens: {nom: 'Bruno Martin', noeud: null, txt: "des droits d'enseignant seulement"},
+    };
+    const PERSONNES = {
+        cm: {nom: 'Camille Martin', ini: 'CM', f: true, statut: 'Enseignante titulaire · département Informatique',
+            lecture: ['n.0'], modif: ['n.0.0'], admin: false,
+            modules: ['R3.10 Management des SI', 'R5.A.13 Économie durable', 'R1.08 Gestion des organisations'],
+            roles: [['Responsable de la formation BUT Informatique (RF)', '#'], ['Responsable du module R3.10 (RM)', "{{ path('wireframe_module') }}"]],
+            histo: [['18/12/2026', 'Dominique Leroy', '+ Modification sur la formation BUT Informatique'], ['02/09/2026', 'Isabelle Lambert', '+ Lecture sur le département Informatique']]},
+        lb: {nom: 'Lucas Bernard', ini: 'LB', f: false, statut: 'Vacataire · aucune affectation', lecture: [], modif: [], admin: false, modules: [], roles: [], histo: []},
+    };
+    let acteur = 'dept', qui = 'cm', annee = '2026-2027', anneeVoulue = null;
+    let enr = null, cour = null, ouverts = new Set(['n', 'n.0', 'n.0.0']), filtre = '', confirmerSansAcces = false;
+
+    const personne = () => qui === 'moi' ? {...PERSONNES.cm, nom: ACTEURS[acteur].nom, ini: ACTEURS[acteur].nom.split(' ').map((x) => x[0]).join(''), statut: 'Votre propre fiche', roles: [], histo: []} : PERSONNES[qui];
+    function charger() {
+        const p = personne();
+        const ens = (ids) => { const s = new Set(); ids.forEach((id) => poser(s, trouver(id), true)); return s; };
+        enr = {lecture: ens(p.lecture), modif: ens(p.modif), admin: p.admin};
+        cour = {lecture: new Set(enr.lecture), modif: new Set(enr.modif), admin: enr.admin};
+        confirmerSansAcces = false;
+    }
+    const scope = () => ACTEURS[acteur].noeud ? trouver(ACTEURS[acteur].noeud) : null;
+    const lectureSeule = () => annee === '2025-2026' ? "l'année 2025-2026 est close : ses droits ne se modifient plus"
+        : qui === 'moi' ? "c'est votre propre fiche : vos droits vous sont donnés par une autre personne (pas d'auto-attribution)"
+        : !scope() ? "vous n'avez de droit de modification sur aucun périmètre : vous ne pouvez pas donner de droits" : '';
+    const modifiable = (n) => !lectureSeule() && scope() && contient(scope(), n);
+    const aUnModifiable = (n) => modifiable(n) || (n.c || []).some(aUnModifiable);
+    const change = () => ['lecture', 'modif'].some((c) => cour[c].size !== enr[c].size || [...cour[c]].some((x) => !enr[c].has(x))) || cour.admin !== enr.admin;
+
+    // lignes les plus hautes entièrement cochées : ce que l'outil enregistre
+    const retenus = (ens, depuis = ORGA) => { const r = []; (function m(n) { const e = etatDe(ens, n); if (e === 2) r.push(n); else if (e === 1) n.c.forEach(m); })(depuis); return r; };
+    // description lisible : « département Informatique, sauf module R3.07 SQL » plutôt que la liste des autres
+    // « sauf » seulement pour une ligne entièrement cochée à l'enregistrement (ref), sinon la liste des lignes cochées
+    function decrire(ens, ref) {
+        const r = [], entiers = new Set(retenus(ref || ens).map((n) => n.id));
+        (function d(n) {
+            const e = etatDe(ens, n);
+            if (e === 2) { r.push(nomNoeud(n)); return; }
+            if (e === 0) return;
+            const couverts = retenus(ens, n), manque = retenus(new Set(feuilles(n).filter((x) => !ens.has(x))), n);
+            if (entiers.has(n.id) && manque.length < couverts.length) r.push(`${nomNoeud(n)}, sauf ${manque.map(nomNoeud).join(', ')}`);
+            else n.c.forEach(d);
+        })(ORGA);
+        return r;
+    }
+    // un nœud entièrement coché à l'enregistrement, qui ne l'est plus qu'en partie
+    const morceles = () => ['lecture', 'modif'].flatMap((cle) => retenus(enr[cle]).filter((n) => etatDe(cour[cle], n) === 1).map((n) => [cle, n]));
+
+    // ---------- arbre : listes imbriquées natives, une ligne par nœud, deux colonnes ----------
+    const correspond = (n) => !filtre || n.l.toLowerCase().includes(filtre) || (n.c || []).some(correspond);
+    function caseDe(n, cle, libelle) {
+        const e = etatDe(cour[cle], n), s = document.createElement('span');
+        s.className = 'pe-case'; s.dataset.id = n.id + cle;
+        const etatTxt = e === 2 ? 'accordée' : e === 1 ? 'en partie' : 'aucune';
+        if (modifiable(n)) {
+            const cb = document.createElement('input'); cb.type = 'checkbox';
+            cb.checked = e === 2; cb.indeterminate = e === 1;
+            cb.setAttribute('aria-label', `${libelle}, ${nomComplet(n)}`);
+            cb.addEventListener('change', () => {
+                poser(cour[cle], n, cb.checked);
+                if (cle === 'modif' && cb.checked) poser(cour.lecture, n, true);
+                if (cle === 'lecture' && !cb.checked) poser(cour.modif, n, false);
+                confirmerSansAcces = false;
+                dessiner(`.pe-case[data-id="${n.id + cle}"] input`);
+            });
+            s.append(cb);
+        } else {
+            // droit non modifiable : rendu lisible (✓ accordé, ½ en partie, — aucun), pas une case désactivée
+            const f = document.createElement('span'); f.className = 'pe-fixe' + (e ? ' pe-fixe-oui' : '');
+            f.innerHTML = `<span aria-hidden="true">${e === 2 ? '✓' : e === 1 ? '½' : '—'}</span><span class="pm-sr">${esc(libelle)} ${etatTxt}, ${esc(nomComplet(n))}, non modifiable</span>`;
+            s.append(f);
+        }
+        const m = document.createElement('span'); m.className = 'pe-partiel'; m.setAttribute('aria-hidden', 'true');
+        m.textContent = e === 1 ? 'en partie' : '';
+        s.append(m);
+        return s;
+    }
+    function dessinerArbre() {
+        const ul = $('racine'); ul.replaceChildren();
+        const ms = morceles(), n0 = {n: 0};
+        (function noeud(n, prof, parent, force) {
+            if (!force && !correspond(n)) return;
+            n0.n += filtre && n.l.toLowerCase().includes(filtre) ? 1 : 0;
+            const ok = modifiable(n), ouvert = (filtre && !force) ? true : ouverts.has(n.id);
+            const li = document.createElement('li');
+            const l = document.createElement('div'); l.className = 'pe-ligne' + (ok ? '' : ' pe-hors');
+            const nom = document.createElement('span'); nom.className = 'pe-nom'; nom.style.paddingLeft = `calc(var(--pl-espace-4) * ${prof})`;
+            if (n.c) {
+                const b = document.createElement('button'); b.type = 'button'; b.className = 'pe-plier'; b.dataset.plier = n.id;
+                b.setAttribute('aria-expanded', ouvert); b.setAttribute('aria-label', nomComplet(n));
+                b.textContent = ouvert ? '▾' : '▸';
+                b.addEventListener('click', () => { ouverts.has(n.id) ? ouverts.delete(n.id) : ouverts.add(n.id); dessiner(`[data-plier="${n.id}"]`); });
+                nom.append(b);
+            } else { const v = document.createElement('span'); v.className = 'pe-plier'; nom.append(v); }
+            const lib = document.createElement('span'); lib.textContent = n.l; nom.append(lib);
+            const k = document.createElement('span'); k.className = 'pe-niveau'; k.textContent = n.k; nom.append(k);
+            // une seule mention 🔒 : en tête de la branche hors des droits
+            if (!ok && scope() && !lectureSeule()) {
+                const h = document.createElement('span'); h.className = 'pe-raison';
+                if (aUnModifiable(n)) h.textContent = '🔒 en partie hors de vos droits';
+                else if (!n.parent || aUnModifiable(n.parent)) h.textContent = '🔒 hors de vos droits';
+                if (h.textContent) nom.append(h);
+            }
+            ms.filter(([, x]) => x === n).forEach(([cle]) => {
+                const a = document.createElement('span'); a.className = 'pe-morcele';
+                a.innerHTML = `⚠ plus coché en entier en ${cle === 'modif' ? 'modification' : 'lecture'} <button type="button" class="pm-lien" data-recocher="${n.id}|${cle}">Recocher en entier</button>`;
+                nom.append(a);
+            });
+            l.append(nom, caseDe(n, 'lecture', 'Lecture'), caseDe(n, 'modif', 'Modification'));
+            li.append(l);
+            if (n.c && ouvert) {
+                const sous = document.createElement('ul'); sous.className = 'pe-niv';
+                const forcer = force || (filtre && n.l.toLowerCase().includes(filtre));
+                n.c.forEach((x) => noeud(x, prof + 1, sous, forcer));
+                li.append(sous);
+            }
+            parent.append(li);
+        })(ORGA, 0, ul, false);
+        $('cherche-n').textContent = filtre ? (n0.n ? `${n0.n} ${n0.n > 1 ? 'résultats' : 'résultat'}` : nb(`Aucun périmètre ne correspond à « ${filtre} »`)) : '';
+        ul.querySelectorAll('[data-recocher]').forEach((b) => b.addEventListener('click', () => {
+            const [id, cle] = b.dataset.recocher.split('|'), n = trouver(id);
+            poser(cour[cle], n, true); if (cle === 'modif') poser(cour.lecture, n, true);
+            dessiner(`.pe-case[data-id="${id + cle}"] input`);
+        }));
+    }
+    // avant / après : ajouts et retraits
+    function dessinerRetenu() {
+        const lignes = [];
+        for (const [cle, titre] of [['lecture', 'Lecture'], ['modif', 'Modification']]) {
+            const avant = new Set(decrire(enr[cle])), apres = new Set(decrire(cour[cle], enr[cle]));
+            [...apres].filter((x) => !avant.has(x)).forEach((x) => lignes.push(`<li class="pe-plus"><span aria-hidden="true">+</span><span class="pm-sr">Ajout${N}:</span> ${titre} sur ${esc(x)}</li>`));
+            [...avant].filter((x) => !apres.has(x)).forEach((x) => lignes.push(`<li class="pe-moins"><span aria-hidden="true">−</span><span class="pm-sr">Retrait${N}:</span> ${titre} sur ${esc(x)}</li>`));
+        }
+        if (cour.admin !== enr.admin) lignes.push(cour.admin ? `<li class="pe-plus"><span aria-hidden="true">+</span> Administratrice</li>` : `<li class="pe-moins"><span aria-hidden="true">−</span> Administratrice</li>`);
+        const etatFinal = (cle) => decrire(cour[cle], enr[cle]).join(' ; ') || 'rien';
+        let html = lignes.length ? `<p><strong>Changements à enregistrer</strong></p><ul class="pe-diff">${lignes.join('')}</ul>` : '';
+        if (!lignes.length) html += `<p class="pm-discret">Enregistré${N}: lecture sur ${esc(etatFinal('lecture'))}${N}; modification sur ${esc(etatFinal('modif'))}.</p>`;
+        // 0.3.2 : simple consultation, ou aucun droit
+        const lec = retenus(cour.lecture).length, mod = retenus(cour.modif).length;
+        if (!lec && !cour.admin) html += `<p class="pm-discret">Aucun droit donné${N}: ${personne().f ? 'elle' : 'il'} ne verra que ses modules et son service, s'il y en a.</p>`;
+        else if (lec && !mod && !cour.admin) html += `<p class="pm-discret">Simple consultation (0.3.2)${N}: ${personne().f ? 'elle' : 'il'} voit sans rien modifier, hors de ses modules.</p>`;
+        $('retenu').innerHTML = html;
+        // avertissements : seuls annoncés au lecteur d'écran
+        // les lignes concernées portent leur ⚠ dans l'arbre ; ici, un seul rappel
+        const ms = morceles(), al = [];
+        if (ms.length) al.push(`<p class="pe-avert">⚠ ${ms.length > 1 ? `${ms.length} lignes ne sont plus cochées` : `<strong>${esc(nomNoeud(ms[0][1]))}</strong> n'est plus coché`} en entier (repérées ⚠ dans l'arbre)${N}: les droits seront enregistrés élément par élément, et un objet créé plus tard sous ${ms.length > 1 ? 'elles' : 'cette ligne'} ne sera pas couvert.</p>`);
+        if (confirmerSansAcces) al.push(`<p class="pe-avert">⚠ <strong>${personne().f ? 'Elle' : 'Il'} n'aura plus accès à la planif</strong>${N}: ni droit ni module pour ${annee}. <button type="button" class="pm-btn pm-petit pm-principal" id="sans-acces-ok">Enregistrer quand même</button> <button type="button" class="pm-btn pm-petit" id="sans-acces-non">Revenir aux droits</button></p>`);
+        if (anneeVoulue) al.push(`<p class="pe-avert">⚠ <strong>Changements non enregistrés pour ${annee}</strong>${N}: ils ne passent pas à ${anneeVoulue}. <button type="button" class="pm-btn pm-petit pm-principal" id="an-enr">Enregistrer puis changer</button> <button type="button" class="pm-btn pm-petit" id="an-abandon">Abandonner et changer</button> <button type="button" class="pm-btn pm-petit pm-leger" id="an-rester">Rester sur ${annee}</button></p>`);
+        $('alertes').innerHTML = al.join('');
+        $('sans-acces-ok')?.addEventListener('click', () => { confirmerSansAcces = false; enregistrer(true); });
+        $('sans-acces-non')?.addEventListener('click', () => { confirmerSansAcces = false; dessiner(); });
+        $('an-enr')?.addEventListener('click', () => { const a = anneeVoulue; anneeVoulue = null; if (enregistrer()) changerAnnee(a); });
+        $('an-abandon')?.addEventListener('click', () => { const a = anneeVoulue; anneeVoulue = null; changerAnnee(a); });
+        $('an-rester')?.addEventListener('click', () => { anneeVoulue = null; $('s-annee').value = annee; dessiner(); });
+    }
+    function dessiner(focusSel) {
+        const ro = lectureSeule(), a = ACTEURS[acteur], p = personne();
+        $('b-ro').hidden = !ro; $('b-ro').textContent = ro ? nb(`ⓘ Lecture seule : ${ro}.`) : '';
+        $('b-annee').hidden = annee === '2026-2027';
+        $('b-annee').innerHTML = annee === '2025-2026' ? "Vous travaillez sur <strong>2025-2026</strong>, pas sur l'année en cours. <strong>Année close : lecture seule.</strong>"
+            : nb(`Vous travaillez sur <strong>${annee}</strong>, pas sur l'année en cours (2026-2027).`);
+        $('acteur').textContent = nb(scope() ? `Vous (${a.nom}) modifiez avec vos droits : ${a.txt}. Le reste est affiché sans pouvoir être changé.` : `Vous (${a.nom}) avez ${a.txt}.`);
+        $('nom').textContent = p.nom; $('avatar').textContent = p.ini; $('statut').textContent = p.statut;
+        dessinerArbre(); dessinerRetenu();
+        const peutAdmin = !ro && a.admin;
+        $('admin').checked = cour.admin; $('admin').disabled = !peutAdmin;
+        $('admin-lib').textContent = p.f ? 'Administratrice de la planif' : 'Administrateur de la planif';
+        $('admin-aide').textContent = nb(`Sans périmètre : réglages techniques et référentiels qui entrent dans les calculs (statuts, coefficients, types d'enseignement, types de salle).${peutAdmin ? ' S\'enregistre avec les droits.' : ' Réservé à qui a la modification en planification sur la composante.'}`);
+        $('modules').innerHTML = p.modules.length ? p.modules.map((m) => `<li><a href="{{ path('wireframe_module') }}">${esc(m)}</a></li>`).join('') : '<li class="pm-discret">Aucun module cette année</li>';
+        $('roles').innerHTML = p.roles.length ? p.roles.map(([x, u]) => `<li><a href="${u}">${esc(x)}</a></li>`).join('') : '<li class="pm-discret">Aucun rôle de contact</li>';
+        $('histo').innerHTML = p.histo.length ? p.histo.map(([d, q, quoi]) => `<li><span class="pe-date">${esc(d)}</span> ${esc(quoi)} <span class="pm-discret">par ${esc(q)}</span></li>`).join('') : '<li class="pm-discret">Aucun droit donné pour l\'instant</li>';
+        const ch = change();
+        $('enregistrer').disabled = !ch || !!ro; $('annuler').disabled = !ch;
+        $('etat').innerHTML = ch ? '<span class="pm-point encours"></span>Modifications non enregistrées' : '<span class="pm-point ok"></span>Enregistré';
+        if (focusSel) document.querySelector(focusSel)?.focus();
+    }
+
+    // ---------- commandes ----------
+    function enregistrer(quandMeme) {
+        const p = personne();
+        // plus ni droit ni module : la personne n'aura plus accès (UC-10)
+        if (!quandMeme && !retenus(cour.lecture).length && !cour.admin && !p.modules.length && (retenus(enr.lecture).length || enr.admin)) { confirmerSansAcces = true; dessiner(); return false; }
+        const desc = [];
+        for (const [cle, titre] of [['lecture', 'Lecture'], ['modif', 'Modification']]) {
+            const av = new Set(decrire(enr[cle])), ap = new Set(decrire(cour[cle], enr[cle]));
+            [...ap].filter((x) => !av.has(x)).forEach((x) => desc.push(`+ ${titre} sur ${x}`));
+            [...av].filter((x) => !ap.has(x)).forEach((x) => desc.push(`− ${titre} sur ${x}`));
+        }
+        if (cour.admin !== enr.admin) desc.push(cour.admin ? '+ Administratrice' : '− Administratrice');
+        p.histo.unshift(['22/12/2026', ACTEURS[acteur].nom, desc.join(' ; ')]);
+        p.lecture = retenus(cour.lecture).map((n) => n.id); p.modif = retenus(cour.modif).map((n) => n.id); p.admin = cour.admin;
+        charger(); dessiner();
+        $('etat').innerHTML = '<span class="pm-point ok"></span>Droits enregistrés';
+        return true;
+    }
+    function changerAnnee(a) { annee = a; $('s-annee').value = a; charger(); dessiner(); }
+    $('enregistrer').addEventListener('click', () => enregistrer());
+    $('admin').addEventListener('change', (e) => { cour.admin = e.target.checked; dessiner(); });
+    $('annuler').addEventListener('click', () => { charger(); dessiner(); });
+    $('cherche').addEventListener('input', (e) => { filtre = e.target.value.trim().toLowerCase(); dessiner(); });
+    $('tout-ouvrir').addEventListener('click', () => { tous.forEach((n) => n.c && ouverts.add(n.id)); dessiner(); });
+    $('tout-fermer').addEventListener('click', () => { ouverts = new Set(['n']); dessiner(); });
+    addEventListener('beforeunload', (e) => { if (change()) e.preventDefault(); });
+    // onglet Financier : atteignable, mais pas encore disponible
+    $('ong-fin').addEventListener('click', () => { $('fin-plus-tard').classList.add('pe-signale'); setTimeout(() => $('fin-plus-tard').classList.remove('pe-signale'), 1200); });
+    $('ong-planif').parentElement.addEventListener('keydown', (e) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault(); const autre = document.activeElement === $('ong-planif') ? $('ong-fin') : $('ong-planif');
+        $('ong-planif').tabIndex = autre === $('ong-planif') ? 0 : -1; $('ong-fin').tabIndex = autre === $('ong-fin') ? 0 : -1; autre.focus();
+    });
+
+    // simulation
+    function basculerSimu(ouvrir) {
+        const p = $('simu'); p.hidden = ouvrir === undefined ? !p.hidden : !ouvrir;
+        $('simu-btn').setAttribute('aria-expanded', !p.hidden);
+        if (!p.hidden) p.querySelector('select')?.focus(); else $('simu-btn').focus();
+    }
+    $('simu-btn').addEventListener('click', () => basculerSimu());
+    $('simu-fermer').addEventListener('click', () => basculerSimu(false));
+    $('simu').addEventListener('keydown', (e) => { if (e.key === 'Escape') basculerSimu(false); });
+    $('s-acteur').addEventListener('change', (e) => { acteur = e.target.value; dessiner(); });
+    $('s-personne').addEventListener('change', (e) => { qui = e.target.value; charger(); dessiner(); });
+    // changer d'année avec des changements non enregistrés : on prévient d'abord
+    $('s-annee').addEventListener('change', (e) => { if (change()) { anneeVoulue = e.target.value; dessiner(); $('alertes').querySelector('button')?.focus(); } else changerAnnee(e.target.value); });
+
+    charger(); dessiner();
+})();
+</script>
+{% endblock %}

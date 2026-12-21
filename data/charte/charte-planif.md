@@ -117,7 +117,7 @@ Notes :
 ## 7. La grille de planification
 
 ### Structure
-- **En-tête à deux niveaux**, figé en haut : enseignant (13 px, 600, tronqué avec infobulle), puis type et durée (« TP 3 h », 13 px, 400). La colonne « sans enseignant » porte l'en-tête court « — », avec infobulle « Sans enseignant (autonomie) ».
+- **En-tête à deux niveaux**, figé en haut : enseignant (13 px, 600, tronqué avec infobulle), puis type et durée (« TP 3 h », 13 px, 400). Les colonnes particulières, en fin de grille et en italique : « ⛔ À pourvoir » (enseignant à trouver, bloque l'export) et « Autonomie » (séances sans enseignant).
 - **Colonne Semaine figée à gauche** : « S45 » en 600, date du lundi en texte-2, note éventuelle sur une seconde ligne (« ⓘ 11/11 férié »).
 - **Ligne de totaux figée en bas.** Les semaines sans cours apparaissent comme une bande hachurée de 18 px qui porte le texte « Vacances — S44 ».
 - **Blocs d'enseignants** séparés par un trait de 2 px (trait-bloc). Les colonnes calculées (séances par groupe, charge en h / 33) sont à droite, sur fond calculé et non focalisables. Elles sont suivies de la colonne de remarques, tronquée.

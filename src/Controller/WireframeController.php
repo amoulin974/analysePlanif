@@ -34,6 +34,18 @@ class WireframeController extends AbstractController
     }
 
     /** Protocole du test d'ergonomie et inventaire des fonctionnalités de l'écran d'un module */
+    #[Route('/wireframes/personne', name: 'wireframe_personne', methods: ['GET'])]
+    public function personne(): Response
+    {
+        return $this->render('wireframe/personne.html.twig');
+    }
+
+    #[Route('/wireframes/acces', name: 'wireframe_acces', methods: ['GET'])]
+    public function acces(): Response
+    {
+        return $this->render('wireframe/acces.html.twig');
+    }
+
     #[Route('/wireframes/test-ergonomie', name: 'wireframe_test', methods: ['GET'])]
     public function test(): Response
     {

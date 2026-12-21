@@ -78,3 +78,9 @@ Question posée : comment affecter les groupes aux enseignants (en v1, l'ordre 
 - La légende de la grille passe dans le panneau d'aide (« Raccourcis clavier et légende », bouton « Raccourcis » ou touche « ? »).
 - La zone « Simuler », propre au wireframe, devient un panneau flottant ouvert par « Simuler… » dans le fil d'Ariane (Échap le ferme).
 - La hauteur de la grille se recalcule quand ce qui est au-dessus change de hauteur (entête ouverte, onglet, panneau Maquette, bandeaux, détail). Sur un petit écran (1366 × 768), avec l'entête ouverte ou le panneau Maquette, la grille garde au moins 240 px et la page défile alors un peu : « Réduire l'entête », « Grille seule » ou la fermeture du détail rendent la place.
+
+## Colonnes « Autonomie » et « À pourvoir » (22/12/2026, demande du responsable)
+
+- « Sans enseignant » devient « Autonomie » (séances sans enseignant, 3.5.3) ; l'en-tête affiche le mot plutôt que « — ».
+- Nouvelle colonne « À pourvoir » (3.5.11) pour un enseignant à trouver : ajoutée depuis la liste des enseignants, une seule, toujours en fin de liste avant « Autonomie » ; en-tête « ⛔ À pourvoir » en italique ; ses séances comptent dans la maquette, sont signalées dans les alertes et bloquent l'export.
+- « Attribuer… » donne d'un coup ses séances à la personne trouvée, qui prend sa place parmi les enseignants.

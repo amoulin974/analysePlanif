@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — pas encore accès — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-personne.css">
+{% endblock %}
+
+{% block body %}
+{# Message à la connexion d'une personne sans accès (UC-10, variante ; 0.1.2) : rien d'autre n'est montré, aucun compte n'est créé. Même message quand un accès a été retiré (décision du 22/12/2026). #}
+<main class="pm">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Pas encore accès <span class="pm-discret">— données fictives. Dans l'outil, la page s'affiche seule, sans menu.</span>
+        <label class="pe-variante">Variante <select id="variante">
+            <option value="connu" selected>personne connue, sans droit ni module</option>
+            <option value="inconnu">identifiant CAS inconnu de la planif</option>
+        </select></label></p>
+    <div class="pe-page-seule">
+        <div class="pe-page-barre">La planif</div>
+        <section class="pe-acces" aria-labelledby="acces-titre">
+            <h1 id="acces-titre">Vous n'avez pas encore accès à la planif</h1>
+            <p id="acces-texte"></p>
+            <div class="pe-contact" id="contact"></div>
+            <div class="pe-acces-actions">
+                <a class="pm-btn pm-principal" href="{{ path('wireframe_acces') }}">Réessayer</a>
+                <a class="pm-btn" href="{{ path('wireframes') }}">Se déconnecter</a>
+                <span class="pm-discret">« Réessayer » suffit si un accès vient de vous être donné ; « Se déconnecter » ferme aussi la session du CAS de l'université.</span>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(() => {
+    const N = '\u00a0', $ = (id) => document.getElementById(id);
+    // responsables de département connus de la planif (noms fictifs)
+    const RESP = [
+        ['Génie industriel et maintenance', 'Sacha Etcheverry', 'responsable.gim@exemple.fr'],
+        ['Gestion des entreprises et des administrations', 'Alex Durand', 'responsable.gea@exemple.fr'],
+        ['Informatique', 'Dominique Leroy', 'responsable.info@exemple.fr'],
+        ['Techniques de commercialisation', 'Morgan Petit', 'responsable.tc@exemple.fr'],
+    ];
+    function dessiner() {
+        const connu = $('variante').value === 'connu';
+        const id = connu ? 'lbernard' : 'jdupont4';
+        $('acces-texte').innerHTML = connu
+            ? `Votre identifiant <code>${id}</code> est reconnu, mais aucun droit ni aucun module ne vous est encore attribué pour 2026-2027.`
+            : `Votre identifiant de l'université <code>${id}</code> n'est pas encore enregistré dans la planif.`;
+        const objet = encodeURIComponent(`Accès à la planif — identifiant ${id}`);
+        $('contact').innerHTML = connu
+            ? `<p><strong>Pour obtenir un accès, adressez-vous à</strong>${N}:</p><p>Dominique Leroy, responsable du département Informatique<br><a href="mailto:responsable.info@exemple.fr?subject=${objet}">Écrire à responsable.info@exemple.fr</a> <span class="pm-discret">(objet déjà rempli avec votre identifiant)</span></p>`
+            : `<p><strong>Pour obtenir un accès, adressez-vous au responsable de votre département</strong>${N}:</p><ul class="pe-contacts">${RESP.map(([dep, nom, mel]) => `<li>${dep}${N}: ${nom}, <a href="mailto:${mel}?subject=${objet}">${mel}</a></li>`).join('')}</ul><p class="pm-discret">L'objet du message est déjà rempli avec votre identifiant.</p>`;
+    }
+    $('variante').addEventListener('change', dessiner);
+    dessiner();
+})();
+</script>
+{% endblock %}
