@@ -5186,16 +5186,16 @@
     {
       "code": "domaine_affectation",
       "libelle": "domaine de l'affectation",
-      "type": "liste",
+      "type": "liste : planification, financier",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire ; liste des domaines à compléter",
-      "regle": "Droits par domaine et par niveau (lecture ou modification) ; une affectation avec seulement la lecture donne un droit de lecture seule (0.3.2).",
+      "contraintes": "obligatoire ; financier : seulement sur une composante, un département ou une formation (l'arbre financier s'arrête à la formation)",
+      "regle": "Décidé le 09/12/2026 : planification (étapes 0 à 6) et financier (étapes 7 à 10), pour chaque année ; dans chaque domaine, lecture et modification (la modification comprend création et suppression, et implique la lecture) ; une affectation avec seulement la lecture donne un droit de lecture seule (0.3.2).",
       "actions": [
         "0.3.1",
         "0.3.2"
       ],
-      "aCompleter": true
+      "aCompleter": false
     }
   ],
   "exigences": [
