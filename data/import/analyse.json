@@ -1996,7 +1996,7 @@
       "nom": "Contrôler les totaux du module",
       "qui": null,
       "v1": "Totaux par enseignant et par type sous la grille, recalculés à la saisie",
-      "v2": "Comparaison avec la maquette dans un autre écran (étape 5). v2 : afficher ici le reste à planifier, calculé par élément pédagogique en additionnant tous ses modules (ex. R4.03 initiaux + R4.03 alternants) Règle (21/12/2026) : les heures étudiant se comptent par élément, tous modules de l'élément confondus ; pour un type de séance aux promotions réunies, elles comptent sur l'élément de la promotion qui porte, indiquée dans le module ; sinon, chaque promotion compte ses heures sur l'élément de sa maquette. L'écran du module montre, sous la barre, un tableau par élément : une ligne par module (lien vers ce module), puis planifié, maquette et reste.",
+      "v2": "Comparaison avec la maquette dans un autre écran (étape 5). v2 : afficher ici le reste à planifier, calculé par élément pédagogique en additionnant tous ses modules (ex. R4.03 initiaux + R4.03 alternants) Règle (21/12/2026) : les heures étudiant se comptent par élément de maquette et code Apogée, tous les modules de ce code confondus (des modules d'un même élément ont normalement le même code Apogée ; les alternants, sous un autre code, ne s'additionnent pas aux initiaux) ; pour un type de séance aux promotions réunies, elles comptent sur l'élément de la promotion qui porte, indiquée dans le module ; sinon, chaque promotion compte ses heures sur l'élément de sa maquette. L'écran du module montre, sous la barre, un tableau par élément : une ligne par module (lien vers ce module), puis planifié, maquette et reste.",
       "tache": "3.6",
       "ordre": 1,
       "colonne": "v1",
@@ -4345,7 +4345,7 @@
       "taille": null,
       "nature": "calculee",
       "contraintes": null,
-      "regle": "Somme des séances × durée ÷ nombre de groupes, sur les semaines communes ; comptée sur l'élément de la promotion qui porte si les promotions sont réunies, sinon sur l'élément de chaque promotion ; additionnée sur tous les modules de l'élément et comparée aux heures de maquette (heures_maquette), avec le reste ou le dépassement (3.6.1).",
+      "regle": "Somme des séances × durée ÷ nombre de groupes, sur les semaines communes ; comptée sur l'élément de la promotion qui porte si les promotions sont réunies, sinon sur l'élément de chaque promotion ; additionnée sur tous les modules du même élément et du même code Apogée et comparée aux heures de maquette (heures_maquette), avec le reste ou le dépassement (3.6.1).",
       "actions": [
         "3.6.1"
       ]
