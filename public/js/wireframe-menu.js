@@ -27,7 +27,7 @@
         {id: 'maquettes', lib: 'Maquettes', url: U.maquettes},
         {id: 'promotions', lib: 'Promotions', url: U.promotions, resp: true},
         {id: 'edt', lib: 'Export EDT', resp: true, sous: [['edt-hp', 'Vers Hyperplanning (fichier CSV)'], ['edt-controles', 'Contrôles à exporter']]},
-        {id: 'services', lib: 'Services', resp: true, compteur: true, sous: [['services-tdb', 'Tableau de bord des services'], ['services-fiches', 'Fiches à revoir'], ['services-realise', 'Services réalisés'], ['services-paiement', 'Mises en paiement']]},
+        {id: 'services', lib: 'Services', resp: true, compteur: true, sous: [['services-tdb', 'Tableau de bord des services'], ['services-enseignants', 'Enseignants'], ['services-fiches', 'Fiches à revoir'], ['services-realise', 'Services réalisés'], ['services-paiement', 'Mises en paiement']]},
         {id: 'bilans', lib: 'Bilans', resp: true, sous: [['bilan-etudiants', 'Charge des étudiants'], ['bilan-enseignants', 'Charge des enseignants'], ['bilan-salles', 'Occupation des salles'], ['bilan-controles', 'Calendrier des contrôles'], ['bilan-maquette', 'Planif et maquette'], ['bilan-budget', 'Budget']]},
         {id: 'admin', lib: 'Administration', resp: true, sous: [['admin-formations', 'Formations'], ['admin-calendrier', 'Calendrier'], ['admin-droits', 'Gérer les droits'], ['admin-referentiels', 'Référentiels'], ['admin-annee', "Changer d'année"]]},
     ];

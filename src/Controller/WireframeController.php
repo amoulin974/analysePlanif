@@ -35,6 +35,13 @@ class WireframeController extends AbstractController
     }
 
     /** Protocole du test d'ergonomie et inventaire des fonctionnalités de l'écran d'un module */
+    /** Services › Enseignants d'une formation (UC-17). */
+    #[Route('/wireframes/enseignants', name: 'wireframe_enseignants', methods: ['GET'])]
+    public function enseignants(): Response
+    {
+        return $this->render('wireframe/enseignants.html.twig');
+    }
+
     /** Remplir une maquette, étape par étape (UC-33, UC-20, UC-3). */
     #[Route('/wireframes/maquette', name: 'wireframe_maquette', methods: ['GET'])]
     public function maquette(): Response

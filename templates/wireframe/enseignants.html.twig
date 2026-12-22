@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — enseignants d'une formation — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-liste-modules.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-enseignants.css">
+{% endblock %}
+
+{% block body %}
+{# Services › Enseignants : les enseignants d'une formation pour une année (UC-17 ; 1.4.1 à 1.4.5), itération 3. Personnes et codes fictifs. #}
+<main class="pm lm en" id="en" data-modules="{{ path('wireframe_liste-modules') }}" data-droits="{{ path('wireframe_personnes') }}">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Enseignants d'une formation <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 23/12 (itération 3).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'services-enseignants'} %}
+    <div class="pm-bandeau annee" id="b-annee" hidden></div>
+    <div class="pm-bandeau info" id="b-ro" hidden></div>
+    <header class="lm-tete">
+        <h1 id="titre" tabindex="-1">Enseignants <span class="lm-annee" id="annee-titre">2026-2027</span></h1>
+        <span class="pm-etat" id="etat"><span class="pm-point ok"></span>Enregistré</span>
+        <span class="en-actions" id="actions"></span>
+    </header>
+    <div class="pm-bandeau info" id="message" role="status" hidden></div>
+    <div id="panneau"></div>
+    <form class="lm-filtres" id="filtres" role="search" aria-label="Filtrer les enseignants" autocomplete="off">
+        <label>Formation <select id="f-form"></select></label>
+        <label class="lm-cherche">Chercher <input type="search" id="f-texte" placeholder="nom ou identifiant"></label>
+        <label>Statut <select id="f-statut"></select></label>
+        <label class="en-case"><input type="checkbox" id="f-inc"> À compléter</label>
+        <span class="pm-ref">1.4.1 à 1.4.5</span>
+    </form>
+    <div class="lm-actifs" id="barre"><span class="pm-discret" id="compte" role="status"></span><span id="note" class="pm-discret"></span></div>
+    <div class="lm-boite" id="boite"></div>
+    <p class="pm-discret en-note">Statut, décharge et rattachement valent pour l'année, dans toutes les formations ; le code Hyperplanning, pour toutes les années. Figurer dans cette liste ne donne aucun droit : on enseigne dans les modules où l'on est choisi. <a href="{{ path('wireframe_personnes') }}">Gérer les droits</a></p>
+
+    <section class="pm-simu" id="simu" aria-labelledby="simu-titre" hidden>
+        <strong id="simu-titre">Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <button type="button" class="pm-btn pm-petit pm-leger pm-simu-fermer" id="simu-fermer" aria-label="Fermer la simulation">×</button>
+        <label>Qui consulte <select id="s-acteur">
+            <option value="dept">Responsable du département (deux formations)</option>
+            <option value="but">Responsable du BUT Informatique</option>
+            <option value="lecture">Lecture seule</option>
+        </select></label>
+        <label>Année de travail <select id="s-annee">
+            <option value="2026-2027">2026-2027 (en cours)</option>
+            <option value="2027-2028">2027-2028 (en préparation, formation vide)</option>
+            <option value="2025-2026">2025-2026 (close)</option>
+        </select></label>
+        <span class="pm-discret">À essayer dans « Ajouter » : « larre » (ancienne), « bernar » puis créer « Lucas Bernar » (nom proche), « roux » (autre formation).</span>
+    </section>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script src="{{ app.request.basePath }}/js/wireframe-enseignants.js"></script>
+{% endblock %}
