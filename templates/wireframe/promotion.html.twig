@@ -11,7 +11,7 @@
 
 {% block body %}
 <main class="pm pp" id="pp">
-    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › <a href="{{ path('wireframe_liste-modules') }}">Modules</a> › Page d'une promotion <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 18/12 : découpages en groupes et identifiants Hyperplanning.</span></p>
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › <a href="{{ path('wireframe_formations', {sel: 's:but:3'}) }}">BUT Informatique, semestre 3</a> › Page d'une promotion <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 18/12 : découpages en groupes et identifiants Hyperplanning.</span></p>
     {% include 'wireframe/_menu.html.twig' with {courant: 'promotions'} %}
 
     <div class="pm-bandeau annee" id="b-ro" hidden></div>

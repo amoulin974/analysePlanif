@@ -4,7 +4,8 @@
 <a class="mp-evitement" href="#contenu">Aller au contenu</a>
 <nav class="mp" id="mp" aria-label="Menu principal" data-courant="{{ courant }}" data-urls="{{ {
     modules: path('wireframe_liste-modules'),
-    promotions: path('wireframe_promotion'),
+    promotions: path('wireframe_formations', {vue: 'promotions'}),
+    'admin-formations': path('wireframe_formations'),
     maquettes: path('wireframe_maquette'),
     'services-enseignants': path('wireframe_enseignants'),
     'admin-droits': path('wireframe_personnes'),
