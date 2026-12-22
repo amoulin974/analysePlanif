@@ -13,14 +13,16 @@
     const COMP = ['Réaliser un développement d\'application', 'Optimiser des applications', 'Administrer des systèmes informatiques communicants complexes', 'Gérer des données de l\'information', 'Conduire un projet', 'Collaborer au sein d\'une équipe informatique'];
     let nid = 1;
     // module : num, nom, section CNU, coefficients dans l'ordre des UE, heures CM TD TP
-    const M = (num, nom, cnu, coef, h, plus) => ({id: nid++, num, nom, code: 'MX' + num.replace(/\W/g, ''), cnu, eval: 'CC intégral', coef: [...coef], h: [...h], x: [0, 0], g: null, ...plus});
+    const M = (num, nom, cnu, coef, h, plus) => ({id: nid++, num, nom, code: 'MX' + num.replace(/\W/g, ''), cnu, eval: 'CC intégral', coef: [...coef], h: [...h], type: 'présentiel', com: '', perso: 0, g: null, ...plus});
     const suivi = (nom, mode, h) => ({id: nid++, nom, mode, h});
+    // heures de projet : une ligne par semestre et par étape, pas forcément devant les étudiants
+    const ENCADR = 'Encadrement pédagogique (projet)';
     function etape(id, nom, parcours, modalite, sems, effectif, comps, g) {
         return {id, nom, parcours, modalite, code: 'MXVET' + id.toUpperCase(), effectif, g: [...g],
-            sem: sems.map((s) => ({s, ue: comps.map((c) => ({nom: `${s}.${c} ${COMP[c - 1]}`, code: `MXUE${s}${c}`, ects: 30 / comps.length})), mod: [], hors: []}))};
+            sem: sems.map((s) => ({s, ue: comps.map((c) => ({nom: `${s}.${c} ${COMP[c - 1]}`, code: `MXUE${s}${c}`, ects: 30 / comps.length})), mod: [], hors: [suivi(ENCADR, 'forfait', 0)]}))};
     }
     // PART : partages entre étapes { s, num, avec: [étapes], types: [0 CM, 1 TD, 2 TP], porte }
-    let E = [], PART = [], SEP = [], votee = false, lecture = false;
+    let E = [], PART = [], SEP = [], lecture = false;
     function donnees(vide) {
         nid = 1; E = []; PART = []; SEP = [];
         if (vide) return;
@@ -36,7 +38,7 @@
             M('S1.01', 'Implémentation d\'un besoin client', '27', [40, 0, 0, 0, 0, 0], [0, 4, 3]), M('S1.02', 'Comparaison d\'approches algorithmiques', '27', [0, 40, 0, 0, 0, 0], [0, 6, 4]),
             M('S1.03', 'Installation d\'un poste pour le développement', '27', [0, 0, 40, 0, 0, 0], [0, 4, 6]), M('S1.04', 'Création d\'une base de données', '27', [0, 0, 0, 40, 0, 0], [0, 3, 3]),
             M('S1.05', 'Recueil de besoins', '27', [0, 0, 0, 0, 40, 0], [2, 4, 0]), M('S1.06', 'Découverte de l\'environnement économique', '06', [0, 0, 0, 0, 0, 40], [0, 0, 4])];
-        b1.sem[0].hors = [suivi('Encadrement pédagogique des projets', 'forfait', 110)];
+        b1.sem[0].hors = [suivi(ENCADR, 'groupe', 40)]; b1.sem[1].hors = [suivi(ENCADR, 'groupe', 40)];
         b1.sem[1].mod = [M('R2.01', 'Développement orienté objets', '27', [60, 40, 0, 0, 0, 0], [12, 18, 27])];
         const s3 = () => [
             M('R3.01', 'Développement web', '27', [20, 10, 10, 20, 0, 0], [5, 3, 24]), M('R3.02', 'Développement efficace', '27', [15, 20, 0, 0, 0, 0], [3, 6, 8]),
@@ -45,8 +47,9 @@
             M('R3.10', 'Management des systèmes d\'information', '06', [0, 0, 0, 0, 40, 20], [4, 16, 10]), M('R3.12', 'Anglais', '11', [0, 0, 15, 0, 0, 30], [0, 16, 6])];
         d2.sem[0].mod = [...s3(), M('S3.D.01', 'Gestion de projet et développement logiciel', '27', [40, 40, 40, 40, 40, 40], [0, 48, 33])];
         a2.sem[0].mod = [...s3(), M('S3.A.01', 'Développement d\'une application', '27', [40, 40, 40, 40, 40, 40], [0, 48, 33])];
+        d2.sem[0].mod[5].type = 'hybride'; d2.sem[0].mod[5].com = '9 h de TD en autonomie, encadrées par l\'enseignant de CM';
         a2.sem[0].mod[4].coef[3] = 25; // total à 95 : à corriger
-        [d2, a2].forEach((e) => { e.sem[0].hors = [suivi('Encadrement pédagogique des projets', 'forfait', 50)]; e.sem[1].hors = [suivi('Suivi de stage', 'etudiant', 3), suivi('Suivi d\'alternants', 'etudiant', 8)]; });
+        [d2, a2].forEach((e) => { e.sem[0].hors = [suivi(ENCADR, 'forfait', 50)]; e.sem[1].hors = [suivi(ENCADR, 'forfait', 25), suivi('Suivi de stage', 'etudiant', 3), suivi('Suivi d\'alternants', 'etudiant', 8)]; });
         ['R3.01', 'R3.02', 'R3.04', 'R3.05', 'R3.07', 'R3.08', 'R3.10'].forEach((n) => { PART.push({s: 3, num: n, avec: ['d2', 'a2'], types: [0], porte: 'd2'}); });
         a3.sem[0].mod = [
             M('R5.A.05', 'Programmation avancée', '27', [30, 20, 0], [4, 0, 24]), M('R5.A.12', 'Modélisations mathématiques', '26', [0, 40, 0], [2, 27, 0]),
@@ -56,9 +59,10 @@
             M('R5.D.04', 'Développement pour progiciels', '27', [35, 0, 0], [6, 14, 14]), M('R5.D.11', 'Intégration et performance des SI', '27', [0, 60, 0], [7, 16, 16]),
             M('R5.A.08 = R5.D.07', 'Qualité de développement', '27', [25, 0, 0], [5, 8, 10]), M('R5.A.14 = R5.D.12', 'Anglais', '11', [0, 0, 30], [2, 20, 9]),
             M('R5.03', 'Politique de communication', '71', [0, 0, 30], [2, 6, 9]), M('S5.D.01', 'Adaptation d\'un système d\'information', '27', [40, 40, 40], [9, 32, 14])];
+        [a3, d3].forEach((e) => { e.sem[0].hors = [suivi(ENCADR, 'forfait', 60)]; });
         ['R5.A.08 = R5.D.07', 'R5.A.14 = R5.D.12', 'R5.03'].forEach((n) => { PART.push({s: 5, num: n, avec: ['a3', 'd3'], types: /D\.07/.test(n) ? [0, 1] : [0], porte: 'a3'}); });
         E = [b1, d2, a2, a3, d3, a3a, d3a];
-        E.forEach((e) => e.sem.forEach((s) => s.mod.forEach((m) => { if (m.num[0] === 'S') m.x = [30, 10]; })));
+        E.forEach((e) => e.sem.forEach((s) => s.mod.forEach((m) => { if (m.num[0] === 'S') m.perso = 10; })));
     }
 
     // ---------- calculs ----------
@@ -91,6 +95,7 @@
             else if (Math.abs(ects - 30) > 0.01) add(s, 'ue', 'bloquant', `les ECTS du semestre font ${nbr(ects)}, pas 30`, 'ects|0');
             s.ue.forEach((u, k) => { if (!u.nom) add(s, 'ue', 'remplir', `libellé de l'UE ${k + 1}`, `un|${k}`); if (!u.code) add(s, 'ue', 'remplir', `code de l'UE ${u.nom.split(' ')[0] || k + 1}`, `uc|${k}`); });
             if (!s.mod.length) { ['modules', 'coef', 'heures'].forEach((p) => add(s, p, 'remplir', 'aucun module')); return; }
+            s.hors.filter((x) => !x.h).forEach((x) => add(s, 'modules', 'remplir', `heures de « ${x.nom || 'suivi sans nom'} »`, `hh|${x.id}`));
             const tot = s.ue.map((_, k) => somme(s, k));
             s.ue.forEach((u, k) => { if (Math.abs(tot[k] - 100) > 0.01) add(s, 'coef', tot[k] ? 'bloquant' : 'remplir', tot[k] ? `UE ${u.nom.split(' ')[0]} : les coefficients font ${nbr(tot[k])}, pas 100` : `UE ${u.nom.split(' ')[0]}`, `c|${s.mod[0].id}|${k}`); });
             s.mod.forEach((m) => {
@@ -177,12 +182,13 @@
     const total = (t, but) => Math.abs(t - but) < 0.01 ? `<span class="mq-ok">✓ ${nbr(t)}</span>` : `<span class="mq-ko">⛔ ${nbr(t)} / ${but}</span>`;
 
     const CNU = {'06': 'Sciences de gestion', '11': 'Études anglophones', '26': 'Mathématiques appliquées', '27': 'Informatique', '71': 'Information et communication'};
-    const pasModules = (e, s) => `<div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Numéro</th><th scope="col">Libellé</th><th scope="col">Code Apogée</th><th scope="col">Section CNU</th><th scope="col">Évaluation</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
+    const pasModules = (e, s) => `<div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Numéro</th><th scope="col">Libellé</th><th scope="col">Code Apogée</th><th scope="col">Section CNU</th><th scope="col">Évaluation</th><th scope="col">Enseignement</th><th scope="col">Commentaire</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
         ${s.mod.map((m) => `<tr><td>${champ(`mn|${m.id}`, m.num, 'mq-num', `Numéro, ${m.nom}`)}</td><td>${champ(`ml|${m.id}`, m.nom, 'mq-l', `Libellé, ${m.num}`)}</td><td>${champ(`mc|${m.id}`, m.code, 'mq-c', `Code Apogée, ${m.num}`)}</td>
         <td><select data-k="cnu|${m.id}" aria-label="Section CNU, ${esc(m.num)}"${ro()}><option value="">à choisir</option>${Object.entries(CNU).map(([k, v]) => `<option value="${k}"${k === m.cnu ? ' selected' : ''}>${k} ${v}</option>`).join('')}</select></td>
-        <td><select data-k="ev|${m.id}" aria-label="Évaluation, ${esc(m.num)}"${ro()}>${['CC intégral', 'Rapport et soutenance', 'Examen terminal'].map((v) => `<option${v === m.eval ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td>${suppr(`mod|${m.id}`, `Retirer ${m.num}`)}</td></tr>`).join('') || '<tr><td colspan="6" class="pm-discret">Aucun module pour ce semestre.</td></tr>'}
+        <td><select data-k="ev|${m.id}" aria-label="Évaluation, ${esc(m.num)}"${ro()}>${['CC intégral', 'Rapport et soutenance', 'Examen terminal'].map((v) => `<option${v === m.eval ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
+        <td><select data-k="ty|${m.id}" aria-label="Type d'enseignement, ${esc(m.num)}"${ro()}>${['présentiel', 'distanciel', 'hybride'].map((v) => `<option${v === m.type ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td>${champ(`co|${m.id}`, m.com, 'mq-com', `Commentaire, ${m.num}`, ` title="${esc(m.com)}"`)}</td><td>${suppr(`mod|${m.id}`, `Retirer ${m.num}`)}</td></tr>`).join('') || '<tr><td colspan="8" class="pm-discret">Aucun module pour ce semestre.</td></tr>'}
         </tbody></table></div>${lecture ? '' : '<button type="button" class="pm-btn" data-a="mod+">+ Ajouter un module</button>'}
-        <h3>Hors UE${N}: encadrement et suivis, sans étudiant</h3><div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Libellé</th><th scope="col">Calcul</th><th scope="col" class="mq-d">Heures</th><th scope="col" class="mq-d">HeTD</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
+        <h3>Hors UE${N}: encadrement pédagogique (heures de projet) et suivis</h3><div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Libellé</th><th scope="col">Calcul</th><th scope="col" class="mq-d">Heures</th><th scope="col" class="mq-d">HeTD</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
         ${s.hors.map((x) => `<tr><td>${champ(`hl|${x.id}`, x.nom, 'mq-l', 'Libellé')}</td><td><select data-k="hm|${x.id}" aria-label="Calcul, ${esc(x.nom)}"${ro()}>${[['forfait', 'forfait'], ['groupe', 'par groupe'], ['etudiant', 'par étudiant']].map(([k, v]) => `<option value="${k}"${k === x.mode ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td class="mq-d">${num(`hh|${x.id}`, x.h, `Heures, ${x.nom}`)}</td><td class="mq-d">${nbr(hetdHors(e, x))}${x.mode === 'etudiant' ? ` <span class="pm-discret">× ${e.effectif} étudiants</span>` : ''}</td><td>${suppr(`hors|${x.id}`, `Retirer ${x.nom}`)}</td></tr>`).join('') || '<tr><td colspan="5" class="pm-discret">Aucun.</td></tr>'}
         </tbody></table></div>${lecture ? '' : '<button type="button" class="pm-btn" data-a="hors+">+ Ajouter un suivi</button>'}`;
 
@@ -201,12 +207,12 @@
             const autres = p && p.avec.filter((x) => x !== e.id).map((x) => court(parId(x))).join(', '), types = p && p.types.map((i) => TYPES[i]).join(' et ');
             const lib = !p ? 'propre à cette étape' : p.porte === e.id ? `${types} porté${p.types.length > 1 ? 's' : ''} ici, aussi pour ${autres}` : `${types} porté${p.types.length > 1 ? 's' : ''} par ${court(parId(p.porte))}`;
             const sel = voisines(e, s, m).length && !lecture ? `<button type="button" class="pm-lien" data-part="${m.id}" aria-expanded="${ouvert === m.id}" aria-label="${esc(`Partage, ${m.num} : ${lib}`)}" data-k="p|${m.id}">${esc(lib)}</button>` : `<span class="pm-discret">${esc(lib)}</span>`;
-            return `<tr><th scope="row"><span class="mq-code">${esc(m.num)}</span> ${esc(m.nom)}</th>${cases}${['de projet', 'de travail personnel'].map((l, i) => `<td class="mq-d mq-type">${num(`x|${m.id}|${i}`, m.x[i], `Heures ${l}, ${m.num}`)}</td>`).join('')}<td class="mq-type">${sel}</td><td class="mq-d">${nbr(hetd(e, s, m))}${compteDans(e, s, m)}</td></tr>${ouvert === m.id ? `<tr><td colspan="11">${formModule(e, s, m)}</td></tr>` : ''}`;
+            return `<tr><th scope="row"><span class="mq-code">${esc(m.num)}</span> ${esc(m.nom)}</th>${cases}<td class="mq-d mq-type">${num(`x|${m.id}`, m.perso, `Heures de travail personnel, ${m.num}`)}</td><td class="mq-type">${sel}</td><td class="mq-d">${nbr(hetd(e, s, m))}${compteDans(e, s, m)}</td></tr>${ouvert === m.id ? `<tr><td colspan="10">${formModule(e, s, m)}</td></tr>` : ''}`;
         }).join('');
         return `<div class="mq-groupes"><strong>Groupes de l'étape</strong> ${TYPES.map((t, i) => `<label>${t} ${num(`eg|${i}`, e.g[i], `Groupes de ${t} de l'étape`)}</label>`).join('')}
             ${soeurs(e).length && !lecture ? '<button type="button" class="pm-btn" data-a="partager">Partager d\'après les numéros…</button>' : ''}</div>${ouvert === 'partager' ? formPartage(e, s) : ''}
-            <div class="mq-defile mq-fige"><table class="mq-table mq-heures"><thead><tr><th scope="col" rowspan="2">Module</th>${TYPES.map((t) => `<th scope="colgroup" colspan="2">${t}</th>`).join('')}<th scope="colgroup" colspan="2">Sans enseignant</th><th scope="col" rowspan="2">Partage entre étapes</th><th scope="col" rowspan="2" class="mq-d">HeTD</th></tr><tr>${TYPES.map(() => '<th scope="col" class="mq-d">heures</th><th scope="col" class="mq-d">groupes</th>').join('')}<th scope="col" class="mq-d">projet</th><th scope="col" class="mq-d">travail perso.</th></tr></thead><tbody>${lignes}</tbody>
-            <tfoot><tr><th scope="row" colspan="10">Total du semestre, hors UE compris</th><td class="mq-d"><strong>${nbr(s.mod.reduce((t, m) => t + hetd(e, s, m), 0) + s.hors.reduce((t, x) => t + hetdHors(e, x), 0))}</strong></td></tr></tfoot></table></div>`;
+            <div class="mq-defile mq-fige"><table class="mq-table mq-heures"><thead><tr><th scope="col" rowspan="2">Module</th>${TYPES.map((t) => `<th scope="colgroup" colspan="2">${t}</th>`).join('')}<th scope="col" rowspan="2" class="mq-d mq-type" title="Pour mémoire : ne figure pas dans le fichier de l\'université">Travail<br>personnel</th><th scope="col" rowspan="2">Partage entre étapes</th><th scope="col" rowspan="2" class="mq-d">HeTD</th></tr><tr>${TYPES.map(() => '<th scope="col" class="mq-d">heures</th><th scope="col" class="mq-d">groupes</th>').join('')}</tr></thead><tbody>${lignes}</tbody>
+            <tfoot><tr><th scope="row" colspan="9">Total du semestre, hors UE compris</th><td class="mq-d"><strong>${nbr(s.mod.reduce((t, m) => t + hetd(e, s, m), 0) + s.hors.reduce((t, x) => t + hetdHors(e, x), 0))}</strong></td></tr></tfoot></table></div>`;
     }
     const compteDans = (e, s, m) => { const p = part(e, s, m); return p && p.porte !== e.id && !hetd(e, s, m) ? `<span class="mq-ailleurs">compté dans ${esc(court(parId(p.porte)))}</span>` : ''; };
     // types communs, étapes qui suivent, étape qui porte
@@ -243,8 +249,7 @@
         const lignes = (e) => e.sem.map((s) => PAS.filter(([k]) => s.mod.length || ['ue', 'modules'].includes(k)).map(([k, l]) => ligne(e, s, k, l)).join('')).join('');
         return `<section class="mq-carte"><div class="mq-tete"><h2>Vérifier et générer</h2><span class="pm-discret">Le fichier a un onglet par étape${N}; chaque module y est répété dans les UE où il compte, avec ses heures une seule fois.</span></div>
             <div class="mq-gen"><button type="button" class="pm-btn pm-principal" data-a="generer"${pret ? '' : ' disabled aria-describedby="gen-raison"'}>Générer le fichier Excel de l'université</button>
-            <span id="gen-raison">${pret ? pastille({c: 'succes', i: '✓', t: 'prêt'}) : `${b.map(([n, k]) => pastille({c: NIV[n][2], i: NIV[n][1], t: `${k} ${NIV[n][0]}`})).join(' ')} avant le fichier définitif.`}</span>${pret ? '' : '<button type="button" class="pm-btn" data-a="generer">Générer un brouillon quand même</button>'}
-            ${votee || lecture ? '' : ouvert === 'voter' ? `<span class="mq-confirme mq-fin" role="group" aria-label="Passer à votée">Les modifications suivantes seront tracées. <button type="button" class="pm-btn pm-petit pm-principal" data-a="votee">Confirmer</button><button type="button" class="pm-btn pm-petit" data-a="annuler">Annuler</button></span>` : `<button type="button" class="pm-btn mq-fin" data-a="voter">Passer à «${N}votée${N}»…</button>`}</div>
+            <span id="gen-raison">${pret ? pastille({c: 'succes', i: '✓', t: 'prêt'}) : `${b.map(([n, k]) => pastille({c: NIV[n][2], i: NIV[n][1], t: `${k} ${NIV[n][0]}`})).join(' ')} avant le fichier définitif.`}</span>${pret ? '' : '<button type="button" class="pm-btn" data-a="generer">Générer un brouillon quand même</button>'}</div>
             <p class="mq-info" id="gen-ok" role="status"></p><ul class="mq-verif">${[...E.filter((e) => !fini(e)), ...E.filter(fini)].map((e) => `<li><h3>${esc(nomE(e))} ${fini(e) ? pastille({c: 'succes', i: '✓', t: 'complet'}) : ''}</h3>${fini(e) ? '' : `<ul class="mq-alertes">${lignes(e)}</ul>`}</li>`).join('')}</ul></section>`;
     }
 
@@ -274,8 +279,7 @@
         const lienM = '<button type="button" class="pm-lien" data-a="etapes">BUT Informatique 2027</button>';
         $('fil').innerHTML = `<span>Maquettes</span> <span aria-hidden="true">›</span> ${vue === 'etapes' ? '<span aria-current="page">BUT Informatique 2027</span>' : `${lienM} <span aria-hidden="true">›</span> <span aria-current="page">${vue === 'etape' ? esc(nomE(e)) : vue === 'import' ? 'Importer' : 'Vérifier et générer'}</span>`}`;
         $('titre').innerHTML = vue === 'etape' ? esc(nomE(e)) : 'Maquette BUT Informatique 2027';
-        $('etat-maq').textContent = votee ? 'votée' : 'en projet';
-        $('b-ro').hidden = !(lecture || votee); $('b-ro').textContent = lecture ? `ⓘ Lecture seule${N}: vous n'avez pas la modification sur cette formation.` : `ⓘ Maquette votée${N}: chaque modification est tracée.`;
+        $('b-ro').hidden = !lecture; $('b-ro').textContent = `ⓘ Lecture seule${N}: vous n'avez pas la modification sur cette formation.`;
         $('actions').innerHTML = `${vue === 'etapes' && E.length && !lecture ? '<button type="button" class="pm-btn" data-a="import">Importer…</button>' : ''}${vue !== 'verifier' && E.length ? '<button type="button" class="pm-btn" data-a="verifier">Vérifier et générer</button>' : ''}`;
         $('presents').hidden = !E.length; $('msg').textContent = '';
         $('defaire').hidden = !defait; if (defait) $('defaire').innerHTML = `${esp(defait.t)} <button type="button" class="pm-btn pm-petit" data-a="defaire">Annuler</button>`;
@@ -291,8 +295,8 @@
         if ((entier || ['ects', 'c', 'h', 'x', 'hh'].includes(t)) && !(entier ? /^\d*$/ : /^(\d+([.,]\d+)?)?$/).test(v.trim())) { setTimeout(() => { dessiner(); $('msg').textContent = `«${N}${v}${N}» refusé${N}: il faut un nombre${entier ? ' entier' : ''}. Valeur précédente gardée.`; }, 0); return; }
         defait = null;
         const f = {
-            x: () => { m.x[b] = lire(v); }, eff: () => { parId(a).effectif = lire(v); }, eg: () => { e.g[a] = lire(v); }, un: () => { s.ue[a].nom = v; }, uc: () => { s.ue[a].code = v; }, ects: () => { s.ue[a].ects = lire(v); },
-            mn: () => { const p = part(e, s, m); if (p) { p.avec.forEach((x) => { if (x !== e.id) jumeau(parId(x), s, m).num = v; }); p.num = v; } m.num = v; }, ml: () => { m.nom = v; }, mc: () => { m.code = v; }, cnu: () => { m.cnu = v; }, ev: () => { m.eval = v; }, c: () => { m.coef[b] = lire(v); }, h: () => { m.h[b] = lire(v); },
+            x: () => { m.perso = lire(v); }, eff: () => { parId(a).effectif = lire(v); }, eg: () => { e.g[a] = lire(v); }, un: () => { s.ue[a].nom = v; }, uc: () => { s.ue[a].code = v; }, ects: () => { s.ue[a].ects = lire(v); },
+            mn: () => { const p = part(e, s, m); if (p) { p.avec.forEach((x) => { if (x !== e.id) jumeau(parId(x), s, m).num = v; }); p.num = v; } m.num = v; }, ml: () => { m.nom = v; }, mc: () => { m.code = v; }, cnu: () => { m.cnu = v; }, ev: () => { m.eval = v; }, ty: () => { m.type = v; }, co: () => { m.com = v; }, c: () => { m.coef[b] = lire(v); }, h: () => { m.h[b] = lire(v); },
             g: () => { m.g = m.g || [null, null, null]; m.g[b] = v.trim() === '' ? null : lire(v); }, hl: () => { h.nom = v; }, hm: () => { h.mode = v; }, hh: () => { h.h = lire(v); },
         }[t];
         f?.();
@@ -308,7 +312,6 @@
         garder: () => { const k = retrait.k; retrait = null; dessiner(); document.querySelector(`[data-x="${k}"]`)?.focus(); },
         defaire: () => { ({E, PART, SEP} = defait.avant); defait = null; dessiner(); $('titre').focus(); $('annonce').textContent = 'Retrait annulé'; },
         seul: () => { const e = etapeC(), s = semC(), id = ouvert, m = s.mod.find((x) => x.id === id); SEP.push([e.nom, e.modalite, s.s, m.num].join('|')); ouvert = null; dessiner(); document.querySelector(`[data-part="${id}"]`).focus(); },
-        voter: () => { ouvert = 'voter'; dessiner(); document.querySelector('.mq-confirme [data-a="annuler"]').focus(); }, votee: () => { votee = true; ouvert = null; $('s-etat').value = 'votee'; dessiner(); $('titre').focus(); },
         'ue+': () => { const s = semC(); s.ue.push({nom: '', code: '', ects: 0}); s.mod.forEach((m) => m.coef.push(0)); dessiner(); document.querySelector(`[data-k="un|${s.ue.length - 1}"]`).focus(); },
         'mod+': () => { const s = semC(), m = M(`R${s.s}.`, '', '', s.ue.map(() => 0), [0, 0, 0], {code: ''}); s.mod.push(m); dessiner(); document.querySelector(`[data-k="mn|${m.id}"]`).focus(); },
         'hors+': () => { const x = suivi('', 'forfait', 0); semC().hors.push(x); dessiner(); document.querySelector(`[data-k="hl|${x.id}"]`).focus(); },
@@ -316,7 +319,7 @@
         generer: () => { $('gen-ok').textContent = `Le fichier serait téléchargé ici${N}: un onglet par étape, au format demandé par l'université.`; },
     };
     // après l'import, toutes les étapes ont leurs modules (exemple)
-    function remplir() { E.forEach((e) => e.sem.forEach((s) => { if (!s.mod.length) s.mod = [M(`R${s.s}.01`, 'Module importé', '27', s.ue.map(() => 60), [4, 10, 10]), M(`S${s.s}.01`, 'SAÉ importée', '27', s.ue.map(() => 40), [0, 6, 10])]; })); E[0].sem[1].mod = [M('R2.01', 'Développement orienté objets', '27', E[0].sem[1].ue.map(() => 60), [12, 18, 27]), M('S2.01', 'Développement d\'une application', '27', E[0].sem[1].ue.map(() => 40), [0, 6, 8])]; }
+    function remplir() { E.forEach((e) => e.sem.forEach((s) => s.hors.forEach((x) => { x.h = x.h || 15; }))); E.forEach((e) => e.sem.forEach((s) => { if (!s.mod.length) s.mod = [M(`R${s.s}.01`, 'Module importé', '27', s.ue.map(() => 60), [4, 10, 10]), M(`S${s.s}.01`, 'SAÉ importée', '27', s.ue.map(() => 40), [0, 6, 10])]; })); E[0].sem[1].mod = [M('R2.01', 'Développement orienté objets', '27', E[0].sem[1].ue.map(() => 60), [12, 18, 27]), M('S2.01', 'Développement d\'une application', '27', E[0].sem[1].ue.map(() => 40), [0, 6, 8])]; }
 
     $('contenu').addEventListener('focusin', (ev) => { if (ev.target.matches('table input')) ev.target.select(); });
     document.addEventListener('click', (ev) => {
@@ -385,6 +388,6 @@
     $('simu-btn').addEventListener('click', () => { simu($('simu').hidden); if (!$('simu').hidden) $('s-depart').focus(); });
     $('simu-fermer').addEventListener('click', () => { simu(false); $('simu-btn').focus(); });
     $('s-depart').addEventListener('change', (e) => { defait = null; ouvert = null; donnees(e.target.value === 'vide'); vue = 'etapes'; eid = null; dessiner(); });
-    $('s-etat').addEventListener('change', (e) => { votee = e.target.value === 'votee'; lecture = e.target.value === 'lecture'; dessiner(); });
+    $('s-etat').addEventListener('change', (e) => { lecture = e.target.value === 'lecture'; dessiner(); });
     donnees(false); dessiner();
 })();

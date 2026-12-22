@@ -14,7 +14,7 @@
    Les étapes (VET) d'abord, puis chaque étape du début à la fin : UE, modules, coefficients, heures ; enfin vérifier et générer le fichier de l'université.
    Codes, effectifs et heures fictifs. #}
 <main class="pm mq" id="mq">
-    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Remplir une maquette <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 22/12 (itération 3).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Remplir une maquette <span class="pm-discret">— données fictives, rien n'est enregistré. Version 3 du 23/12 (itération 3).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
     {% include 'wireframe/_menu.html.twig' with {courant: 'maquettes'} %}
     <div class="pm-bandeau info" id="b-ro" hidden></div>
 
@@ -22,7 +22,7 @@
         <nav class="pm-fil-app" id="fil" aria-label="Fil d'Ariane"></nav>
         <div class="pm-barre-l1">
             <h1 id="titre" tabindex="-1"></h1>
-            <span class="pm-badge" id="etat-maq">en projet</span>
+            <span class="pm-badge" title="Chaque modification est tracée">votée</span>
             <span class="pm-etat" id="etat"><span class="pm-point ok"></span>Enregistré</span>
             <span class="pm-avatars" id="presents"><span class="pm-avatar" style="background: var(--pl-presence-2)" title="Camille Martin remplit BUT 2 parcours D">CM<span class="pm-sr"> : Camille Martin remplit BUT 2 parcours D</span></span></span>
             <span class="mq-err" id="msg" role="alert"></span>
@@ -41,7 +41,6 @@
             <option value="vide">maquette vide</option>
         </select></label>
         <label>État <select id="s-etat">
-            <option value="projet">en projet</option>
             <option value="votee">votée (modifications tracées)</option>
             <option value="lecture">lecture seule (sans droit de modification)</option>
         </select></label>

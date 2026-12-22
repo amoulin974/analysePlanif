@@ -11,6 +11,9 @@ Fichiers : `templates/wireframe/maquette.html.twig`, `public/js/wireframe-maque
 - Plusieurs personnes remplissent la maquette en même temps.
 - Pour un module mutualisé, on indique les types de cours communs (CM, TD, TP, un ou plusieurs) et l'étape qui porte. Les autres types restent à chaque étape.
 - D'après le numéro, un module est commun aux parcours s'il a deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun (« R5.03 »).
+- Les heures de projet vont sur la ligne « Encadrement pédagogique », présente dans chaque semestre de chaque étape, hors UE ; elles ne sont pas forcément devant les étudiants. Pas d'heures de projet par module.
+- Pour chaque module : le type d'enseignement (présentiel par défaut, distanciel, hybride) et un commentaire facultatif, repris dans le fichier (23/12/2026).
+- Pour l'instant, toute maquette est considérée comme votée ; ses modifications sont tracées (23/12/2026).
 - Initiaux et alternants sont dans la même étape ou dans des étapes différentes, selon les années : le partage est possible entre toutes les étapes d'une même année.
 
 ## Ergonomie (relectures ergonome et webdesigner, recommandations acceptées le 22/12/2026)
@@ -30,5 +33,5 @@ Fichiers : `templates/wireframe/maquette.html.twig`, `public/js/wireframe-maque
 
 - Import : détail avant et après, correction par soi-même, annulation de l'import.
 - Saisie à plusieurs (présence sur l'étape et la case, conflit) et collage depuis Excel.
-- Une maquette incomplète peut-elle passer à « votée » ? Le wireframe le permet ; la règle n'est pas décidée.
-- Colonne du fichier de l'université où vont les heures de projet et de travail personnel : à vérifier.
+- L'état « en projet » et le passage à « votée ».
+- Le travail personnel ne figure pas dans le fichier de l'université : gardé dans la planif seulement.

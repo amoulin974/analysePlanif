@@ -101,3 +101,5 @@
 .mq-alertes[hidden] { display: none; }
 .mq-fort { text-align: left; white-space: nowrap; }
 .mq-act { flex-wrap: nowrap; } .mq-act .pm-btn { white-space: nowrap; }
+.mq-com { width: 100%; min-width: 150px; }
+.mq-table td > select { max-width: 150px; }

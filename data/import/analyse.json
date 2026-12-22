@@ -1314,7 +1314,7 @@
       "nom": "Modifier les caractéristiques d'une maquette",
       "qui": null,
       "v1": null,
-      "v2": "v2 : en projet, librement modifiable ; votée, modifications tracées. Passer à « votée » suffit : aucune date de vote n'est demandée (décidé le 04/12/2026).",
+      "v2": "v2 : en projet, librement modifiable ; votée, modifications tracées. Passer à « votée » suffit : aucune date de vote n'est demandée (décidé le 04/12/2026). Pour l'instant (décidé le 23/12/2026), toute maquette est considérée comme votée : l'état « en projet » n'est pas proposé et chaque modification est tracée.",
       "tache": "2.1",
       "colonne": "v2-minimum",
       "pictos": [
@@ -1356,7 +1356,7 @@
       "nom": "Générer le document de maquette demandé par l'université",
       "qui": null,
       "v1": null,
-      "v2": "v2 (demandé par le responsable le 22/12/2026) : la maquette se remplit dans la planif : on liste d'abord ses étapes (VET), puis on remplit chaque étape l'une après l'autre : UE, modules, coefficients de chaque module dans chaque UE, volumes horaires avec la mutualisation et le portage. L'outil en tire le fichier Excel demandé par l'université, rempli : un onglet par étape (VET), un module répété dans chaque UE où il compte, ses heures sur une seule ligne. Contrôles avant de générer : total des coefficients de chaque UE égal à 100, ECTS égaux à 30 par semestre, heures sans nombre de groupes, semestre ou section CNU absents, enseignement mutualisé porté deux fois ou jamais. À maquetter. Règle (22/12/2026) : l'outil propose la mutualisation entre parcours d'après le numéro du module : deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun (« R5.03 »), il est mutualisé ; un seul (« R5.A.05 »), il est propre au parcours. L'utilisateur peut corriger, et choisit les types d'heures communs (2.2.1). Dans le fichier, l'étape qui ne porte pas reçoit 0 groupe pour les types communs et le commentaire « CM porté par… » ; « Enseign. porté » reste à « oui » tant qu'elle garde un type à elle, sinon ses heures ne sont pas comptées.",
+      "v2": "v2 (demandé par le responsable le 22/12/2026) : la maquette se remplit dans la planif : on liste d'abord ses étapes (VET), puis on remplit chaque étape l'une après l'autre : UE, modules, coefficients de chaque module dans chaque UE, volumes horaires avec la mutualisation et le portage. L'outil en tire le fichier Excel demandé par l'université, rempli : un onglet par étape (VET), un module répété dans chaque UE où il compte, ses heures sur une seule ligne. Contrôles avant de générer : total des coefficients de chaque UE égal à 100, ECTS égaux à 30 par semestre, heures sans nombre de groupes, semestre ou section CNU absents, enseignement mutualisé porté deux fois ou jamais. Règle (22/12/2026) : l'outil propose la mutualisation entre parcours d'après le numéro du module : deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun (« R5.03 »), il est mutualisé ; un seul (« R5.A.05 »), il est propre au parcours. L'utilisateur peut corriger, et choisit les types d'heures communs (2.2.1). Dans le fichier, l'étape qui ne porte pas reçoit 0 groupe pour les types communs et le commentaire « CM porté par… » ; « Enseign. porté » reste à « oui » tant qu'elle garde un type à elle, sinon ses heures ne sont pas comptées. Le type d'enseignement et le commentaire de chaque module sont repris dans le fichier.",
       "tache": "2.1",
       "colonne": "v2-minimum",
       "pictos": [
@@ -1483,7 +1483,7 @@
       "nom": "Saisir les heures par type d'enseignement",
       "qui": null,
       "v1": "Écran « Saisie Maquette » : heures de cours, TD, TP, contrôle par code ; toute la page est réécrite à l'enregistrement",
-      "v2": "v2 : heures étudiant par type, pour une maquette ; co-édition (voir T1) Décidé le 22/12/2026 : heures à saisir pour chaque élément : CM, TD, TP, projet des étudiants, travail personnel ou autonomie, et suivi pédagogique sans étudiant. Le mode de calcul du suivi se choisit sur chaque élément (forfait, par groupe ou par étudiant). Plusieurs personnes remplissent la maquette en même temps (T1). Les heures se saisissent une seule fois par module et par étape, avec le nombre de groupes de chaque type ; les heures de contrôle ne figurent pas dans le fichier de l'université. Encadrement pédagogique, suivi de stage et suivi d'alternants sont des éléments hors UE. Règle (22/12/2026) : pour un module mutualisé, on indique les types d'heures communs (CM, TD, TP, un ou plusieurs), les étapes qui le suivent et celle qui porte. Les types communs se comptent chez la seule étape qui porte ; les autres types restent à chaque étape, avec ses propres groupes. Le CM est coché par défaut : c'est le cas le plus fréquent dans le fichier 2026-2027 (« CM porté par… », parfois « CM/TD porté par… »).",
+      "v2": "v2 : heures étudiant par type, pour une maquette ; co-édition (voir T1) Décidé le 22/12/2026 : heures à saisir pour chaque élément : CM, TD, TP, travail personnel ou autonomie, et suivis hors UE. Le mode de calcul du suivi se choisit sur chaque élément (forfait, par groupe ou par étudiant). Plusieurs personnes remplissent la maquette en même temps (T1). Les heures se saisissent une seule fois par module et par étape, avec le nombre de groupes de chaque type ; les heures de contrôle ne figurent pas dans le fichier de l'université. Encadrement pédagogique, suivi de stage et suivi d'alternants sont des éléments hors UE. Règle (22/12/2026) : pour un module mutualisé, on indique les types d'heures communs (CM, TD, TP, un ou plusieurs), les étapes qui le suivent et celle qui porte. Les types communs se comptent chez la seule étape qui porte ; les autres types restent à chaque étape, avec ses propres groupes. Le CM est coché par défaut : c'est le cas le plus fréquent dans le fichier 2026-2027 (« CM porté par… », parfois « CM/TD porté par… »). Les heures de projet se saisissent sur une ligne « Encadrement pédagogique », hors UE, une par semestre et par étape : ce sont des heures d'enseignant, pas forcément devant les étudiants (précisé par le responsable le 22/12/2026).",
       "tache": "2.2",
       "ordre": 1,
       "colonne": "v1",
@@ -4000,7 +4000,7 @@
       "declencheur": "une formation entre dans l'outil ; une nouvelle version du programme est votée ; une réforme se prépare.",
       "preconditions": "la formation existe (UC-13).",
       "scenario": "1. L'acteur ouvre la liste des maquettes de la formation : nom, version, état, première année d'application et promotions qui la suivent.\n2. Il crée une maquette (2.1.8), à vide ou par copie d'une maquette existante de la formation : nom, numéro de version, première année d'application (indicative), lien vers le document voté ; la maquette est créée en projet.\n3. Si la maquette est copiée, chaque élément copié garde un lien « copié de » vers son élément d'origine.\n4. Il la remplit étape par étape (UC-20) : UE de chaque semestre, modules, coefficients des modules dans les UE, puis heures, groupes, mutualisation et portage ; ou par import (UC-3). L'outil signale au fur et à mesure ce qui manque.\n5. Après le vote en CSVU, il passe la maquette à l'état « votée » (2.1.9) ; les modifications suivantes sont tracées.\n6. Il rattache les promotions concernées à la maquette (UC-15, 1.2.1).\n7. Il génère, à partir de la maquette remplie, le fichier Excel demandé par l'université (2.1.11).",
-      "variantes": "- supprimer une maquette (2.1.10) : impossible si un module est rattaché à l'un de ses éléments ou si une promotion la suit ; l'outil liste ce qui la rattache ;\n- nom déjà utilisé dans la formation : refus ;\n- pendant une réforme, deux maquettes coexistent ; chaque promotion dit laquelle elle suit.",
+      "variantes": "- supprimer une maquette (2.1.10) : impossible si un module est rattaché à l'un de ses éléments ou si une promotion la suit ; l'outil liste ce qui la rattache ;\n- nom déjà utilisé dans la formation : refus ;\n- pendant une réforme, deux maquettes coexistent ; chaque promotion dit laquelle elle suit ;\n- pour l'instant (23/12/2026), toute maquette est considérée comme votée : l'étape 5 est sautée et toutes les modifications sont tracées.",
       "resultat": "la formation dispose de ses maquettes, chacune avec ses caractéristiques et son état."
     },
     {
@@ -5941,6 +5941,32 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "contrôle continu intégral par défaut",
+      "regle": null,
+      "actions": [
+        "2.1.3",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "type_enseignement_module",
+      "libelle": "type d'enseignement d'un module dans une étape",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "présentiel (par défaut), distanciel ou hybride",
+      "regle": null,
+      "actions": [
+        "2.1.3",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "commentaire_module_maquette",
+      "libelle": "commentaire d'un module pour le fichier de l'université",
+      "type": "texte",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
       "regle": null,
       "actions": [
         "2.1.3",
