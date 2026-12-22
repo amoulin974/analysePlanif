@@ -51,3 +51,7 @@
 .fo .lm-table .fo-bas { white-space: normal; line-height: 1.25; max-width: 260px; }
 .fo .fo-detail .lm-table .fo-manque { min-width: 0; white-space: nowrap; }
 .fo .fo-detail .lm-table .fo-hp { width: 84px; }
+.fo-sm { display: flex; flex-wrap: wrap; align-items: end; gap: var(--pl-espace-2) var(--pl-espace-4); margin: var(--pl-espace-3) 0 0; padding: 0; border: 0; } .fo-sm legend { padding: 0; margin-bottom: var(--pl-espace-1); font-weight: var(--pl-police-graisse-moyenne); }
+.fo-sm label { display: grid; gap: 2px; } .fo-sm select, .fo .en-detail select { font: inherit; min-height: var(--pl-champ-hauteur); padding: 0 4px; color: var(--pl-texte); background: var(--pl-surface); border: 1px solid var(--pl-trait-bloc); border-radius: var(--pl-rayon-s); } .fo-sm select:focus-visible { outline: none; box-shadow: var(--pl-focus-anneau); } .fo-sm select:disabled { background: var(--pl-fond-lecture-seule); color: var(--pl-texte-lecture-seule); }
+.fo-sm select.en-manque { border-color: var(--pl-attention); background: var(--pl-attention-fond); }
+.fo-doute { margin-top: var(--pl-espace-2); padding: var(--pl-espace-2) var(--pl-espace-3); background: var(--pl-attention-fond); border: 1px solid var(--pl-attention); border-radius: var(--pl-rayon-s); }

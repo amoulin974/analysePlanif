@@ -10,7 +10,9 @@ Fichiers : `templates/wireframe/formations.html.twig`, `public/js/wireframe-for
 - Les semestres ont leur place : dans l'arbre, dans le tableau des promotions et dans la création.
 - Une seule promotion par semestre et par étape, même si l'étape réunit initiaux et alternants.
 - Les promotions se créent depuis la maquette, avec leurs groupes.
-- La maquette suivie est proposée d'après sa première année d'application, et se change ligne par ligne.
+- La maquette ne s'applique jamais automatiquement : on la choisit pour chaque semestre de la formation et pour l'année. Les promotions en héritent ; une exception se règle dans leur menu « … ». Un semestre sans maquette est signalé et ne propose aucune promotion.
+- Les deux semestres d'une même année d'études se choisissent séparément, sans alerte : pas de notion d'année d'études dans l'outil, le risque est limité.
+- En début d'année, « Reprendre les choix » de l'année précédente, sur demande.
 - L'entrée « Promotions » du menu montre toutes les promotions de l'année.
 
 ## Décisions à garder
