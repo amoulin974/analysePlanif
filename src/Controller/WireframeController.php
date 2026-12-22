@@ -35,6 +35,20 @@ class WireframeController extends AbstractController
     }
 
     /** Protocole du test d'ergonomie et inventaire des fonctionnalités de l'écran d'un module */
+    /** Remplir une maquette, étape par étape (UC-33, UC-20, UC-3). */
+    #[Route('/wireframes/maquette', name: 'wireframe_maquette', methods: ['GET'])]
+    public function maquette(): Response
+    {
+        return $this->render('wireframe/maquette.html.twig');
+    }
+
+    /** Administration › Gérer les droits : liste des personnes (UC-1, étape 1). */
+    #[Route('/wireframes/personnes', name: 'wireframe_personnes', methods: ['GET'])]
+    public function personnes(): Response
+    {
+        return $this->render('wireframe/personnes.html.twig');
+    }
+
     #[Route('/wireframes/personne', name: 'wireframe_personne', methods: ['GET'])]
     public function personne(): Response
     {

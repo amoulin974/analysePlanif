@@ -5,6 +5,8 @@
 <nav class="mp" id="mp" aria-label="Menu principal" data-courant="{{ courant }}" data-urls="{{ {
     modules: path('wireframe_liste-modules'),
     promotions: path('wireframe_promotion'),
+    maquettes: path('wireframe_maquette'),
+    'admin-droits': path('wireframe_personnes'),
     page: path('wireframe_menu'),
 }|json_encode|e('html_attr') }}"></nav>
 <script src="{{ app.request.basePath }}/js/wireframe-menu.js"></script>

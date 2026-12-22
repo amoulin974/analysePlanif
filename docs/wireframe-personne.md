@@ -23,9 +23,9 @@
 - Accès retiré : pas de variante, le même message « Vous n'avez pas encore accès ».
 - On arrive sur la fiche par Administration › « Gérer les droits » (liste des personnes) ou par un lien du tableau de bord d'une formation (0.2.7).
 
-## Reste à concevoir
+## Autour de cet écran
 
-- La liste des personnes (« Gérer les droits ») et le lien depuis le tableau de bord d'une formation.
+- La liste des personnes est maquettée (`docs/wireframe-personnes.md`) ; reste à concevoir le tableau de bord d'une formation, qui y mène avec son périmètre.
 
 ## Évolutions de la charte proposées (non faites, sur demande seulement)
 

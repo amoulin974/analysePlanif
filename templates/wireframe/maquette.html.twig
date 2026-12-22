@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — remplir une maquette — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-maquette.css">
+{% endblock %}
+
+{% block body %}
+{# Remplir une maquette (UC-33, UC-20, UC-3 ; 2.1.2, 2.1.3, 2.1.8, 2.1.9, 2.1.11, 2.2.1), itération 3.
+   Les étapes (VET) d'abord, puis chaque étape du début à la fin : UE, modules, coefficients, heures ; enfin vérifier et générer le fichier de l'université.
+   Codes, effectifs et heures fictifs. #}
+<main class="pm mq" id="mq">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Remplir une maquette <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 22/12 (itération 3).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'maquettes'} %}
+    <div class="pm-bandeau info" id="b-ro" hidden></div>
+
+    <header class="pm-barre">
+        <nav class="pm-fil-app" id="fil" aria-label="Fil d'Ariane"></nav>
+        <div class="pm-barre-l1">
+            <h1 id="titre" tabindex="-1"></h1>
+            <span class="pm-badge" id="etat-maq">en projet</span>
+            <span class="pm-etat" id="etat"><span class="pm-point ok"></span>Enregistré</span>
+            <span class="pm-avatars" id="presents"><span class="pm-avatar" style="background: var(--pl-presence-2)" title="Camille Martin remplit BUT 2 parcours D">CM<span class="pm-sr"> : Camille Martin remplit BUT 2 parcours D</span></span></span>
+            <span class="mq-err" id="msg" role="alert"></span>
+            <span class="mq-droite" id="actions"></span>
+        </div>
+    </header>
+    <div class="pm-bandeau info" id="defaire" role="status" hidden></div>
+    <p class="pm-sr" id="annonce" role="status"></p>
+    <div id="contenu"></div>
+
+    <section class="pm-simu" id="simu" aria-labelledby="simu-titre" hidden>
+        <strong id="simu-titre">Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <button type="button" class="pm-btn pm-petit pm-leger pm-simu-fermer" id="simu-fermer" aria-label="Fermer la simulation">×</button>
+        <label>Départ <select id="s-depart">
+            <option value="encours">maquette en cours de saisie</option>
+            <option value="vide">maquette vide</option>
+        </select></label>
+        <label>État <select id="s-etat">
+            <option value="projet">en projet</option>
+            <option value="votee">votée (modifications tracées)</option>
+            <option value="lecture">lecture seule (sans droit de modification)</option>
+        </select></label>
+    </section>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script src="{{ app.request.basePath }}/js/wireframe-maquette.js"></script>
+{% endblock %}

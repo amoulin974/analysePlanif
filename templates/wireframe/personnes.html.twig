@@ -1,0 +1,276 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — gérer les droits — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-liste-modules.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-personnes.css">
+{% endblock %}
+
+{% block body %}
+{# Administration › Gérer les droits : liste des personnes, d'où l'on ouvre la fiche des droits (UC-1, étape 1 ; 0.3.1, 0.3.2, 0.3.6, 0.2.2, 1.4.1), itération 2.
+   Même composant de liste que la liste des modules (classes lm-*). Version 2 : relectures de l'ergonome et du webdesigner appliquées. #}
+<main class="pm lm ps" id="ps">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Gérer les droits <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 22/12 (itération 2).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'admin-droits'} %}
+
+    <div class="pm-bandeau annee" id="b-annee" hidden></div>
+    <div class="pm-bandeau info" id="b-info" hidden></div>
+
+    <header class="lm-tete">
+        <h1 id="contenu" tabindex="-1">Gérer les droits <span class="lm-annee" id="annee-titre">2026-2027</span></h1>
+        <button type="button" class="pm-btn" id="sans" hidden></button>
+    </header>
+    <p class="ps-acteur" id="acteur"></p>
+
+    <div id="liste">
+        <form class="lm-filtres" id="filtres" role="search" aria-label="Filtrer les personnes" autocomplete="off">
+            <label class="lm-cherche">Chercher <input type="search" id="f-texte" placeholder="nom ou identifiant"></label>
+            <label>Droit sur <select id="f-perimetre"></select></label>
+            <label>Accès <select id="f-acces">
+                <option value="">Tous</option>
+                <option value="modif">avec un droit de modification</option>
+                <option value="lecture">avec la lecture seulement</option>
+                <option value="modules">par ses modules seulement</option>
+                <option value="sans">aucun accès</option>
+                <option value="cas">sans identifiant CAS</option>
+                <option value="admin">administrateurs</option>
+            </select></label>
+            <label class="ps-anciennes"><input type="checkbox" id="f-anciennes"> Inclure les anciennes personnes</label>
+            <span class="pm-ref">0.2.2 · 1.4.1</span>
+        </form>
+        <div class="lm-actifs"><span class="pm-discret" id="compte" role="status"></span><span id="actifs"></span><span id="plus"></span></div>
+        <div class="lm-boite">
+            <table class="lm-table" id="table">
+                <caption class="pm-sr">Personnes et leurs droits en planification ; le nom ouvre la fiche des droits</caption>
+                <thead><tr id="tete"></tr></thead>
+                <tbody id="corps"></tbody>
+            </table>
+            <div class="lm-vide" id="vide" hidden></div>
+        </div>
+        <p class="pm-discret ps-note">Droits en planification. Qui enseigne dans un module le modifie tant que ses promotions sont ouvertes : ce droit ne se donne pas ici, il vient du choix des enseignants dans l'entête du module.</p>
+    </div>
+    <div class="lm-boite lm-vide" id="refus" hidden><p><strong>Vous ne pouvez pas gérer les droits.</strong></p><p class="pm-discret">Il faut la modification en planification sur au moins un module, un pôle, une formation ou un département. Dans l'outil, l'entrée « Gérer les droits » n'apparaît pas dans votre menu.</p></div>
+
+    <section class="pm-simu" id="simu" aria-labelledby="simu-titre" hidden>
+        <strong id="simu-titre">Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <button type="button" class="pm-btn pm-petit pm-leger pm-simu-fermer" id="simu-fermer" aria-label="Fermer la simulation">×</button>
+        <label>Qui consulte <select id="s-acteur">
+            <option value="dept">Responsable du département Informatique</option>
+            <option value="but">Responsable du BUT Informatique</option>
+            <option value="admin">Administratrice (modification sur l'IUT)</option>
+            <option value="ens">Simple enseignant (aucun droit à donner)</option>
+        </select></label>
+        <label>Année de travail <select id="s-annee">
+            <option value="2026-2027">2026-2027 (en cours)</option>
+            <option value="2027-2028">2027-2028 (en préparation, droits pas encore reconduits)</option>
+            <option value="2025-2026">2025-2026 (close)</option>
+        </select></label>
+        <label><input type="checkbox" id="s-gros"> Grosse liste (120 personnes)</label>
+        <button type="button" class="pm-btn" id="s-tdb">Arriver du tableau de bord du BUT</button>
+        <button type="button" class="pm-btn" id="s-reinit">Oublier les filtres</button>
+        <span class="pm-discret">Seules trois fiches existent (Camille Martin, Lucas Bernard, la vôtre) ; les autres noms ouvrent celle de Camille Martin.</span>
+    </section>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(() => {
+    const $ = (id) => document.getElementById(id), N = '\u00a0';
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    const nb = (t) => t.replace(/ ([:;?!»])/g, N + '$1').replace(/« /g, '«' + N);
+    const pl = (n, un, des) => `${n} ${n > 1 ? des : un}`;
+    const sansAccent = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const FICHE = "{{ path('wireframe_personne') }}";
+
+    // ---------- arborescence : l'identifiant d'un nœud commence par celui de ce qui le contient ----------
+    const NOEUDS = {
+        n: "IUT de Bayonne Pays Basque", 'n.0': 'département Informatique', 'n.0.0': 'BUT Informatique', 'n.0.0.0': 'pôle Développement', 'n.0.0.1': 'pôle Données',
+        'n.0.0.2': 'pôle Organisation', 'n.0.0.1.1': 'module R3.07 SQL', 'n.0.1': 'LP Développement web', 'n.1': 'département GEA', 'n.2': 'département GIM',
+    };
+    // « hérité du département Informatique »
+    const DE = {n: "de l'IUT de Bayonne Pays Basque", 'n.0': 'du département Informatique', 'n.0.0': 'du BUT Informatique', 'n.0.0.0': 'du pôle Développement', 'n.0.0.1': 'du pôle Données', 'n.0.0.2': 'du pôle Organisation', 'n.0.1': 'de la LP Développement web', 'n.1': 'du département GEA', 'n.2': 'du département GIM'};
+    const LE = (x) => x === 'n' ? "l'" + NOEUDS[x] : (x === 'n.0.1' ? 'la ' : 'le ') + NOEUDS[x];
+    const contient = (a, b) => b === a || b.startsWith(a + '.');
+    const ACTEURS = {
+        dept: {login: 'dleroy', noeud: 'n.0', txt: 'le département Informatique'},
+        but: {login: 'adurand', noeud: 'n.0.0', txt: 'le BUT Informatique'},
+        admin: {login: 'ilambert', noeud: 'n', txt: "l'IUT de Bayonne Pays Basque"},
+        ens: {login: 'bmartin', noeud: null},
+    };
+
+    // ---------- données fictives : l, lecture ; m, modification ; mod, pôle ou formation de chaque module où elle enseigne ----------
+    const DEV = 'n.0.0.0', DON = 'n.0.0.1', ORG = 'n.0.0.2', LP = 'n.0.1';
+    const P = (login, prenom, nom, l, m, mod, plus) => ({login, prenom, nom, l, m, mod, ...plus});
+    const BASE = [
+        P('lbernard', 'Lucas', 'Bernard', [], [], []),
+        P('adurand', 'Alex', 'Durand', ['n.0'], ['n.0.0'], [DEV, DEV, DEV]),
+        P('kdubois', 'Karine', 'Dubois', ['n'], [], []),
+        P('hfournier', 'Hugo', 'Fournier', ['n.0'], [], [ORG, ORG, ORG]),
+        P('fgarnier', 'Fabien', 'Garnier', ['n.0', 'n.0.0.1'], ['n.0.0.1'], [DON, DON]),
+        P('ilambert', 'Isabelle', 'Lambert', ['n'], ['n'], [], {admin: true}),
+        P('dleroy', 'Dominique', 'Leroy', ['n.0'], ['n.0'], [DEV, DON, LP]),
+        P('bmartin', 'Bruno', 'Martin', [], [], [DEV, DEV, DEV, LP]),
+        P('cmartin', 'Camille', 'Martin', ['n.0'], ['n.0.0'], [ORG, ORG, ORG]),
+        P('emoreau', 'Élise', 'Moreau', ['n.0.0'], [], [DEV]),
+        P('jnoel', 'Jeanne', 'Noël', [], [], []),
+        P('cpetit', 'Chloé', 'Petit', [], ['n.0.0.1.1', 'n.0.1'], [DEV, DON, LP]),
+        P('groux', 'Gaëlle', 'Roux', [], [], [DEV, ORG]),
+        P('', 'Pierre', 'Sallaberry', [], [], [LP], {rh: 'RH-20417'}),
+        P('mpetit2', 'Morgan', 'Petit', ['n.1'], ['n.1'], []),
+        P('yetchart', 'Yves', 'Etchart', [], [], [], {ancienne: '2024-2025'}),
+        P('nlarre', 'Nadia', 'Larre', [], [], [], {ancienne: '2023-2024'}),
+    ];
+    function grosse() {
+        const l = [...BASE], pre = ['Anne', 'Benoît', 'Clara', 'David', 'Emma', 'Franck', 'Hélène', 'Julien'], nom = ['Aguirre', 'Blanc', 'Castet', 'Duhart', 'Faure', 'Guillou', 'Henry', 'Irigoyen', 'Jacquet', 'Lopez', 'Mendy', 'Olivier', 'Perrin', 'Robin'];
+        for (let i = l.length; i < 120; i++) l.push(P(`p${i}`, pre[i % 8], nom[i % 14], i % 5 === 0 ? ['n.0'] : [], i % 17 === 0 ? ['n.0.1'] : [], i % 13 === 0 ? [] : [DEV, ORG, LP, DON].slice(0, i % 4)));
+        return l;
+    }
+
+    // ---------- état : filtres mémorisés page par page (0.2.2) ----------
+    const CLE = 'planif-filtres-personnes';
+    const defaut = () => ({texte: '', perimetre: '', acces: '', anciennes: false, mods: false, tdb: false, tri: 'nom', sens: 1});
+    let f = defaut();
+    try { Object.assign(f, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) { /* stockage indisponible */ }
+    const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(f)); } catch (e) { /* stockage indisponible */ } };
+    // périmètre dans l'adresse : lien du tableau de bord d'une formation (?perimetre=…&de=tableau), à partager ou à retrouver
+    const Q = new URLSearchParams(location.search);
+    if (NOEUDS[Q.get('perimetre')]) { f = {...defaut(), perimetre: Q.get('perimetre'), tdb: Q.get('de') === 'tableau', tri: 'modif'}; garder(); }
+    const adresse = () => { const u = new URL(location); u.search = ''; if (f.perimetre) { u.searchParams.set('perimetre', f.perimetre); if (f.tdb) u.searchParams.set('de', 'tableau'); } try { history.replaceState(null, '', u); } catch (e) { /* page isolée */ } };
+    let acteur = 'dept', annee = '2026-2027', source = BASE;
+
+    // année en préparation : les droits ne sont pas encore reconduits (11.1.2), sauf ceux de l'administratrice et du département
+    const donnees = () => annee !== '2027-2028' ? source : source.map((p) => ['ilambert', 'dleroy'].includes(p.login) ? {...p, mod: []} : {...p, l: [], m: [], mod: []});
+    const cles = (p) => [...new Set([...p.m, ...p.l])];
+    // lignes utiles : une lecture déjà comprise dans une modification au même endroit ou au-dessus ne se répète pas
+    const lectures = (p) => p.l.filter((x) => !p.m.some((y) => contient(y, x)));
+    const acces = (p) => p.admin || cles(p).length ? 'droits' : !p.login ? 'cas' : p.mod.length ? 'modules' : 'sans';
+    const SANS_PERIMETRE = ['sans', 'cas']; // sans droit, donc sans périmètre : combinaison impossible, désactivée
+    // le droit touche-t-il le périmètre choisi : au-dessus ou dessus (il le couvre), ou dedans (une partie)
+    const touche = (x) => !f.perimetre || contient(x, f.perimetre) || contient(f.perimetre, x);
+
+    // modules où elle enseigne, dans le périmètre choisi
+    const modules = (p) => p.mod.filter((x) => !f.perimetre || contient(f.perimetre, x));
+    // ordre d'un droit : périmètre couvert, puis en partie, puis rien ; sans filtre, du plus large au plus étroit
+    const rang = (l) => { const v = l.filter(touche); return !v.length ? 99 : f.perimetre ? (v.some((x) => contient(x, f.perimetre)) ? 0 : 1) : Math.min(...v.map((x) => x.length)); };
+    const COLS = [
+        {k: 'nom', lib: 'Personne', val: (p) => sansAccent(`${p.nom} ${p.prenom}`)},
+        {k: 'modif', lib: 'Modification sur', val: (p) => rang(p.m)},
+        {k: 'lecture', lib: 'Lecture sur', val: (p) => rang(p.l)},
+        {k: 'mod', lib: 'Enseigne dans', val: (p) => -modules(p).length},
+    ];
+    const RIEN = '<span class="pm-discret" aria-hidden="true">—</span><span class="pm-sr">aucun</span>';
+    // périmètre choisi : dire d'où vient le droit (hérité d'au-dessus) ou qu'il n'en couvre qu'une partie
+    const texteDroit = (x) => !f.perimetre || x === f.perimetre ? esc(NOEUDS[x]) : contient(x, f.perimetre) ? `<span class="ps-origine">hérité</span> ${esc(DE[x])}` : `<span class="ps-origine">seulement</span> ${esc(LE(x))}`;
+    const droits = (l) => { const v = l.filter(touche); return v.length ? `<ul class="ps-droits">${v.map((x) => `<li>${texteDroit(x)}</li>`).join('')}</ul>` : ''; };
+    const colLecture = (p) => droits(lectures(p)) || (p.m.some(touche) ? '<span class="pm-discret">comprise dans la modification</span>' : RIEN);
+    // seulement les exceptions, à côté du nom
+    function exception(p) {
+        if (p.ancienne) return ` <span class="pm-badge">ancienne, ${esc(p.ancienne)}</span>`;
+        if (!p.login) return ' <span class="pm-badge" title="Se connecte avec un compte local, s\'il lui en est ouvert un">sans identifiant CAS</span>';
+        if (acces(p) !== 'sans') return '';
+        return annee === '2026-2027' ? ' <span class="pm-pastille attention"><span aria-hidden="true">⚠</span> aucun accès</span>' : ' <span class="pm-discret">aucun droit</span>';
+    }
+    const moi = (p) => p.login === ACTEURS[acteur].login;
+    function lien(p) {
+        const q = moi(p) ? 'moi' : p.login === 'lbernard' ? 'lb' : 'cm';
+        return `${FICHE}?p=${q}&acteur=${acteur}&annee=${annee}`;
+    }
+    function ligne(p) {
+        const m = modules(p).length;
+        return `<tr data-p="${esc(p.login || p.rh)}">
+            <th scope="row"><a href="${esc(lien(p))}">${esc(p.nom)} ${esc(p.prenom)}</a>${moi(p) ? ' <span class="pm-discret">(vous)</span>' : ''} <code>${esc(p.login || p.rh)}</code>${p.admin ? ' <span class="pm-badge">administratrice</span>' : ''}${exception(p)}</th>
+            <td>${droits(p.m) || RIEN}</td><td>${colLecture(p)}</td><td>${m ? pl(m, 'module', 'modules') : RIEN}</td></tr>`;
+    }
+    const passeAcces = (p, g) => ({'': true, modif: p.m.some(touche), lecture: !p.m.some(touche) && p.l.some(touche), modules: modules(p).length > 0 && !cles(p).some(touche), sans: acces(p) === 'sans', cas: !p.login, admin: !!p.admin})[g.acces];
+    // touche() et modules() lisent f : on évalue avec les filtres voulus, puis on remet les siens
+    function avec(g, fn) { const garde = f; f = g; try { return fn(); } finally { f = garde; } }
+    // enseignants du périmètre sans droit donné dessus : ils n'y modifient que leurs modules
+    const seulementModules = (p) => f.perimetre && !cles(p).some(touche) && modules(p).length > 0;
+    const passeTexte = (p) => { const t = sansAccent(f.texte.trim()); return !t || [`${p.nom} ${p.prenom}`, `${p.prenom} ${p.nom}`, p.login, p.rh || ''].some((x) => sansAccent(x).includes(t)); };
+    const filtrer = (g) => avec(g, () => donnees().filter((p) => (f.anciennes || !p.ancienne) && passeTexte(p)
+        && (!f.perimetre || cles(p).some(touche) || ((f.mods || f.acces === 'modules') && seulementModules(p))) && passeAcces(p, f)));
+    function actifs() {
+        const l = [];
+        if (f.texte) l.push({k: 'texte', lib: nb(`« ${f.texte} »`)});
+        if (f.perimetre) l.push({k: 'perimetre', lib: `droit sur ${NOEUDS[f.perimetre]}`});
+        if (f.acces) l.push({k: 'acces', lib: $('f-acces').selectedOptions[0].text});
+        if (f.mods && f.perimetre && !f.acces) l.push({k: 'mods', lib: 'avec les enseignants des modules'});
+        if (f.anciennes) l.push({k: 'anciennes', lib: 'avec les anciennes personnes'});
+        return l;
+    }
+    function dessiner() {
+        const a = ACTEURS[acteur], gere = !!a.noeud, close = annee === '2025-2026';
+        $('liste').hidden = !gere; $('refus').hidden = gere; $('acteur').hidden = !gere;
+        $('annee-titre').textContent = annee;
+        window.menuPlanif?.annee(annee, annee !== '2026-2027');
+        $('b-annee').hidden = annee === '2026-2027';
+        $('b-annee').textContent = close ? nb('Année close : les droits de 2025-2026 se consultent, sans pouvoir être changés.') : "Vous travaillez sur 2027-2028, pas sur l'année en cours (2026-2027).";
+        const tdb = f.tdb && f.perimetre;
+        $('b-info').hidden = !(tdb || annee === '2027-2028');
+        $('b-info').innerHTML = tdb ? `ⓘ Vous venez du tableau de bord${N}: voici qui a un droit sur ${esc(LE(f.perimetre))}. <a href="{{ path('wireframe_menu') }}">← Revenir au tableau de bord</a>`
+            : nb("ⓘ Les droits se donnent pour une année. Ceux de 2026-2027 seront repris par « Reconduire l'année » (11.1.2) ; d'ici là, on peut aussi les donner un par un.");
+        $('acteur').innerHTML = close ? '' : `Vous pouvez donner et retirer des droits sur <strong>${esc(a.txt || '')}</strong> et ce qu'il contient. Les autres droits s'affichent sans pouvoir être changés.`;
+        ['texte', 'perimetre', 'acces'].forEach((k) => { if ($('f-' + k).value !== f[k]) $('f-' + k).value = f[k]; }); $('f-anciennes').checked = f.anciennes;
+        // combinaisons impossibles : un périmètre et « aucun accès »
+        [...$('f-acces').options].forEach((o) => { if (SANS_PERIMETRE.includes(o.value)) o.disabled = !!f.perimetre; });
+        const ns = donnees().filter((p) => !p.ancienne && acces(p) === 'sans').length;
+        $('sans').hidden = !gere || close || !ns || f.acces === 'sans';
+        $('sans').innerHTML = annee === '2026-2027' ? `<span aria-hidden="true">⚠</span> ${ns > 1 ? `Voir les ${ns} personnes` : 'Voir la personne'} sans accès` : `Voir les ${ns} personnes sans droit pour ${annee}`;
+
+        $('tete').innerHTML = COLS.map((c) => `<th scope="col" aria-sort="${f.tri === c.k ? (f.sens > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-k="${c.k}">${esc(c.lib)}<span class="lm-tri" aria-hidden="true">${f.tri === c.k ? (f.sens > 0 ? '▲' : '▼') : '↕'}</span></button></th>`).join('');
+        $('tete').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { f.sens = f.tri === b.dataset.k ? -f.sens : 1; f.tri = b.dataset.k; garder(); dessiner(); $('tete').querySelector(`[data-k="${b.dataset.k}"]`).focus(); }));
+        const col = COLS.find((c) => c.k === f.tri) || COLS[0], cmp = (x, y) => x > y ? 1 : x < y ? -1 : 0;
+        const l = filtrer(f).sort((p, q) => cmp(col.val(p), col.val(q)) * f.sens || cmp(COLS[0].val(p), COLS[0].val(q)));
+        $('corps').innerHTML = l.map(ligne).join('');
+        $('corps').querySelectorAll('tr').forEach((tr) => tr.addEventListener('click', (e) => { if (!e.target.closest('a') && !String(getSelection())) tr.querySelector('a').click(); }));
+        const total = donnees().filter((p) => f.anciennes || !p.ancienne).length;
+        $('compte').textContent = l.length === total ? pl(total, 'personne', 'personnes') : `${pl(l.length, 'personne', 'personnes')} sur ${total}`;
+        $('table').hidden = !l.length; $('vide').hidden = !!l.length;
+        // sans résultat : quel filtre cache la personne cherchée ?
+        const sansFiltre = l.length ? [] : actifs().filter((x) => x.k !== 'texte').map((x) => ({...x, n: filtrer({...f, [x.k]: defaut()[x.k]}).length})).filter((x) => x.n);
+        const nAnc = l.length || f.anciennes ? 0 : filtrer({...f, anciennes: true}).length;
+        $('vide').innerHTML = `<p><strong>Aucune personne ne correspond.</strong></p>${sansFiltre.map((x) => `<p>${pl(x.n, 'personne correspond', 'personnes correspondent')} sans le filtre «${N}${esc(x.lib)}${N}». <button type="button" class="pm-btn pm-petit" data-oter="${x.k}">Retirer ce filtre</button></p>`).join('')}${nAnc ? `<p>${pl(nAnc, 'ancienne personne correspond', 'anciennes personnes correspondent')}. <button type="button" class="pm-btn pm-petit" id="v-anciennes">${nAnc > 1 ? 'Les afficher' : "L'afficher"}</button></p>` : ''}${!sansFiltre.length && !nAnc ? '<p class="pm-discret">Une personne inconnue de la planif doit d\'abord être créée (1.4.3, itération 3).</p>' : ''}<button type="button" class="pm-btn" id="v-effacer">Effacer tous les filtres</button>`;
+        $('v-anciennes')?.addEventListener('click', () => { f.anciennes = true; garder(); dessiner(); $('f-texte').focus(); });
+        $('vide').querySelectorAll('[data-oter]').forEach((b) => b.addEventListener('click', () => { f[b.dataset.oter] = defaut()[b.dataset.oter]; garder(); dessiner(); $('f-texte').focus(); }));
+        $('v-effacer')?.addEventListener('click', effacer);
+        const ac = actifs();
+        $('actifs').innerHTML = ac.map((x) => `<button type="button" class="lm-filtre" data-k="${x.k}" aria-label="Retirer le filtre ${esc(x.lib)}">${esc(x.lib)} <span aria-hidden="true">×</span></button>`).join('') + (ac.length > 1 ? '<button type="button" class="lm-lien" id="effacer">Tout effacer</button>' : '');
+        $('actifs').querySelectorAll('.lm-filtre').forEach((b) => b.addEventListener('click', () => { f[b.dataset.k] = defaut()[b.dataset.k]; garder(); dessiner(); $('f-texte').focus(); }));
+        $('effacer')?.addEventListener('click', effacer);
+        // la réponse à « qui peut modifier ? » n'est complète qu'avec les enseignants de ses modules
+        const nm = f.perimetre && !f.acces && !f.mods ? filtrer({...f, mods: true}).length - l.length : 0;
+        $('plus').innerHTML = nm > 0 ? `<span>+ ${nm > 1 ? `${nm} personnes modifient seulement leurs modules` : '1 personne modifie seulement ses modules'} · <button type="button" class="lm-lien" id="plus-btn">${nm > 1 ? 'Les afficher' : "L'afficher"}</button></span>` : '';
+        $('plus-btn')?.addEventListener('click', () => { f.mods = true; garder(); dessiner(); $('actifs').querySelector('[data-k="mods"]')?.focus(); });
+        adresse();
+    }
+    function effacer() { f = {...defaut(), tri: f.tri, sens: f.sens}; garder(); dessiner(); $('f-texte').focus(); }
+
+    // ---------- événements ----------
+    $('f-perimetre').innerHTML = '<option value="">Tous les périmètres</option>' + Object.entries(NOEUDS).filter(([k]) => k.split('.').length <= 4).map(([k, v]) => `<option value="${k}">${(N + N + N).repeat(k.split('.').length - 1)}${esc(v)}</option>`).join('');
+    ['perimetre', 'acces'].forEach((k) => $('f-' + k).addEventListener('change', (e) => {
+        f[k] = e.target.value;
+        if (k === 'perimetre') { f.tdb = false; f.mods = false; if (f.perimetre) { f.tri = 'modif'; f.sens = 1; if (SANS_PERIMETRE.includes(f.acces)) f.acces = ''; } }
+        garder(); dessiner();
+    }));
+    $('f-anciennes').addEventListener('change', (e) => { f.anciennes = e.target.checked; garder(); dessiner(); });
+    let minuterie; $('f-texte').addEventListener('input', (e) => { clearTimeout(minuterie); minuterie = setTimeout(() => { f.texte = e.target.value; garder(); dessiner(); }, 150); });
+    $('filtres').addEventListener('submit', (e) => e.preventDefault());
+    $('sans').addEventListener('click', () => { f = {...defaut(), acces: 'sans', tri: f.tri, sens: f.sens}; garder(); dessiner(); $('f-acces').focus(); });
+    // ---------- simuler ----------
+    const simu = (o) => { $('simu').hidden = !o; $('simu-btn').setAttribute('aria-expanded', o); };
+    $('simu-btn').addEventListener('click', () => { simu($('simu').hidden); if (!$('simu').hidden) $('s-acteur').focus(); });
+    $('simu-fermer').addEventListener('click', () => { simu(false); $('simu-btn').focus(); });
+    $('s-acteur').addEventListener('change', (e) => { acteur = e.target.value; dessiner(); });
+    $('s-annee').addEventListener('change', (e) => { annee = e.target.value; dessiner(); });
+    $('s-gros').addEventListener('change', (e) => { source = e.target.checked ? grosse() : BASE; dessiner(); });
+    $('s-tdb').addEventListener('click', () => { f = {...defaut(), perimetre: 'n.0.0', tdb: true, tri: 'modif'}; garder(); dessiner(); });
+    $('s-reinit').addEventListener('click', effacer);
+    dessiner();
+})();
+</script>
+{% endblock %}

@@ -64,7 +64,7 @@
         <p class="mn-a-faire"><span aria-hidden="true">◌</span> Écran à concevoir{% if p[1] %} <span class="pm-ref">{{ p[1] }}</span>{% endif %}</p>
         {% if p[2] %}<p>{{ p[2] }}</p>{% endif %}
         {% if page == 'tableau' %}<p class="pm-bandeau info" id="n-ens" hidden>ⓘ Pour un enseignant, « La planif » mène à la liste des modules : ce tableau de bord ne le concerne pas. Choisissez « responsable » dans Simuler pour le voir.</p>{% endif %}
-        {% if page == 'admin-droits' %}<p>Exemple de fiche ouverte depuis cette liste : <a href="{{ path('wireframe_personne') }}">droits de Camille Martin</a>.</p>{% endif %}
+        {% if page == 'admin-droits' %}<p>Wireframe : <a href="{{ path('wireframe_personnes') }}">Gérer les droits</a>. Exemple de fiche ouverte depuis cette liste : <a href="{{ path('wireframe_personne') }}">droits de Camille Martin</a>.</p>{% endif %}
 
         {% if page == 'tableau' %}
         <h2>Qui voit quoi</h2>

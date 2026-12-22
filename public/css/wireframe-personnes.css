@@ -1,0 +1,25 @@
+/* Wireframe « Gérer les droits » : liste des personnes (22/12/2026). Complète wireframe-liste-modules.css (classes lm-*) ;
+   toutes les couleurs viennent des variables --pl-* de la charte. */
+.ps-acteur { margin: 0 0 var(--pl-espace-2); font-size: var(--pl-police-taille-s); color: var(--pl-texte-2); }
+/* colonnes fixes : elles ne bougent pas quand on filtre ; lignes de 36 px (charte) */
+.ps .lm-boite { scroll-padding-top: 40px; }
+.ps .lm-table { table-layout: fixed; }
+.ps .lm-table thead th:nth-child(1) { width: 36%; }
+.ps .lm-table thead th:nth-child(2), .ps .lm-table thead th:nth-child(3) { width: 25%; }
+.ps .lm-table tbody th { height: 36px; padding: 2px var(--pl-espace-2); border-bottom: 1px solid var(--pl-trait-fin); text-align: left; font-weight: var(--pl-police-graisse-normale); vertical-align: middle; }
+.ps .lm-table tbody th a { display: inline-flex; align-items: center; min-height: var(--pl-grille-cible-min); font-weight: var(--pl-police-graisse-moyenne); color: var(--pl-texte); text-decoration: none; }
+.ps .lm-table tr:hover th a, .ps .lm-table th a:focus-visible { color: var(--pl-accent); text-decoration: underline; }
+.ps .lm-table tbody th code { color: var(--pl-texte-2); }
+.ps .lm-table td { white-space: normal; }
+.ps .lm-table tbody tr { cursor: pointer; }
+.ps .lm-table tbody tr:hover > * { background: var(--pl-survol); }
+.ps-droits { margin: 0; padding: 0; list-style: none; }
+.ps-origine { color: var(--pl-texte-2); }
+.ps .ps-anciennes { font-weight: var(--pl-police-graisse-normale); }
+.ps-note { margin: var(--pl-espace-2) 0; }
+.ps .lm-vide .pm-petit { margin-left: var(--pl-espace-1); }
+@media (max-width: 760px) {
+    .ps .lm-table thead th { white-space: normal; }
+    .ps .lm-table thead th:nth-child(1) { width: 34%; }
+    .ps .lm-table thead th:nth-child(2), .ps .lm-table thead th:nth-child(3) { width: 24%; }
+}

@@ -21,6 +21,7 @@
     <div class="pm-bandeau info" id="b-ro" hidden></div>
 
     <header class="pm-barre">
+        <nav class="pm-fil-app" aria-label="Fil d'Ariane"><a href="{{ path('wireframe_personnes') }}" title="Revenir à la liste des personnes, avec ses filtres">Gérer les droits</a> <span aria-hidden="true">›</span> <span aria-current="page" id="fil-nom">Camille Martin</span></nav>
         <div class="pm-barre-l1">
             <span class="pe-avatar" aria-hidden="true" id="avatar">CM</span>
             <h1 id="nom">Camille Martin</h1>
@@ -164,6 +165,13 @@
     };
     let acteur = 'dept', qui = 'cm', annee = '2026-2027', anneeVoulue = null;
     let enr = null, cour = null, ouverts = new Set(['n', 'n.0', 'n.0.0']), filtre = '', confirmerSansAcces = false;
+
+    // la liste « Gérer les droits » ouvre la fiche avec la personne, l'acteur et l'année simulés
+    const Q = new URLSearchParams(location.search);
+    if (ACTEURS[Q.get('acteur')]) acteur = Q.get('acteur');
+    if (['cm', 'lb', 'moi'].includes(Q.get('p'))) qui = Q.get('p');
+    if (['2025-2026', '2027-2028'].includes(Q.get('annee'))) annee = Q.get('annee');
+    $('s-acteur').value = acteur; $('s-personne').value = qui; $('s-annee').value = annee;
 
     const personne = () => qui === 'moi' ? {...PERSONNES.cm, nom: ACTEURS[acteur].nom, ini: ACTEURS[acteur].nom.split(' ').map((x) => x[0]).join(''), statut: 'Votre propre fiche', roles: [], histo: []} : PERSONNES[qui];
     function charger() {
@@ -315,7 +323,7 @@
         $('b-annee').innerHTML = annee === '2025-2026' ? "Vous travaillez sur <strong>2025-2026</strong>, pas sur l'année en cours. <strong>Année close : lecture seule.</strong>"
             : nb(`Vous travaillez sur <strong>${annee}</strong>, pas sur l'année en cours (2026-2027).`);
         $('acteur').textContent = nb(scope() ? `Vous (${a.nom}) modifiez avec vos droits : ${a.txt}. Le reste est affiché sans pouvoir être changé.` : `Vous (${a.nom}) avez ${a.txt}.`);
-        $('nom').textContent = p.nom; $('avatar').textContent = p.ini; $('statut').textContent = p.statut;
+        $('nom').textContent = p.nom; $('fil-nom').textContent = p.nom; $('avatar').textContent = p.ini; $('statut').textContent = p.statut;
         dessinerArbre(); dessinerRetenu();
         const peutAdmin = !ro && a.admin;
         $('admin').checked = cour.admin; $('admin').disabled = !peutAdmin;

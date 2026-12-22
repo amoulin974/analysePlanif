@@ -38,7 +38,7 @@
 .lm-table thead .pm-ref { margin-left: 6px; }
 .lm-table td { height: 36px; padding: 2px 8px; border-bottom: 1px solid var(--pl-trait-fin); vertical-align: middle; }
 .lm-table tbody tr[data-code] { cursor: pointer; }
-.lm-table tbody tr[data-code]:hover td { background: var(--pl-accent-fond); }
+.lm-table tbody tr[data-code]:hover td { background: var(--pl-survol); }
 .lm-table td a { font-weight: 600; color: var(--pl-texte); text-decoration: none; }
 .lm-table tr:hover td a, .lm-table td a:focus-visible { color: var(--pl-accent); text-decoration: underline; }
 .lm-table code { font: 12px var(--pl-police-famille-code); }

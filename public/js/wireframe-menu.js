@@ -24,14 +24,14 @@
     const ENTREES = [
         {id: 'modules', lib: 'Modules', url: U.modules},
         {id: 'service', lib: 'Mon service', url: page('service')},
-        {id: 'maquettes', lib: 'Maquettes', url: page('maquettes')},
+        {id: 'maquettes', lib: 'Maquettes', url: U.maquettes},
         {id: 'promotions', lib: 'Promotions', url: U.promotions, resp: true},
         {id: 'edt', lib: 'Export EDT', resp: true, sous: [['edt-hp', 'Vers Hyperplanning (fichier CSV)'], ['edt-controles', 'Contrôles à exporter']]},
         {id: 'services', lib: 'Services', resp: true, compteur: true, sous: [['services-tdb', 'Tableau de bord des services'], ['services-fiches', 'Fiches à revoir'], ['services-realise', 'Services réalisés'], ['services-paiement', 'Mises en paiement']]},
         {id: 'bilans', lib: 'Bilans', resp: true, sous: [['bilan-etudiants', 'Charge des étudiants'], ['bilan-enseignants', 'Charge des enseignants'], ['bilan-salles', 'Occupation des salles'], ['bilan-controles', 'Calendrier des contrôles'], ['bilan-maquette', 'Planif et maquette'], ['bilan-budget', 'Budget']]},
         {id: 'admin', lib: 'Administration', resp: true, sous: [['admin-formations', 'Formations'], ['admin-calendrier', 'Calendrier'], ['admin-droits', 'Gérer les droits'], ['admin-referentiels', 'Référentiels'], ['admin-annee', "Changer d'année"]]},
     ];
-    const urlDe = (id) => ({modules: U.modules, promotions: U.promotions})[id] || page(id);
+    const urlDe = (id) => (id !== 'page' && U[id]) || page(id);
 
     function compteur(n, petit) {
         return n ? ` <span class="mp-compteur${petit ? ' petit' : ''}" aria-hidden="true">${n}</span><span class="mp-sr">, ${n} fiche${n > 1 ? 's' : ''} à revoir</span>` : '';

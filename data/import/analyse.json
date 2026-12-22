@@ -348,7 +348,7 @@
       "nom": "Se connecter via le CAS",
       "qui": "Tout agent disposant d'un compte CAS",
       "v1": "CAS de l'université ; à la première visite, un compte est créé sans aucun droit",
-      "v2": "v2 : plus de compte créé automatiquement à la première visite : l'outil ne connaît que les personnes enregistrées avec leur identifiant CAS (1.4), décidé le 04/12/2026 ; tracer chaque connexion (utilisateur, date). Ce journal servira de base à une future journalisation des modifications. Règle (anciennement 0.2.1, revue le 09/12/2026) : à chaque connexion, le logiciel calcule les droits de la personne à partir de ses droits cochés (planification, financier ; lecture, modification) et des modules où elle enseigne. Les droits sont recalculés par le serveur à chaque requête, jamais transmis par le navigateur. Règle (03/12/2026) : les droits descendent l'arborescence ; un droit sur un département vaut pour ses formations, sur une formation pour ses pôles et ses modules, sur un pôle pour ses modules. Ils sont calculés, jamais copiés : un module créé après coup sous un nœud coché est couvert, et décocher un nœud retire d'un coup les droits sur tout ce qu'il contient. Quand plusieurs droits se recoupent, le plus large l'emporte ; pour restreindre, on décoche l'enfant, et l'outil retient alors les autres enfants un par un (UC-1). La fermeture d'une promotion à la modification (1.2.8) ne vise que les enseignants ; son verrouillage (1.2.9) vise tout le monde.",
+      "v2": "v2 : plus de compte créé automatiquement à la première visite : l'outil ne connaît que les personnes enregistrées avec leur identifiant CAS (1.4), décidé le 04/12/2026 ; tracer chaque connexion (utilisateur, date). Ce journal servira de base à une future journalisation des modifications. Règle (anciennement 0.2.1, revue le 09/12/2026) : à chaque connexion, le logiciel calcule les droits de la personne à partir de ses droits cochés (planification, financier ; lecture, modification) et des modules où elle enseigne. Les droits sont recalculés par le serveur à chaque requête, jamais transmis par le navigateur. Règle (03/12/2026) : les droits descendent l'arborescence ; un droit sur un département vaut pour ses formations, sur une formation pour ses pôles et ses modules, sur un pôle pour ses modules. Ils sont calculés, jamais copiés : un module créé après coup sous un nœud coché est couvert, et décocher un nœud retire d'un coup les droits sur tout ce qu'il contient. Quand plusieurs droits se recoupent, le plus large l'emporte ; pour restreindre, on décoche l'enfant, et l'outil retient alors les autres enfants un par un (UC-1). La fermeture d'une promotion à la modification (1.2.8) ne vise que les enseignants ; son verrouillage (1.2.9) vise tout le monde. Décidé le 22/12/2026 : deux façons de se connecter, au choix sur la page de connexion : le CAS de l'université, ou un compte local (identifiant et mot de passe). Le CAS n'étant pas joignable depuis l'hébergement actuel (o2switch), son bouton y est affiché mais désactivé, avec la raison ; il sera activé sur le serveur de l'IUT. Compte local : créé par l'administration, une personne à la fois ; seule l'empreinte du mot de passe est enregistrée ; même message pour un identifiant inconnu et un mauvais mot de passe ; blocage de 15 minutes après 5 essais manqués. Une fois le CAS actif, les comptes locaux sont gardés, pour les vacataires sans compte CAS et pour le dépannage (décidé le 22/12/2026).",
       "tache": "0.1",
       "ordre": 1,
       "colonne": "v1",
@@ -1036,7 +1036,7 @@
       "nom": "Créer une personne",
       "qui": null,
       "v1": "Nom, prénom, login, statut, formations cochées ; aucune vérification des doublons",
-      "v2": "v2 : personne unique, identifiée par son login CAS ou un identifiant RH ; recherche obligatoire avant création et alerte sur un nom proche. Pas d'import depuis l'annuaire (LDAP) pour l'instant ; un vacataire extérieur sans compte CAS est créé avec un identifiant RH : il peut être planifié et payé, mais ne se connecte pas (UC-10) Règle (10/12/2026) : le login CAS ne s'enlève jamais, même quand la personne ne vient plus : une personne qui revient retrouve sa fiche, ce qui évite les doublons.",
+      "v2": "v2 : personne unique, identifiée par son login CAS ou un identifiant RH ; recherche obligatoire avant création et alerte sur un nom proche. Pas d'import depuis l'annuaire (LDAP) pour l'instant ; un vacataire extérieur sans compte CAS est créé avec un identifiant RH : il peut être planifié et payé, et ne se connecte que si un compte local lui est ouvert (0.1.1, décidé le 22/12/2026) Règle (10/12/2026) : le login CAS ne s'enlève jamais, même quand la personne ne vient plus : une personne qui revient retrouve sa fiche, ce qui évite les doublons.",
       "tache": "1.4",
       "ordre": 3,
       "colonne": "v1",
@@ -1079,7 +1079,7 @@
       "nom": "Définir le rattachement",
       "qui": null,
       "v1": "Composante d'origine en texte libre ; aucun lien avec le département qui déclare le service",
-      "v2": "v2 : liste fermée, formulée de façon générique (T6) : un département ou une composante gérés dans l'outil, « Autre formation de l'établissement » (formation non gérée dans l'outil) ou « Extérieur à l'établissement » (décidé le 04/12/2026)",
+      "v2": "v2 : liste fermée, formulée de façon générique (T6) : un département ou une composante gérés dans l'outil, « Autre formation de l'établissement » (formation non gérée dans l'outil) ou « Extérieur à l'établissement » (décidé le 04/12/2026) Avancé à l'itération 3, avec le statut et la décharge (décidé le 22/12/2026).",
       "tache": "1.4",
       "ordre": 5,
       "colonne": "v2-minimum",
@@ -1093,7 +1093,7 @@
         "perimetre": "formation",
         "enseignant": false
       },
-      "iteration": 5
+      "iteration": 3
     },
     {
       "code": "1.5.1",
@@ -1293,7 +1293,7 @@
       "nom": "Créer une maquette",
       "qui": null,
       "v1": null,
-      "v2": "v2 : une maquette couvre toute la formation (par exemple les trois années d'un BUT) ; elle se crée à vide ou par copie d'une maquette existante de la formation. Caractéristiques : nom, formation, numéro de version, première année d'application (indicative), état (en projet ou votée), lien vers le document voté. Règle (anciennement 2.1.6) : plusieurs maquettes d'une formation peuvent coexister, par exemple pendant une réforme (S1 sur la nouvelle, S3 et S5 sur l'ancienne) ; c'est le rattachement de chaque promotion à une maquette (1.2.1) qui dit laquelle s'applique, comme dans ScoDoc où chaque semestre est rattaché à une maquette. Une nouvelle maquette ne réécrit pas les années passées (voir T2). Une nouvelle version est une nouvelle maquette, copiée de la précédente : chaque élément copié garde un lien « copié de » vers son élément d'origine, pour comparer les années entre elles.",
+      "v2": "v2 : une maquette couvre toute la formation (par exemple les trois années d'un BUT) ; elle se crée à vide ou par copie d'une maquette existante de la formation. Caractéristiques : nom, formation, numéro de version, première année d'application (indicative), état (en projet ou votée), lien vers le document voté. Règle (anciennement 2.1.6) : plusieurs maquettes d'une formation peuvent coexister, par exemple pendant une réforme (S1 sur la nouvelle, S3 et S5 sur l'ancienne) ; c'est le rattachement de chaque promotion à une maquette (1.2.1) qui dit laquelle s'applique, comme dans ScoDoc où chaque semestre est rattaché à une maquette. Une nouvelle maquette ne réécrit pas les années passées (voir T2). Une nouvelle version est une nouvelle maquette, copiée de la précédente : chaque élément copié garde un lien « copié de » vers son élément d'origine, pour comparer les années entre elles. La maquette déclare ses parcours : les promotions qui la suivent et ses éléments les choisissent dans cette liste (décidé le 22/12/2026). La maquette n'indique pas les promotions : on la construit d'abord, puis on y rattache les promotions (22/12/2026). Règle (22/12/2026, d'après le fichier demandé par l'université) : la maquette est faite d'étapes (VET, une par onglet du fichier) : une année d'études, pour un parcours et, si besoin, une modalité ; par exemple BUT 1, BUT 2 parcours A, BUT 3 parcours A en alternance. Une étape a son code Apogée, ses effectifs et deux semestres. Chaque semestre a ses UE (une par compétence, avec code et ECTS).",
       "tache": "2.1",
       "colonne": "v2-minimum",
       "pictos": [
@@ -1352,6 +1352,27 @@
       "iteration": 3
     },
     {
+      "code": "2.1.11",
+      "nom": "Générer le document de maquette demandé par l'université",
+      "qui": null,
+      "v1": null,
+      "v2": "v2 (demandé par le responsable le 22/12/2026) : la maquette se remplit dans la planif : on liste d'abord ses étapes (VET), puis on remplit chaque étape l'une après l'autre : UE, modules, coefficients de chaque module dans chaque UE, volumes horaires avec la mutualisation et le portage. L'outil en tire le fichier Excel demandé par l'université, rempli : un onglet par étape (VET), un module répété dans chaque UE où il compte, ses heures sur une seule ligne. Contrôles avant de générer : total des coefficients de chaque UE égal à 100, ECTS égaux à 30 par semestre, heures sans nombre de groupes, semestre ou section CNU absents, enseignement mutualisé porté deux fois ou jamais. À maquetter. Règle (22/12/2026) : l'outil propose la mutualisation entre parcours d'après le numéro du module : deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun (« R5.03 »), il est mutualisé ; un seul (« R5.A.05 »), il est propre au parcours. L'utilisateur peut corriger, et choisit les types d'heures communs (2.2.1). Dans le fichier, l'étape qui ne porte pas reçoit 0 groupe pour les types communs et le commentaire « CM porté par… » ; « Enseign. porté » reste à « oui » tant qu'elle garde un type à elle, sinon ses heures ne sont pas comptées.",
+      "tache": "2.1",
+      "colonne": "v2-minimum",
+      "pictos": [
+        "creer"
+      ],
+      "roles": [],
+      "ordre": 1,
+      "droit": {
+        "domaine": "planification",
+        "niveau": "modification",
+        "perimetre": "formation",
+        "enseignant": false
+      },
+      "iteration": 3
+    },
+    {
       "code": "2.1.1",
       "nom": "Générer le fichier Excel vide de la maquette",
       "qui": null,
@@ -1377,7 +1398,7 @@
       "nom": "Importer la maquette depuis le fichier Excel",
       "qui": null,
       "v1": null,
-      "v2": "v2 : import dans une maquette choisie (2.1.8) ; contrôle avant import, erreurs signalées ligne par ligne ; lignes rapprochées des éléments existants par leur code ; un élément absent du fichier est supprimé s'il n'a aucun module rattaché, sinon gardé et signalé (2.1.5) ; maquette votée : modifications tracées",
+      "v2": "v2 : import dans une maquette choisie (2.1.8) ; contrôle avant import, erreurs signalées ligne par ligne ; lignes rapprochées des éléments existants par leur code ; un élément absent du fichier est supprimé s'il n'a aucun module rattaché, sinon gardé et signalé (2.1.5) ; maquette votée : modifications tracées Avancé à l'itération 3 (décidé le 22/12/2026) : le fichier importé est celui de l'université, déjà rempli, un onglet par étape. L'outil propose une correction pour ce qu'il peut déduire (semestre oublié, d'après l'UE ; CM mutualisé compté deux fois ; « Enseign. porté » à « non » alors que seul le CM est porté ailleurs, ce qui oublie les TD et TP) ; rien n'est importé tant qu'une erreur reste sans réponse.",
       "tache": "2.1",
       "ordre": 5,
       "colonne": "v2-minimum",
@@ -1392,14 +1413,14 @@
         "perimetre": "formation",
         "enseignant": false
       },
-      "iteration": 8
+      "iteration": 3
     },
     {
       "code": "2.1.3",
       "nom": "Créer un élément pédagogique à la main",
       "qui": null,
       "v1": "Écran « Saisie codes apogée » : code officiel, libellé, semestre (vide si plusieurs), nature, formation (vide si plusieurs)",
-      "v2": "v2 : nature (ressource, SAÉ, stage, projet…), code Apogée puis Pégase, semestre, parcours, UE et compétences ; pas de coefficients. Plusieurs semestres ou parcours se déclarent explicitement, plus par une valeur vide. Un élément appartient à une seule maquette, donc à une seule formation ; il peut ne concerner que certaines promotions (par exemple les alternants du S3), d'où son semestre, son parcours et sa modalité",
+      "v2": "v2 : nature (ressource, SAÉ, stage, projet…), code Apogée puis Pégase, semestre, parcours, UE et compétences ; coefficient dans chaque UE (22/12/2026, demandé par le fichier de l'université). Plusieurs semestres ou parcours se déclarent explicitement, plus par une valeur vide. Un élément appartient à une seule maquette, donc à une seule formation ; il peut ne concerner que certaines promotions (par exemple les alternants du S3), d'où son semestre, son parcours et sa modalité UE et compétences structurées : la maquette a sa liste d'UE et de compétences, les éléments y sont reliés (décidé le 22/12/2026).",
       "tache": "2.1",
       "ordre": 6,
       "colonne": "v1",
@@ -1462,7 +1483,7 @@
       "nom": "Saisir les heures par type d'enseignement",
       "qui": null,
       "v1": "Écran « Saisie Maquette » : heures de cours, TD, TP, contrôle par code ; toute la page est réécrite à l'enregistrement",
-      "v2": "v2 : heures étudiant par type, pour une maquette ; co-édition (voir T1)",
+      "v2": "v2 : heures étudiant par type, pour une maquette ; co-édition (voir T1) Décidé le 22/12/2026 : heures à saisir pour chaque élément : CM, TD, TP, projet des étudiants, travail personnel ou autonomie, et suivi pédagogique sans étudiant. Le mode de calcul du suivi se choisit sur chaque élément (forfait, par groupe ou par étudiant). Plusieurs personnes remplissent la maquette en même temps (T1). Les heures se saisissent une seule fois par module et par étape, avec le nombre de groupes de chaque type ; les heures de contrôle ne figurent pas dans le fichier de l'université. Encadrement pédagogique, suivi de stage et suivi d'alternants sont des éléments hors UE. Règle (22/12/2026) : pour un module mutualisé, on indique les types d'heures communs (CM, TD, TP, un ou plusieurs), les étapes qui le suivent et celle qui porte. Les types communs se comptent chez la seule étape qui porte ; les autres types restent à chaque étape, avec ses propres groupes. Le CM est coché par défaut : c'est le cas le plus fréquent dans le fichier 2026-2027 (« CM porté par… », parfois « CM/TD porté par… »).",
       "tache": "2.2",
       "ordre": 1,
       "colonne": "v1",
@@ -3472,7 +3493,7 @@
       "acteurs": "toute personne qui a la modification en planification sur un périmètre, pour ce périmètre et ce qu'il contient, sans dépasser ses propres droits (de même en financier) ; l'administrateur, pour l'installation et le dépannage.",
       "declencheur": "une personne arrive, change de responsabilité ou quitte une responsabilité.",
       "preconditions": "la personne existe (1.4) ; l'année n'est pas close.",
-      "scenario": "1. L'acteur ouvre la fiche de la personne, partie Droits, pour l'année.\n2. Pour la planification, il voit deux arbres à cases à cocher, Lecture et Modification : composante › départements › formations › pôles › modules. Seules les branches couvertes par ses propres droits sont modifiables ; le reste est grisé.\n3. Il coche ou décoche (0.3.1) : cocher un nœud coche toute sa descendance, décocher un nœud la décoche ; un parent dont une partie seulement est cochée s'affiche « à moitié ». Cocher en modification coche aussi en lecture ; décocher en lecture décoche aussi en modification ; décocher en modification laisse la lecture.\n4. Pour le financier (0.3.3), même principe avec deux arbres Lecture et Modification qui s'arrêtent à la formation : un droit financier porte au minimum sur une formation.\n5. Il enregistre : l'outil retient, pour chaque arbre, les nœuds les plus hauts entièrement cochés, si bien qu'un objet créé plus tard sous un nœud coché est couvert. Chaque changement est historisé (qui, quand, avant, après) ; les nouveaux droits valent dès la prochaine action de la personne (0.1.1).",
+      "scenario": "1. L'acteur ouvre la liste des personnes (Administration › Gérer les droits, ou depuis le tableau de bord d'une formation), y cherche la personne, puis ouvre sa fiche, partie Droits, pour l'année. La liste montre, pour chaque personne, ses droits donnés, le nombre de modules où elle enseigne et si elle a accès à la planif ; un filtre par périmètre répond à « qui a un droit sur cette formation ? », droits hérités compris ; les enseignants qui n'y modifient que leurs modules sont comptés à part et s'affichent à la demande.\n2. Pour la planification, il voit deux arbres à cases à cocher, Lecture et Modification : composante › départements › formations › pôles › modules. Seules les branches couvertes par ses propres droits sont modifiables ; le reste est grisé.\n3. Il coche ou décoche (0.3.1) : cocher un nœud coche toute sa descendance, décocher un nœud la décoche ; un parent dont une partie seulement est cochée s'affiche « à moitié ». Cocher en modification coche aussi en lecture ; décocher en lecture décoche aussi en modification ; décocher en modification laisse la lecture.\n4. Pour le financier (0.3.3), même principe avec deux arbres Lecture et Modification qui s'arrêtent à la formation : un droit financier porte au minimum sur une formation.\n5. Il enregistre : l'outil retient, pour chaque arbre, les nœuds les plus hauts entièrement cochés, si bien qu'un objet créé plus tard sous un nœud coché est couvert. Chaque changement est historisé (qui, quand, avant, après) ; les nouveaux droits valent dès la prochaine action de la personne (0.1.1).",
       "variantes": "- simple consultation (0.3.2) : seules des cases de lecture sont cochées ; la personne voit sans rien modifier ;\n- un enfant décoché sous un nœud entièrement coché : l'outil enregistre les autres enfants un par un et prévient qu'un objet créé plus tard sous ce nœud ne sera pas couvert ;\n- désigner un administrateur (0.3.6) : case « Administrateur » sur la fiche, sans périmètre, réservée à qui a la modification en planification sur la composante ; l'administrateur gère aussi les référentiels qui entrent dans les calculs (UC-18) ;\n- désigner le responsable d'une composante (0.3.8), d'un département, d'une formation (RF), d'un pôle (RP) ou d'un module (RM) : se fait sur l'objet lui-même ; la personne est affichée comme contact, mais la désignation ne donne aucun droit ;\n- retirer tous les droits : l'acteur décoche tout ; l'historique garde les droits passés ;\n- droits de l'enseignant : ils découlent des modules où il enseigne (choix des enseignants dans l'entête, 3.4.4), sans case à cocher ; il modifie l'entête et la grille de ses modules tant que leurs promotions sont ouvertes, et voit son propre service (validé le 29/11/2026, étendu le 09/12/2026).\n- sa propre fiche : en lecture seule, avec la raison (pas d'auto-attribution) ;\n- la personne n'aura plus ni droit ni module : l'outil l'annonce avant d'enregistrer (elle n'aura plus accès, UC-10) ;\n- deux personnes modifient la même fiche en même temps : la dernière enregistrée l'emporte, l'historique permet de corriger (décidé le 22/12/2026).",
       "resultat": "les droits de la personne pour l'année, en planification et en financier, et leur historique."
     },
@@ -3624,11 +3645,11 @@
         "0.1.3",
         "0.2.7"
       ],
-      "acteurs": "tout agent disposant d'un compte CAS de l'université.",
-      "declencheur": null,
-      "preconditions": "la personne existe dans l'outil avec son identifiant CAS (1.4) et a au moins un droit ou un module où elle enseigne pour une année ouverte.",
-      "scenario": "1. L'utilisateur ouvre l'outil ; il est renvoyé vers le CAS de l'université et s'y authentifie (0.1.1).\n2. L'outil reconnaît la personne par son identifiant CAS et calcule ses droits à partir de ses droits (planification, financier) et des modules où elle enseigne (règle de 0.1.1 : droits hérités, recalculés à chaque requête côté serveur).\n3. Il journalise la connexion (personne, date).\n4. Il ouvre l'année par défaut de la composante (UC-11) ; chaque liste rouvre le dernier périmètre choisi pour elle. La page d'arrivée est la liste des modules, ou le tableau de bord des problèmes à gérer pour qui a la modification sur au moins une formation (décidé le 22/12/2026).\n5. Pour finir, l'utilisateur se déconnecte (0.1.3) : la session de l'outil et celle du CAS sont fermées.",
-      "variantes": "- identifiant CAS inconnu, ou personne sans droit ni module (0.1.2) : l'outil affiche « Vous n'avez pas encore accès à la planif » et indique à qui s'adresser (responsable désigné de son département ou de sa formation), sans rien montrer d'autre ; aucun compte n'est créé ;\n- session expirée : l'utilisateur repasse par le CAS et revient sur la page où il était ; ses saisies dans la grille sont déjà enregistrées (T1).",
+      "acteurs": "toute personne enregistrée dans l'outil, avec son compte CAS de l'université ou un compte local.",
+      "declencheur": "la personne ouvre l'outil, ou sa session a expiré.",
+      "preconditions": "la personne existe dans l'outil avec son identifiant (1.4) et a au moins un droit ou un module où elle enseigne pour une année ouverte.",
+      "scenario": "1. L'utilisateur ouvre l'outil et choisit de se connecter avec le CAS de l'université, où il s'authentifie, ou avec un compte local, identifiant et mot de passe (0.1.1).\n2. L'outil reconnaît la personne par son identifiant et calcule ses droits à partir de ses droits (planification, financier) et des modules où elle enseigne (règle de 0.1.1 : droits hérités, recalculés à chaque requête côté serveur).\n3. Il journalise la connexion (personne, date).\n4. Il ouvre l'année par défaut de la composante (UC-11) ; chaque liste rouvre le dernier périmètre choisi pour elle. La page d'arrivée est la liste des modules, ou le tableau de bord des problèmes à gérer pour qui a la modification sur au moins une formation (décidé le 22/12/2026).\n5. Pour finir, l'utilisateur se déconnecte (0.1.3) : la session de l'outil est fermée, et celle du CAS s'il l'a utilisé.",
+      "variantes": "- CAS non joignable depuis le serveur : le bouton du CAS est désactivé, avec la raison ; seule la connexion par un compte local est possible (décidé le 22/12/2026) ;\n- identifiant ou mot de passe d'un compte local incorrect : un seul message, sans dire lequel ; après 5 essais manqués, connexion bloquée 15 minutes ;\n- identifiant CAS inconnu, ou personne sans droit ni module (0.1.2) : l'outil affiche « Vous n'avez pas encore accès à la planif » et indique à qui s'adresser (responsable désigné de son département ou de sa formation), sans rien montrer d'autre ; aucun compte n'est créé ;\n- session expirée : l'utilisateur se reconnecte et revient sur la page où il était ; ses saisies dans la grille sont déjà enregistrées (T1).",
       "resultat": "l'utilisateur est connecté avec ses droits ; la connexion est journalisée."
     },
     {
@@ -3640,7 +3661,7 @@
         "11.1.3"
       ],
       "acteurs": "tout utilisateur connecté.",
-      "declencheur": null,
+      "declencheur": "l'utilisateur veut travailler sur une autre année que celle ouverte à la connexion, ou sur une partie seulement de son périmètre.",
       "preconditions": "la personne est connectée (UC-10).",
       "scenario": "1. À la connexion, l'outil ouvre l'année par défaut de la composante (11.1.5) ; l'en-tête l'affiche en permanence, avec la couleur de l'année par défaut.\n2. L'utilisateur change d'année (11.1.3) : tous les écrans travaillent sur l'année choisie, jusqu'à la fin de la session ; le fond prend la couleur « autre année » et l'en-tête l'écrit en clair (« Vous travaillez sur 2027-2028, pas sur l'année en cours »).\n3. Sur une liste ou un bilan qui dépend d'un périmètre (modules, promotions, maquettes, charge des promotions, budget, suivi des services), il voit par défaut tout ce que ses droits et ses modules lui permettent de voir.\n4. Il restreint au besoin le périmètre de cette page à une composante, un département ou une formation (0.2.2) ; le choix est mémorisé pour cette page et toujours affiché.\n5. Sur un écran centré sur une personne (son service, sa charge, ses séances réalisées, ses paiements), il voit toutes ses formations, séparées puis totalisées (0.2.4).",
       "variantes": "- une seule formation visible : pas de filtre de périmètre ;\n- année choisie close (11.1.4) : couleur « autre année », l'en-tête indique « Année close : lecture seule » et tout est en lecture seule ;\n- changement d'année pendant une saisie dans la grille : rien n'est perdu, les saisies sont déjà enregistrées (T1) ;\n- « Tous les modules / Mes modules » est un filtre de la liste des modules (3.1.3), qui se combine avec son filtre de périmètre ;\n- la formation n'est plus un réglage de l'en-tête (décidé le 10/12/2026) : elle aurait dû être ignorée par les écrans centrés sur une personne, et aurait obligé un enseignant de plusieurs formations à en changer pour voir tous ses modules.",
@@ -3670,7 +3691,7 @@
         "1.1.4"
       ],
       "acteurs": "qui a la modification en planification sur le département (ou la composante), pour créer, rattacher et archiver ses formations ; qui a la modification en planification sur la formation, pour la modifier (1.1.3) ; qui a la lecture en planification sur la formation, pour la consulter (1.1.1).",
-      "declencheur": null,
+      "declencheur": "une formation ouvre, change de nom, de code ou de rattachement, ou n'est plus proposée.",
       "preconditions": "la composante existe, et le département s'il y en a un (1.1.6).",
       "scenario": "1. L'acteur ouvre la liste des formations, filtrée selon ses droits, par département et par année (1.1.1).\n2. Il crée une formation (1.1.2) : libellé, type (BUT, licence pro, DU…), composante et département s'il existe, code diplôme Apogée puis Pégase, code Hyperplanning.\n3. Il modifie une formation (1.1.3) ; qui a la modification en planification sur la formation peut changer son libellé et ses codes ; le rattachement reste à qui a la modification en planification sur le département ou la composante.\n4. Il archive une formation qui n'est plus proposée (1.1.4) : elle n'est plus reconduite et ne reçoit plus de nouvelles promotions ; ses années passées, avec services et paiements, restent consultables.",
       "variantes": "- code diplôme déjà utilisé par une autre formation : refus, l'outil montre la formation existante ;\n- archivage d'une formation qui a des promotions dans une année non close : l'outil les liste et demande confirmation ; les promotions restent utilisables jusqu'à la clôture de l'année ;\n- suppression : impossible, on archive ;\n- formation archivée par erreur : désarchivage par qui a la modification en planification sur le département ou la composante, tracé.",
@@ -3683,7 +3704,7 @@
         "1.1.6"
       ],
       "acteurs": "l'administrateur ; qui a la modification en planification sur la composante, pour ses départements.",
-      "declencheur": null,
+      "declencheur": "l'outil est installé dans une composante, ou l'organisation change (département créé, renommé, supprimé).",
       "preconditions": "aucune pour l'administrateur ; pour les autres, la composante existe.",
       "scenario": "1. L'acteur ouvre l'arbre de l'organisation : composantes, puis départements s'il y en a, puis formations.\n2. Il crée une composante (administrateur) ou un département (la modification en planification sur la composante).\n3. Il renomme une composante ou un département ; le nouveau nom s'affiche partout, l'historique garde l'ancien.\n4. Il change le rattachement d'une formation à un autre département de la composante ; ses années passées restent rattachées à l'ancien département, pour les services et les paiements déjà faits (T2).\n5. Il archive une composante ou un département qui n'existe plus.",
       "variantes": "- archiver un département qui a encore des formations ou des personnes rattachées pour une année non close : refus, l'outil les liste et propose de les rattacher ailleurs d'abord ;\n- archiver une composante qui a encore des départements ou des formations actives : même refus ;\n- composante sans départements : formations et personnes se rattachent directement à la composante ;\n- suppression : impossible, on archive ; désarchivage par l'administrateur, tracé.",
@@ -3704,7 +3725,7 @@
       "acteurs": "toute personne qui a la modification en planification sur la formation.",
       "declencheur": "un nouveau public apparaît (ouverture d'un parcours, d'une modalité en alternance), ou une formation entre dans l'outil.",
       "preconditions": "la formation existe (UC-13) ; l'année est créée avec ses semaines (11.1.1) ; la formation a au moins une maquette (2.1.8).",
-      "scenario": "1. L'acteur choisit la formation et l'année, puis crée une promotion (1.2.1) : semestre, parcours et modalité dans des listes fermées, puis maquette suivie ; l'outil propose un libellé construit à partir de ces champs (par exemple « BUT Info S4 parcours A alternance »), modifiable.\n2. Il renseigne le code Hyperplanning (1.2.2).\n3. Il définit les découpages en groupes (1.2.3) : pour chacun, un nom, une nature (CM, TD, TP, contrôle) et un nombre de groupes, par exemple « TP standard », 3 groupes, et « TP dangereux », 6 groupes ; pour chaque groupe, un libellé, un effectif et un ou plusieurs identifiants de groupe Hyperplanning.\n4. Il règle le calendrier (1.2.4) : l'outil propose toutes les semaines de l'année, l'acteur décoche celles où la promotion n'a pas cours (stage, période en entreprise) et peut les commenter ; il précise les jours d'ouverture type de la promotion (1.3.4).\n5. Il vérifie le volume horaire maximal (1.2.5) : hérité de la formation ou du département, le même plafond pour chaque semaine, que l'acteur peut remplacer pour une semaine, par exemple une semaine signalée parce qu'elle compte un férié ou une fermeture.\n6. L'outil enregistre la promotion, ouverte à la modification (1.2.8) ; elle peut recevoir des modules.",
+      "scenario": "1. L'acteur choisit la formation et l'année, puis crée une promotion (1.2.1) : semestre, parcours et modalité dans des listes fermées, puis maquette suivie ; l'outil propose un libellé construit à partir de ces champs (par exemple « BUT Info S4 parcours A alternance »), modifiable.\n2. Il renseigne le code Hyperplanning (1.2.2).\n3. Il définit les découpages en groupes (1.2.3) : pour chacun, un nom, une nature (CM, TD, TP, contrôle) et un nombre de groupes, par exemple « TP standard », 3 groupes, et « TP dangereux », 6 groupes ; pour chaque groupe, un libellé, un effectif et un ou plusieurs identifiants de groupe Hyperplanning.\n4. Il règle le calendrier (1.2.4) : l'outil propose toutes les semaines de l'année, l'acteur décoche celles où la promotion n'a pas cours (stage, période en entreprise) et peut les commenter ; il précise les jours d'ouverture type de la promotion (1.3.4, itération 8).\n5. Il vérifie le volume horaire maximal (1.2.5) : hérité de la formation ou du département, le même plafond pour chaque semaine, que l'acteur peut remplacer pour une semaine, par exemple une semaine signalée parce qu'elle compte un férié ou une fermeture.\n6. L'outil enregistre la promotion, ouverte à la modification (1.2.8) ; elle peut recevoir des modules.",
       "variantes": "- promotion de même semestre, parcours et modalité déjà existante pour l'année : refus, l'outil montre la promotion existante ;\n- semestre absent de la maquette choisie : refus ;\n- retirer une semaine qui contient des séances : l'outil montre ce qui serait perdu (modules, nombre de séances), demande confirmation, et le retrait reste annulable ;\n- changer la maquette suivie alors que des modules sont rattachés à des éléments de l'ancienne : les modules sont rattachés à l'élément de la nouvelle maquette copié de l'ancien ; ceux sans correspondance sont listés ;\n- changer le nombre de groupes d'un découpage utilisé, ou le supprimer : l'outil montre les modules touchés et l'effet sur leurs séances et leur coût, puis demande confirmation ;\n- groupe sans identifiant Hyperplanning : la promotion est enregistrée, le groupe est signalé et bloquera l'export des modules qui l'utilisent (1.6.4) ;\n- supprimer une promotion (1.2.6) : possible seulement si elle est vide (aucun module, aucune séance réalisée) ; une promotion qui a servi reste dans son année et n'est simplement pas reconduite (UC-2).",
       "resultat": "une promotion paramétrée (public, maquette, groupes, calendrier, volume), prête à recevoir des modules."
     },
@@ -3738,7 +3759,7 @@
       "declencheur": "un nouvel enseignant ou un vacataire doit intervenir dans la formation ; préparation de l'année.",
       "preconditions": "l'année est choisie (UC-11).",
       "scenario": "1. L'acteur cherche la personne parmi toutes celles connues de l'outil, par nom ou identifiant, quelle que soit la formation (1.4.1).\n2. Si elle existe, il l'ajoute à sa formation pour l'année (1.4.2) : son identité n'est pas touchée et elle devient disponible dans l'entête des modules de la formation, sans recevoir de droit par elle-même.\n3. Sinon, il crée la personne (1.4.3) : nom, prénom, identifiant CAS ou identifiant RH, mail professionnel, téléphone facultatif ; l'outil signale toute personne au nom proche avant de valider.\n4. Il renseigne pour l'année son statut, sa décharge avec son motif (1.4.4) et son rattachement (1.4.5), choisi dans une liste fermée : un département ou une composante gérés dans l'outil, « Autre formation de l'établissement » ou « Extérieur à l'établissement ».\n5. Il saisit son code Hyperplanning, un seul par personne.\n6. L'outil enregistre et trace ; si le statut ou la décharge est modifié depuis une autre formation que celle de rattachement, le département de rattachement est prévenu.",
-      "variantes": "- nom proche d'une personne existante : l'outil la montre et l'acteur choisit de l'ajouter plutôt que de créer un doublon ;\n- identifiant CAS ou RH déjà utilisé : refus, l'outil montre la personne existante ;\n- vacataire extérieur sans compte CAS : créé avec un identifiant RH ; il peut être planifié et payé, mais ne se connecte pas (UC-10) ;\n- retirer quelqu'un de sa formation : possible s'il n'est choisi dans aucun module de l'année ; sinon l'outil liste les modules concernés ;\n- personne qui n'intervient plus nulle part : rien à faire ; sans statut, rattachement, intervention ni droit dans l'année, elle est inactive : la recherche ne la propose plus par défaut et elle ne voit que le message d'accès (UC-10) ; ses services et paiements passés restent consultables dans leur année ; son login CAS n'est jamais retiré (décidé le 10/12/2026) ;\n- doublon découvert après coup : fusion par l'outil d'administration (étape 11).",
+      "variantes": "- nom proche d'une personne existante : l'outil la montre et l'acteur choisit de l'ajouter plutôt que de créer un doublon ;\n- identifiant CAS ou RH déjà utilisé : refus, l'outil montre la personne existante ;\n- vacataire extérieur sans compte CAS : créé avec un identifiant RH ; il peut être planifié et payé, et ne se connecte que si un compte local lui est ouvert (UC-10) ;\n- retirer quelqu'un de sa formation : possible s'il n'est choisi dans aucun module de l'année ; sinon l'outil liste les modules concernés ;\n- personne qui n'intervient plus nulle part : rien à faire ; sans statut, rattachement, intervention ni droit dans l'année, elle est inactive : la recherche ne la propose plus par défaut et elle ne voit que le message d'accès (UC-10) ; ses services et paiements passés restent consultables dans leur année ; son login CAS n'est jamais retiré (décidé le 10/12/2026) ;\n- doublon découvert après coup : fusion par l'outil d'administration (étape 11).",
       "resultat": "la personne est disponible dans la formation pour l'année, avec son statut, sa décharge et son rattachement."
     },
     {
@@ -3781,12 +3802,13 @@
         "2.1.4",
         "2.1.5",
         "2.2.1",
-        "2.2.2"
+        "2.2.2",
+        "2.2.3"
       ],
       "acteurs": "toute personne qui a la modification en planification sur la formation.",
       "declencheur": "un élément manque ou est faux après l'import (UC-3), ou une modification votée ne touche que quelques éléments.",
       "preconditions": "la maquette existe (UC-33).",
-      "scenario": "1. L'acteur ouvre la maquette : la liste de ses éléments avec leurs heures par type, filtrée par semestre, parcours et nature.\n2. Il crée un élément (2.1.3) : nature, code Apogée puis Pégase, libellé, semestres, parcours, modalités, UE, compétences ; plusieurs semestres ou parcours se déclarent explicitement.\n3. Il modifie un élément (2.1.4) ou ses heures par type (2.2.1), en co-édition en temps réel (T1) : chaque modification est enregistrée sans bouton.\n4. L'outil propose le surplus de chaque élément et de chaque type (2.2.2), calculé à partir des heures, de la durée des séances et du nombre de groupes ; l'acteur peut le corriger.\n5. Il retire un élément créé par erreur (2.1.5).",
+      "scenario": "1. L'acteur ouvre la maquette : la liste de ses éléments avec leurs heures par type, filtrée par semestre, parcours et nature (2.2.3).\n2. Il crée un élément (2.1.3) : nature, code Apogée puis Pégase, libellé, semestres, parcours, modalités, UE, compétences ; plusieurs semestres ou parcours se déclarent explicitement.\n3. Il modifie un élément (2.1.4) ou ses heures par type (2.2.1), en co-édition en temps réel (T1) : chaque modification est enregistrée sans bouton.\n4. L'outil propose le surplus de chaque élément et de chaque type (2.2.2), calculé à partir des heures, de la durée des séances et du nombre de groupes ; l'acteur peut le corriger.\n5. Il retire un élément créé par erreur (2.1.5).",
       "variantes": "- maquette en projet : modifications libres ; maquette votée : chaque modification est tracée (2.1.9) ;\n- retirer un élément auquel un module est rattaché : refus, l'outil liste les modules (promotion, année) pour qu'on les traite d'abord ;\n- changer le semestre, le parcours ou la modalité d'un élément alors que des modules rattachés relèvent de promotions qui ne correspondent plus : alerte, avec la liste des modules ;\n- code déjà utilisé dans la maquette : refus ;\n- modifier une maquette copiée : la maquette d'origine n'est pas touchée et le lien « copié de » reste ;\n- les heures modifiées se répercutent aussitôt sur la comparaison planif / maquette (5.1).",
       "resultat": "les éléments de la maquette et leurs heures sont à jour."
     },
@@ -3971,12 +3993,13 @@
       "actions": [
         "2.1.8",
         "2.1.9",
-        "2.1.10"
+        "2.1.10",
+        "2.1.11"
       ],
       "acteurs": "toute personne qui a la modification en planification sur la formation.",
       "declencheur": "une formation entre dans l'outil ; une nouvelle version du programme est votée ; une réforme se prépare.",
       "preconditions": "la formation existe (UC-13).",
-      "scenario": "1. L'acteur ouvre la liste des maquettes de la formation : nom, version, état, première année d'application et promotions qui la suivent.\n2. Il crée une maquette (2.1.8), à vide ou par copie d'une maquette existante de la formation : nom, numéro de version, première année d'application (indicative), lien vers le document voté ; la maquette est créée en projet.\n3. Si la maquette est copiée, chaque élément copié garde un lien « copié de » vers son élément d'origine.\n4. Il remplit ou corrige ses éléments, par import (UC-3) ou à la main (UC-20).\n5. Après le vote en CSVU, il passe la maquette à l'état « votée » (2.1.9) ; les modifications suivantes sont tracées.\n6. Il rattache les promotions concernées à la maquette (UC-15, 1.2.1).",
+      "scenario": "1. L'acteur ouvre la liste des maquettes de la formation : nom, version, état, première année d'application et promotions qui la suivent.\n2. Il crée une maquette (2.1.8), à vide ou par copie d'une maquette existante de la formation : nom, numéro de version, première année d'application (indicative), lien vers le document voté ; la maquette est créée en projet.\n3. Si la maquette est copiée, chaque élément copié garde un lien « copié de » vers son élément d'origine.\n4. Il la remplit étape par étape (UC-20) : UE de chaque semestre, modules, coefficients des modules dans les UE, puis heures, groupes, mutualisation et portage ; ou par import (UC-3). L'outil signale au fur et à mesure ce qui manque.\n5. Après le vote en CSVU, il passe la maquette à l'état « votée » (2.1.9) ; les modifications suivantes sont tracées.\n6. Il rattache les promotions concernées à la maquette (UC-15, 1.2.1).\n7. Il génère, à partir de la maquette remplie, le fichier Excel demandé par l'université (2.1.11).",
       "variantes": "- supprimer une maquette (2.1.10) : impossible si un module est rattaché à l'un de ses éléments ou si une promotion la suit ; l'outil liste ce qui la rattache ;\n- nom déjà utilisé dans la formation : refus ;\n- pendant une réforme, deux maquettes coexistent ; chaque promotion dit laquelle elle suit.",
       "resultat": "la formation dispose de ses maquettes, chacune avec ses caractéristiques et son état."
     },
@@ -3995,6 +4018,21 @@
       "scenario": "1. L'utilisateur ouvre la liste des modules de l'année : par défaut, ceux de tout son périmètre (les formations où il a des droits ou des modules) ; il peut la restreindre à une composante, un département ou une formation (0.2.2).\n2. Il la filtre par promotion, parcours, nature ou pôle, ou cherche un module par nom ou par code Apogée (3.1.1) ; il peut ne garder que ses modules (3.1.3).\n3. Il ouvre un module : l'entête, repliée, apparaît au-dessus de la grille, sur le même écran.\n4. Selon ses droits et l'état des promotions, il le modifie (la grille avec UC-4, l'entête avec UC-21) ou le consulte en lecture seule.",
       "variantes": "- ouvrir un module depuis un bilan ou la vérification de la maquette (3.1.2) : un lien ramène au bilan d'origine après la correction ;\n- lecture seule : l'écran dit pourquoi (pas de droit de modification, promotion fermée ou verrouillée, année close) ;\n- module partagé : il apparaît aussi dans les autres formations, avec la mention « partagé avec » sa formation porteuse ;\n- aucun module ne correspond aux filtres : l'outil le dit et rappelle les filtres actifs, dont « Mes modules ».",
       "resultat": "le module est ouvert, en modification ou en lecture seule."
+    },
+    {
+      "code": "UC-35",
+      "titre": "Reprendre les données de la v1",
+      "actions": [
+        "11.3.1",
+        "11.3.2",
+        "11.3.3"
+      ],
+      "acteurs": "l'administrateur.",
+      "declencheur": "mise en service de la v2, avant la préparation de 2027-2028.",
+      "preconditions": "la base de la v1 est lisible ; l'outil v2 est vide ou en essai.",
+      "scenario": "1. L'administrateur lance la reprise à blanc : rien n'est enregistré, l'outil produit un rapport (repris, ignoré, à vérifier).\n2. L'outil reprend les structures et les référentiels de la dernière année (11.3.1) : composantes, départements, formations, promotions, pôles, statuts, types d'enseignement et types de salle.\n3. Il reprend les personnes (11.3.2) : une seule par identifiant CAS ou RH, avec le statut et la décharge de la dernière année.\n4. L'administrateur tranche les cas douteux listés par le rapport, par exemple un même nom avec deux identifiants.\n5. L'outil reprend les modules de 2026-2027 (11.3.3), entête, enseignants et promotions, sans les grilles, comme point de départ de 2027-2028.\n6. Le rapport relu, l'administrateur lance la reprise pour de bon ; le rapport est gardé.",
+      "variantes": "- modules impossibles à reprendre : ils se créent depuis la maquette (3.2.3) ;\n- reprise à refaire : possible tant que rien n'a été saisi dans la v2 ; elle repart d'un outil vide ;\n- donnée de la v1 incomplète (promotion sans formation, par exemple) : ignorée et listée dans le rapport.",
+      "resultat": "la v2 contient les structures, les référentiels, les personnes sans doublon et les modules de départ, avec un rapport de reprise."
     }
   ],
   "donnees": [
@@ -4004,8 +4042,22 @@
       "type": "texte",
       "taille": 50,
       "nature": "elementaire",
-      "contraintes": "obligatoire, unique",
-      "regle": null,
+      "contraintes": "unique ; obligatoire s'il n'y a pas d'identifiant RH (identifiant_rh)",
+      "regle": "Identifiant du CAS de l'université ; pour une personne sans compte CAS, identifiant de son compte local. Ne s'enlève jamais (10/12/2026).",
+      "actions": [
+        "0.1.1",
+        "1.4.1",
+        "1.4.3"
+      ]
+    },
+    {
+      "code": "empreinte_mot_de_passe",
+      "libelle": "empreinte du mot de passe (compte local)",
+      "type": "texte",
+      "taille": 255,
+      "nature": "elementaire",
+      "contraintes": null,
+      "regle": "Vide : pas de connexion locale. Le mot de passe (12 caractères au moins) n'est jamais enregistré, ni affiché, ni journalisé.",
       "actions": [
         "0.1.1"
       ]
@@ -4059,7 +4111,8 @@
       "regle": "Fixée par la composante. L'année choisie au sélecteur (11.1.3) ne dure que la session : elle est oubliée à la déconnexion, à la fermeture du navigateur ou après une période d'inactivité ; la connexion suivante rouvre l'année par défaut.",
       "actions": [
         "0.1.1",
-        "11.1.3"
+        "11.1.3",
+        "11.1.5"
       ]
     },
     {
@@ -4215,7 +4268,8 @@
       "regle": null,
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
@@ -4229,7 +4283,8 @@
       "regle": null,
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
@@ -4243,63 +4298,68 @@
       "regle": null,
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
     {
       "code": "semestres_element",
       "libelle": "semestres de l'élément pédagogique",
-      "type": "à préciser",
+      "type": "liste de semestres",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
-      "regle": null,
+      "contraintes": "au moins un",
+      "regle": "Plusieurs semestres se déclarent explicitement, plus par une valeur vide (2.1.3).",
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
     {
       "code": "parcours_element",
       "libelle": "parcours concernés par l'élément pédagogique",
-      "type": "à préciser",
+      "type": "liste de parcours",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
-      "regle": null,
+      "contraintes": "au moins un, ou « tous les parcours » déclaré explicitement",
+      "regle": "Une valeur vide ne veut plus dire « tous » (2.1.3).",
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
     {
       "code": "ue_element",
       "libelle": "UE de l'élément pédagogique",
-      "type": "à préciser",
+      "type": "liste de références à des UE de la maquette",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
-      "regle": null,
+      "contraintes": "facultatif",
+      "regle": "UE structurées (décidé le 22/12/2026).",
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
     {
       "code": "competences_element",
       "libelle": "compétences de l'élément pédagogique",
-      "type": "à préciser",
+      "type": "liste de références à des compétences de la maquette",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
-      "regle": null,
+      "contraintes": "facultatif",
+      "regle": "Compétences structurées (décidé le 22/12/2026).",
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
@@ -4312,7 +4372,10 @@
       "contraintes": null,
       "regle": "Une valeur par élément et par type ; modifiable après import, car le fichier peut contenir des erreurs.",
       "actions": [
-        "2.1.2"
+        "2.1.2",
+        "2.2.1",
+        "2.2.3",
+        "2.1.11"
       ],
       "aCompleter": true
     },
@@ -4325,7 +4388,8 @@
       "contraintes": null,
       "regle": null,
       "actions": [
-        "2.1.2"
+        "2.1.2",
+        "2.2.2"
       ],
       "aCompleter": true
     },
@@ -4505,7 +4569,8 @@
       "regle": null,
       "actions": [
         "6.1.1",
-        "6.1.2"
+        "6.1.2",
+        "1.4.4"
       ],
       "aCompleter": true
     },
@@ -4519,7 +4584,8 @@
       "regle": null,
       "actions": [
         "6.1.1",
-        "6.1.2"
+        "6.1.2",
+        "1.5.5"
       ],
       "aCompleter": true
     },
@@ -4672,7 +4738,9 @@
       "contraintes": "au moins une",
       "regle": "Ajouter une promotion qui n'a pas cours certaines semaines grise ces semaines dans la grille ; leurs séances sont à replacer (3.4.5).",
       "actions": [
-        "3.4.5"
+        "3.4.5",
+        "3.2.1",
+        "3.2.3"
       ]
     },
     {
@@ -4738,7 +4806,8 @@
       "contraintes": "obligatoire",
       "regle": null,
       "actions": [
-        "7.1.1"
+        "7.1.1",
+        "1.4.4"
       ],
       "aCompleter": true
     },
@@ -4752,7 +4821,8 @@
       "regle": null,
       "actions": [
         "7.1.1",
-        "7.1.2"
+        "7.1.2",
+        "1.5.2"
       ],
       "aCompleter": true
     },
@@ -4780,7 +4850,8 @@
       "regle": null,
       "actions": [
         "7.1.1",
-        "7.1.2"
+        "7.1.2",
+        "1.4.4"
       ],
       "aCompleter": true
     },
@@ -4793,7 +4864,8 @@
       "contraintes": "obligatoire si heures de décharge",
       "regle": null,
       "actions": [
-        "7.1.1"
+        "7.1.1",
+        "1.4.4"
       ],
       "aCompleter": true
     },
@@ -4870,7 +4942,8 @@
       "contraintes": "obligatoire ; une seule",
       "regle": "La formation où le module est créé ; elle place le module dans l'arbre des droits et dans son budget (3.2.1).",
       "actions": [
-        "3.4.1"
+        "3.4.1",
+        "3.2.1"
       ]
     },
     {
@@ -5144,6 +5217,21 @@
       "aCompleter": true
     },
     {
+      "code": "parcours_maquette",
+      "libelle": "parcours déclarés par la maquette",
+      "type": "liste de textes",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; un parcours une seule fois",
+      "regle": "Les promotions qui suivent la maquette et ses éléments choisissent leur parcours dans cette liste (décidé le 22/12/2026).",
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "2.1.3",
+        "1.2.1"
+      ]
+    },
+    {
       "code": "etat_maquette",
       "libelle": "état de la maquette (en projet, votée)",
       "type": "liste de valeurs",
@@ -5187,14 +5275,15 @@
     {
       "code": "modalite_element",
       "libelle": "modalités concernées par l'élément pédagogique (formation initiale, alternance…)",
-      "type": "à préciser",
+      "type": "liste de modalités",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
+      "contraintes": "au moins une, ou « toutes les modalités » déclaré explicitement",
       "regle": "Avec le semestre et le parcours, dit quelles promotions l'élément concerne.",
       "actions": [
         "2.1.2",
-        "2.1.3"
+        "2.1.3",
+        "2.1.4"
       ],
       "aCompleter": true
     },
@@ -5240,6 +5329,661 @@
         "0.3.2"
       ],
       "aCompleter": false
+    },
+    {
+      "code": "nom_composante",
+      "libelle": "nom de la composante",
+      "type": "texte",
+      "taille": 80,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique",
+      "regle": "Renommer s'affiche partout ; l'historique garde l'ancien nom (UC-14).",
+      "actions": [
+        "1.1.6"
+      ]
+    },
+    {
+      "code": "nom_departement",
+      "libelle": "nom du département",
+      "type": "texte",
+      "taille": 80,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique dans la composante",
+      "regle": "Niveau facultatif : une composante peut ne pas avoir de département (T6).",
+      "actions": [
+        "1.1.6"
+      ]
+    },
+    {
+      "code": "organisation_archivee",
+      "libelle": "composante ou département archivé",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "non par défaut",
+      "regle": "Refusé tant que des formations ou des personnes y sont rattachées pour une année non close ; désarchivage par l'administrateur.",
+      "actions": [
+        "1.1.6"
+      ]
+    },
+    {
+      "code": "nom_formation",
+      "libelle": "libellé de la formation",
+      "type": "texte",
+      "taille": 80,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3"
+      ]
+    },
+    {
+      "code": "type_formation",
+      "libelle": "type de la formation (BUT, licence pro, DU…)",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "1.1.2",
+        "1.1.3"
+      ]
+    },
+    {
+      "code": "code_diplome",
+      "libelle": "code diplôme de la formation (Apogée puis Pégase)",
+      "type": "texte",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "unique",
+      "regle": "Déjà utilisé : refus, l'outil montre la formation existante (UC-13).",
+      "actions": [
+        "1.1.2",
+        "1.1.3"
+      ]
+    },
+    {
+      "code": "code_hyperplanning_formation",
+      "libelle": "code Hyperplanning de la formation",
+      "type": "texte",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": null,
+      "actions": [
+        "1.1.2",
+        "1.1.3"
+      ]
+    },
+    {
+      "code": "rattachement_formation",
+      "libelle": "composante et département de la formation",
+      "type": "référence à une composante et, s'il existe, à un département",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "composante obligatoire",
+      "regle": "Changer de rattachement ne réécrit pas les années passées : services et paiements déjà faits restent à l'ancien département (1.1.6).",
+      "actions": [
+        "1.1.2",
+        "1.1.3",
+        "1.1.6"
+      ]
+    },
+    {
+      "code": "nom_pole",
+      "libelle": "libellé du pôle",
+      "type": "texte",
+      "taille": 60,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique dans la formation",
+      "regle": "Commun à toutes les années ; utilisé, il se désactive au lieu d'être supprimé.",
+      "actions": [
+        "1.5.1"
+      ]
+    },
+    {
+      "code": "couleur_pole",
+      "libelle": "couleur du pôle",
+      "type": "couleur (#rrggbb)",
+      "taille": 7,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": null,
+      "actions": [
+        "1.5.1"
+      ]
+    },
+    {
+      "code": "groupe_poles",
+      "libelle": "groupe de pôles",
+      "type": "texte",
+      "taille": 60,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": "Réunit plusieurs pôles pour le suivi du budget (UC-18).",
+      "actions": [
+        "1.5.1"
+      ]
+    },
+    {
+      "code": "semestre_promotion",
+      "libelle": "semestre de la promotion",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; l'un des semestres de la maquette suivie",
+      "regle": "Semestre, parcours et modalité identifient la promotion dans sa formation pour une année : un doublon est refusé (UC-15).",
+      "actions": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "parcours_promotion",
+      "libelle": "parcours de la promotion",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif : promotion sans parcours",
+      "regle": null,
+      "actions": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "modalite_promotion",
+      "libelle": "modalité de la promotion (formation initiale, alternance…)",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "libelle_promotion",
+      "libelle": "libellé de la promotion",
+      "type": "texte",
+      "taille": 80,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Proposé à partir du semestre, du parcours et de la modalité ; modifiable.",
+      "actions": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "code_hyperplanning_promotion",
+      "libelle": "code Hyperplanning de la promotion",
+      "type": "texte",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; nécessaire à l'export",
+      "regle": "Remplace le numéro ADE.",
+      "actions": [
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "semaines_promotion",
+      "libelle": "semaines où la promotion a cours",
+      "type": "liste de semaines",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "toutes les semaines de l'année par défaut",
+      "regle": "Retirer une semaine qui contient des séances : l'outil montre ce qui serait perdu et demande confirmation ; annulable.",
+      "actions": [
+        "1.2.4"
+      ]
+    },
+    {
+      "code": "volume_maximal_semaine",
+      "libelle": "volume horaire maximal par semaine",
+      "type": "décimal (heures étudiant)",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif à chaque niveau ; 33 h par défaut pour la composante",
+      "regle": "Une valeur par année, en cascade composante › département › formation › promotion : un niveau sans valeur hérite du niveau au-dessus (R2).",
+      "actions": [
+        "1.2.5"
+      ]
+    },
+    {
+      "code": "plafond_semaine_promotion",
+      "libelle": "plafond d'une semaine, pour une promotion",
+      "type": "décimal (heures étudiant)",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; vide = volume maximal de la promotion",
+      "regle": "Le réglage de l'utilisateur l'emporte ; un férié ou une fermeture signale la semaine sans changer son plafond.",
+      "actions": [
+        "1.2.5"
+      ]
+    },
+    {
+      "code": "premier_lundi_annee",
+      "libelle": "premier lundi de l'année universitaire",
+      "type": "date",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; un lundi",
+      "regle": "Les semaines de l'année en découlent ; modifiable tant que rien n'est planifié (UC-30).",
+      "actions": [
+        "1.3.1",
+        "11.1.1"
+      ]
+    },
+    {
+      "code": "date_ferie",
+      "libelle": "jour férié",
+      "type": "date",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "unique dans l'année",
+      "regle": "Calculé pour l'année (Pâques, Ascension et Pentecôte compris), puis vérifié et corrigé si besoin ; signale la semaine sans changer son plafond.",
+      "actions": [
+        "1.3.2"
+      ]
+    },
+    {
+      "code": "commentaire_semaine",
+      "libelle": "commentaire d'une semaine",
+      "type": "texte",
+      "taille": 255,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": "Un commentaire pour toute la composante, un par promotion.",
+      "actions": [
+        "1.3.5"
+      ]
+    },
+    {
+      "code": "nom_personne",
+      "libelle": "nom de la personne",
+      "type": "texte",
+      "taille": 60,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Un nom proche d'une personne existante est signalé avant la création (1.4.3).",
+      "actions": [
+        "1.4.1",
+        "1.4.3"
+      ]
+    },
+    {
+      "code": "prenom_personne",
+      "libelle": "prénom de la personne",
+      "type": "texte",
+      "taille": 60,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "1.4.1",
+        "1.4.3"
+      ]
+    },
+    {
+      "code": "identifiant_rh",
+      "libelle": "identifiant RH de la personne",
+      "type": "texte",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "unique ; obligatoire s'il n'y a pas d'identifiant CAS",
+      "regle": "Pour un vacataire extérieur sans compte CAS.",
+      "actions": [
+        "1.4.1",
+        "1.4.3"
+      ]
+    },
+    {
+      "code": "telephone_personne",
+      "libelle": "téléphone de la personne",
+      "type": "texte",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": null,
+      "actions": [
+        "1.4.3"
+      ]
+    },
+    {
+      "code": "intervention",
+      "libelle": "personne disponible dans une formation pour une année",
+      "type": "référence à une personne et à une formation, pour une année",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "une seule par personne, formation et année",
+      "regle": "Rend la personne disponible dans l'entête des modules ; ne donne aucun droit ; se retire seulement si elle n'est choisie dans aucun module de l'année.",
+      "actions": [
+        "1.4.2"
+      ]
+    },
+    {
+      "code": "personne_active",
+      "libelle": "personne active une année",
+      "type": "booléen",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Oui si elle a, cette année-là, un statut, un rattachement, une intervention ou un droit ; la recherche propose les personnes actives l'année choisie ou la précédente.",
+      "actions": [
+        "1.4.1"
+      ]
+    },
+    {
+      "code": "nom_statut",
+      "libelle": "libellé du statut",
+      "type": "texte",
+      "taille": 60,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique",
+      "regle": null,
+      "actions": [
+        "1.5.2"
+      ]
+    },
+    {
+      "code": "plafond_service_statut",
+      "libelle": "plafond de service du statut sans dérogation, pour une année",
+      "type": "décimal",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": "Une valeur par année, reprise de l'année précédente.",
+      "actions": [
+        "1.5.2"
+      ]
+    },
+    {
+      "code": "statut_compte_budget",
+      "libelle": "statut compté dans le budget",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "oui par défaut",
+      "regle": "Non pour les « gratuits ».",
+      "actions": [
+        "1.5.2"
+      ]
+    },
+    {
+      "code": "statut_paye_facture",
+      "libelle": "statut payé sur facture",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "non par défaut",
+      "regle": null,
+      "actions": [
+        "1.5.2"
+      ]
+    },
+    {
+      "code": "statut_permanent",
+      "libelle": "statut permanent",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Pour un non-permanent, le prévisionnel déclaré ne peut pas être dépassé à la mise en paiement (10.2.1).",
+      "actions": [
+        "1.5.2"
+      ]
+    },
+    {
+      "code": "nom_type_enseignement",
+      "libelle": "type d'enseignement (CM, TD, TP, contrôle…)",
+      "type": "texte",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique",
+      "regle": "Commun à toutes les années ; utilisé, il se désactive au lieu d'être supprimé.",
+      "actions": [
+        "1.5.4"
+      ]
+    },
+    {
+      "code": "durees_standard_type",
+      "libelle": "durées standard d'un type d'enseignement",
+      "type": "liste de durées (heures)",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins une",
+      "regle": "Proposées dans l'entête du module (3.4.2).",
+      "actions": [
+        "1.5.4"
+      ]
+    },
+    {
+      "code": "type_regroupe_avec",
+      "libelle": "type avec lequel un type est regroupé dans l'affichage des services",
+      "type": "référence à un type d'enseignement",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; le contrôle avec le cours par défaut",
+      "regle": "Ne change ni la grille ni le paiement (10/12/2026).",
+      "actions": [
+        "1.5.4"
+      ]
+    },
+    {
+      "code": "nom_type_salle",
+      "libelle": "libellé du type de salle",
+      "type": "texte",
+      "taille": 40,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; unique",
+      "regle": "Commun à toutes les années ; utilisé, il se désactive au lieu d'être supprimé.",
+      "actions": [
+        "1.5.5"
+      ]
+    },
+    {
+      "code": "nombre_salles_type",
+      "libelle": "nombre de salles d'un type, pour une année",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; positif",
+      "regle": "Saisi par la composante ou le département, en cascade (R2) ; sert au contrôle de l'occupation (4.3.1).",
+      "actions": [
+        "1.5.5"
+      ]
+    },
+    {
+      "code": "module_element",
+      "libelle": "élément de maquette du module",
+      "type": "référence à un élément pédagogique",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au plus un par maquette ; aucun pour un module hors maquette",
+      "regle": "Le code, le libellé et les heures en sont repris à la création.",
+      "actions": [
+        "3.2.1",
+        "3.2.2",
+        "3.2.3"
+      ]
+    },
+    {
+      "code": "module_jumeau_de",
+      "libelle": "module dont celui-ci est le jumeau",
+      "type": "référence à un module",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": "Même élément, mêmes types et mêmes enseignants, pour un autre public ; grille vide à la création.",
+      "actions": [
+        "3.2.2"
+      ]
+    },
+    {
+      "code": "rattachement_personne",
+      "libelle": "rattachement de la personne pour une année",
+      "type": "référence à un département ou une composante, ou « Autre formation de l'établissement », ou « Extérieur à l'établissement »",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "un par personne et par année",
+      "regle": "Le département de rattachement est prévenu de tout changement de statut ou de décharge fait par une autre formation (1.4.4).",
+      "actions": [
+        "1.4.5",
+        "1.4.4"
+      ]
+    },
+    {
+      "code": "etape_maquette",
+      "libelle": "étape de la maquette (VET) : année, parcours, modalité, libellé, code Apogée",
+      "type": "enregistrement",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins une par maquette ; code unique",
+      "regle": "Un onglet du fichier de l'université. Les promotions se rattachent à un semestre d'une étape.",
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "effectif_etape",
+      "libelle": "effectif d'une étape (inscrits, prévision)",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": null,
+      "actions": [
+        "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "ue_maquette",
+      "libelle": "UE d'un semestre d'une étape : libellé, code Apogée",
+      "type": "enregistrement",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "code unique dans la maquette",
+      "regle": "En BUT, une UE par compétence et par semestre.",
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "ects_ue",
+      "libelle": "ECTS d'une UE",
+      "type": "décimal",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Total attendu : 30 par semestre.",
+      "actions": [
+        "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "coefficient_module_ue",
+      "libelle": "coefficient d'un module dans une UE",
+      "type": "décimal",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "positif ; vide = le module ne compte pas dans cette UE",
+      "regle": "Total attendu : 100 par UE. Remplace la décision « pas de coefficients » de 2.1.3 : le fichier de l'université les demande.",
+      "actions": [
+        "2.1.3",
+        "2.1.4",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "groupes_type_etape",
+      "libelle": "nombre de groupes d'un type d'enseignement, pour un module et une étape",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "proposé d'après l'étape ; obligatoire s'il y a des heures",
+      "regle": "Sert au volume en heures équivalent TD : heures × groupes (CM × 1,5).",
+      "actions": [
+        "2.2.1",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "section_cnu",
+      "libelle": "section CNU d'un module (principale, secondaire)",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "principale obligatoire pour un module porté",
+      "regle": null,
+      "actions": [
+        "2.1.3",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "modalite_evaluation",
+      "libelle": "modalités de contrôle des connaissances d'un module (sessions 1 et 2)",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "contrôle continu intégral par défaut",
+      "regle": null,
+      "actions": [
+        "2.1.3",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "mutualise_affiche",
+      "libelle": "« Enseignement mutualisé » dans le fichier de l'université",
+      "type": "booléen",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Oui si le module compte dans plusieurs UE ou s'il est partagé avec une autre étape ; déduit, jamais saisi.",
+      "actions": [
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "competences_maquette",
+      "libelle": "compétences de la maquette",
+      "type": "liste de textes",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; une compétence une seule fois dans la maquette",
+      "regle": null,
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "mode_calcul_suivi",
+      "libelle": "mode de calcul des heures de suivi pédagogique d'un élément",
+      "type": "liste de valeurs : forfait, par groupe, par étudiant",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire si l'élément a des heures de suivi",
+      "regle": "Se choisit sur chaque élément (décidé le 22/12/2026).",
+      "actions": [
+        "2.2.1"
+      ]
     }
   ],
   "exigences": [
@@ -5316,7 +6060,7 @@
     {
       "code": "NF1",
       "categorie": "non-fonctionnelle",
-      "titre": "Sécurité : authentification CAS, droits vérifiés côté serveur sur chaque action",
+      "titre": "Sécurité : authentification par le CAS ou un compte local, droits vérifiés côté serveur sur chaque action",
       "texte": "Critère de validation : Aucun écran sans connexion ; tests d'autorisation automatisés pour chaque domaine, niveau et périmètre, et pour l'enseignant",
       "ordre": 11
     },
@@ -5395,6 +6139,10 @@
     {
       "terme": "Maquette",
       "definition": "ensemble des éléments pédagogiques d'une formation (par exemple les trois années d'un BUT), voté par la CSVU ; elle a un nom, un numéro de version, un état (en projet ou votée) et une première année d'application, indicative. Plusieurs maquettes d'une formation peuvent coexister : chaque promotion est rattachée à celle qu'elle suit. Une nouvelle version est une nouvelle maquette, copiée de la précédente."
+    },
+    {
+      "terme": "Étape (VET)",
+      "definition": "version d'étape au sens d'Apogée : une année d'études d'une formation, pour un parcours et, si besoin, une modalité (BUT 1 ; BUT 3 parcours A en alternance). La maquette est faite d'étapes ; le fichier de l'université a un onglet par étape. À ne pas confondre avec la promotion, public réel d'une année."
     },
     {
       "terme": "Élément pédagogique",
@@ -6345,6 +7093,109 @@
         "0.1.1",
         "0.2.2"
       ]
+    },
+    {
+      "texte": "Comment se connecter tant que le CAS de l'université n'est pas joignable depuis l'hébergement (o2switch) ?",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "dateDecision": "2026-12-22",
+      "reponse": "La page de connexion propose le CAS ou un compte local (identifiant et mot de passe). Le CAS est affiché mais désactivé, jusqu'à l'installation sur le serveur de l'IUT.",
+      "actions": [
+        "0.1.1"
+      ]
+    },
+    {
+      "texte": "Donner des droits (itération 2) suppose que la personne existe, mais sa création (1.4.3) n'arrive qu'à l'itération 3 : faut-il avancer une création simple (nom, prénom, identifiant, courriel) depuis la liste « Gérer les droits », et qui peut créer une personne ou lui ouvrir un compte local ?",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "reponse": "Non : la création d'une personne (1.4.3) reste à l'itération 3, qui suivra très vite. D'ici là, les personnes et les comptes locaux se créent par l'administration, sur le serveur.",
+      "dateDecision": "2026-12-22",
+      "actions": [
+        "0.3.1",
+        "1.4.3"
+      ]
+    },
+    {
+      "texte": "Une fois le CAS actif, on prévoit de garder les comptes locaux (identifiant et mot de passe), pour les vacataires sans compte CAS et pour le dépannage : y voyez-vous un inconvénient, et comment ces vacataires accédaient-ils à la v1 ?",
+      "destinataire": "ancien-developpeur",
+      "statut": "ouverte",
+      "reponse": null,
+      "dateDecision": null,
+      "actions": [
+        "0.1.1",
+        "1.4.3"
+      ]
+    },
+    {
+      "texte": "D'où vient la liste des parcours proposée quand on crée une promotion ou un élément de maquette ?",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "dateDecision": "2026-12-22",
+      "reponse": "De la maquette : chacune déclare ses parcours ; ses éléments et les promotions qui la suivent choisissent dans cette liste.",
+      "actions": [
+        "1.2.1",
+        "2.1.3",
+        "2.1.8"
+      ]
+    },
+    {
+      "texte": "Comment remplir une maquette dans la v2 ?",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "dateDecision": "2026-12-22",
+      "reponse": "Par un formulaire en plusieurs étapes, à plusieurs en même temps, d'où l'outil génère le fichier Excel demandé par l'université. Dès l'itération 3.",
+      "actions": [
+        "2.1.8",
+        "2.1.11",
+        "2.2.1"
+      ]
+    },
+    {
+      "texte": "Où se saisissent les heures d'un élément de maquette ? Pistes : dans la maquette, puis reprises et ajustées pour chaque promotion ; dans la maquette seulement, les mêmes pour toutes les promotions qui la suivent ; par promotion seulement. De la réponse dépendent la modalité portée par l'élément (2.1.3), la comparaison entre la planif et la maquette (3.6.1, 5.1) et la création des modules (3.2.3).",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "dateDecision": "2026-12-22",
+      "reponse": "Par étape (VET) : une étape décrit une année d'études, un parcours et, si besoin, une modalité, comme dans le fichier de l'université. Les heures d'un module se saisissent une fois par étape. L'initial et l'alternance ont une étape commune (BUT 2) ou deux (BUT 3), selon la formation.",
+      "actions": [
+        "2.2.1",
+        "2.1.3",
+        "3.2.3",
+        "3.6.1"
+      ]
+    },
+    {
+      "texte": "Le surplus (2.2.2) se calcule avec le nombre de groupes : l'étape de la maquette en porte un, la promotion aussi. Garde-t-on le surplus, et avec quels groupes ?",
+      "destinataire": "a-trancher",
+      "statut": "ouverte",
+      "dateDecision": null,
+      "reponse": null,
+      "actions": [
+        "2.2.2"
+      ]
+    },
+    {
+      "texte": "Les premières maquettes viennent-elles de l'import du fichier Excel de l'université déjà rempli, plutôt que de la v1 ? L'import (2.1.2) passerait à l'itération 3. Une promotion reprise doit suivre une maquette (1.2.1).",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "dateDecision": "2026-12-22",
+      "reponse": "On peut saisir la maquette ou l'importer depuis le fichier Excel de l'université déjà rempli ; l'import (2.1.2) passe à l'itération 3.",
+      "actions": [
+        "2.1.2",
+        "2.1.8",
+        "11.3.1"
+      ]
+    },
+    {
+      "texte": "Mutualisation et portage se choisissent-ils par type d'enseignement plutôt que par module ? Dans le fichier 2026-2027 du BUT Informatique, un CM commun aux deux parcours est compté chez un seul (0 groupe chez l'autre, commentaire « CM porté par… »), alors que TD et TP restent à chacun.",
+      "destinataire": "a-trancher",
+      "statut": "tranchee",
+      "dateDecision": "2026-12-22",
+      "reponse": "Oui : pour chaque module mutualisé, on coche les types communs (CM, TD, TP), le CM étant coché par défaut, et on choisit l'étape qui porte. Les autres types restent à chaque étape.",
+      "actions": [
+        "2.2.1",
+        "2.1.11",
+        "3.4.6"
+      ]
     }
   ],
   "objectifs": [
@@ -6428,7 +7279,7 @@
     {
       "numero": 3,
       "nom": "Configurer et reprendre les données",
-      "objectif": "Reprendre les données de la v1 et gérer ce qui entoure les modules : formations, promotions, calendrier, enseignants, référentiels, maquette saisie à la main, création des modules, année."
+      "objectif": "Reprendre les données de la v1 et gérer ce qui entoure les modules : formations, promotions, calendrier, enseignants, référentiels, maquette saisie ou importée du fichier de l'université, création des modules, année."
     },
     {
       "numero": 4,
@@ -6453,7 +7304,7 @@
     {
       "numero": 8,
       "nom": "Compléter",
-      "objectif": "Budget, tableau de bord des services, import Excel de la maquette, fermetures, écarts, outils d'administration."
+      "objectif": "Budget, tableau de bord des services, fermetures, écarts, outils d'administration."
     }
   ]
 }
