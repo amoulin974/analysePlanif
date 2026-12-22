@@ -1374,10 +1374,10 @@
     },
     {
       "code": "2.1.1",
-      "nom": "Générer le fichier Excel vide de la maquette",
+      "nom": "Exporter une étape de la maquette en Excel",
       "qui": null,
       "v1": null,
-      "v2": "v2 : modèle pré-rempli pour la maquette (semestres, parcours, modalités, natures), avec une ligne par élément et une colonne d'heures par type",
+      "v2": "v2 (décidé le 23/12/2026) : un classeur Excel par étape (VET), pré-rempli avec ce qui est déjà saisi, un onglet par pas du formulaire (UE, modules, coefficients, heures), les deux semestres. Une étape vide donne un modèle à remplir. Ce fichier de travail se modifie dans Excel puis se réimporte (2.1.2) ; il est distinct du fichier de l'université (2.1.11). L'outil garde une copie de l'étape au moment de l'export, pour savoir au retour ce qui a changé de chaque côté.",
       "tache": "2.1",
       "ordre": 4,
       "colonne": "v2-minimum",
@@ -1391,14 +1391,14 @@
         "perimetre": "formation",
         "enseignant": false
       },
-      "iteration": 8
+      "iteration": 3
     },
     {
       "code": "2.1.2",
       "nom": "Importer la maquette depuis le fichier Excel",
       "qui": null,
       "v1": null,
-      "v2": "v2 : import dans une maquette choisie (2.1.8) ; contrôle avant import, erreurs signalées ligne par ligne ; lignes rapprochées des éléments existants par leur code ; un élément absent du fichier est supprimé s'il n'a aucun module rattaché, sinon gardé et signalé (2.1.5) ; maquette votée : modifications tracées Avancé à l'itération 3 (décidé le 22/12/2026) : le fichier importé est celui de l'université, déjà rempli, un onglet par étape. L'outil propose une correction pour ce qu'il peut déduire (semestre oublié, d'après l'UE ; CM mutualisé compté deux fois ; « Enseign. porté » à « non » alors que seul le CM est porté ailleurs, ce qui oublie les TD et TP) ; rien n'est importé tant qu'une erreur reste sans réponse.",
+      "v2": "v2 : import dans une maquette choisie (2.1.8) ; contrôle avant import, erreurs signalées ligne par ligne ; lignes rapprochées des éléments existants par leur code ; un élément absent du fichier est supprimé s'il n'a aucun module rattaché, sinon gardé et signalé (2.1.5) ; maquette votée : modifications tracées Avancé à l'itération 3 (décidé le 22/12/2026) : le fichier importé est celui de l'université, déjà rempli, un onglet par étape. L'outil propose une correction pour ce qu'il peut déduire (semestre oublié, d'après l'UE ; CM mutualisé compté deux fois ; « Enseign. porté » à « non » alors que seul le CM est porté ailleurs, ce qui oublie les TD et TP) ; rien n'est importé tant qu'une erreur reste sans réponse. Réimport du fichier d'une étape (2.1.1, décidé le 23/12/2026) : l'outil compare le fichier, la planif et la copie faite à l'export. Il montre chaque changement avant et après, à cocher ; demande de choisir quand une même donnée a changé des deux côtés ; demande confirmation avant de retirer une ligne absente du fichier ; ne reprend pas les heures portées par une autre étape. L'import s'annule en une fois. Le fichier d'une autre étape ou d'un ancien modèle est refusé.",
       "tache": "2.1",
       "ordre": 5,
       "colonne": "v2-minimum",
@@ -3507,8 +3507,8 @@
       "acteurs": "toute personne qui a la modification en planification sur la formation.",
       "declencheur": "une maquette vient d'être créée (2.1.8), ou une modification votée doit être reportée en masse.",
       "preconditions": "la maquette existe (2.1.8) ; types d'enseignement et natures sont paramétrés (1.5).",
-      "scenario": "1. L'acteur génère le fichier pré-rempli pour la maquette : semestres, parcours, modalités et natures possibles, une ligne par élément déjà présent, une colonne d'heures par type.\n2. Il le remplit hors de l'outil puis le dépose.\n3. L'outil contrôle chaque ligne : colonnes attendues, code unique, nature, semestre, parcours et modalité connus, heures numériques et positives.\n4. Il affiche le rapport : lignes valides, lignes en erreur avec leur raison et, si la maquette contient déjà des éléments, ce qui sera ajouté, modifié, inchangé ou supprimé, les lignes étant rapprochées des éléments par leur code.\n5. L'acteur confirme ; l'outil enregistre les éléments et leurs heures par type dans la maquette et journalise l'import.",
-      "variantes": "- lignes en erreur : rien n'est importé tant qu'il reste une erreur ; la liste des problèmes est affichée à l'écran, l'acteur corrige le fichier et recommence ;\n- maquette votée : l'import reste possible, chaque modification est tracée (2.1.4) ;\n- maquette copiée de la précédente : un élément copié dont le code figure dans le fichier est mis à jour et garde son lien « copié de » ;\n- un élément disparaît du fichier alors qu'un module y est rattaché : il n'est pas supprimé, l'outil liste les modules rattachés (2.1.5) ; sans module rattaché, il est supprimé ;\n- fichier d'une autre maquette ou d'un ancien modèle : refus.",
+      "scenario": "1. L'acteur exporte une étape de la maquette (2.1.1) : un classeur pré-rempli, avec un onglet pour les UE, les modules, les coefficients et les heures. Il peut aussi partir du fichier de l'université, avec un onglet par étape.\n2. Il le modifie dans Excel puis le dépose.\n3. L'outil contrôle chaque ligne : colonnes attendues, code unique, semestre, UE et section CNU connus, heures numériques et positives.\n4. Il affiche les changements, les lignes étant rapprochées par leur code : valeur dans la planif et valeur dans le fichier, lignes ajoutées, lignes absentes du fichier. Il demande une réponse pour chaque erreur, chaque donnée modifiée des deux côtés depuis l'export et chaque ligne absente du fichier.\n5. L'acteur décoche ce qu'il ne veut pas reprendre et confirme ; l'outil enregistre les changements retenus et journalise l'import, qui s'annule en une fois.",
+      "variantes": "- valeur en erreur : l'acteur garde la valeur de la planif, ou corrige le fichier et recommence ; rien n'est importé tant qu'un point reste sans réponse ;\n- heures portées par une autre étape : elles ne sont pas reprises, l'outil le signale ;\n- maquette votée : l'import reste possible, chaque modification est tracée (2.1.4) ;\n- maquette copiée de la précédente : un élément copié dont le code figure dans le fichier est mis à jour et garde son lien « copié de » ;\n- un élément disparaît du fichier alors qu'un module y est rattaché : il n'est pas supprimé, l'outil liste les modules rattachés (2.1.5) ; sans module rattaché, il est supprimé ;\n- fichier d'une autre maquette ou d'un ancien modèle : refus.",
       "resultat": "la maquette contient ses éléments et leurs heures par type ; l'import est journalisé."
     },
     {

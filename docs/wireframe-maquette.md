@@ -14,6 +14,7 @@ Fichiers : `templates/wireframe/maquette.html.twig`, `public/js/wireframe-maque
 - Les heures de projet vont sur la ligne « Encadrement pédagogique », présente dans chaque semestre de chaque étape, hors UE ; elles ne sont pas forcément devant les étudiants. Pas d'heures de projet par module.
 - Pour chaque module : le type d'enseignement (présentiel par défaut, distanciel, hybride) et un commentaire facultatif, repris dans le fichier (23/12/2026).
 - Pour l'instant, toute maquette est considérée comme votée ; ses modifications sont tracées (23/12/2026).
+- Chaque étape s'exporte dans un fichier Excel, que l'on modifie puis réimporte ; ses modifications sont prises en compte (23/12/2026).
 - Initiaux et alternants sont dans la même étape ou dans des étapes différentes, selon les années : le partage est possible entre toutes les étapes d'une même année.
 
 ## Ergonomie (relectures ergonome et webdesigner, recommandations acceptées le 22/12/2026)
@@ -27,11 +28,12 @@ Fichiers : `templates/wireframe/maquette.html.twig`, `public/js/wireframe-maque
 - Module commun d'après son numéro mais non partagé : on répond « partager » ou « garder séparé ».
 - Retrait : confirmation sur place si des données sont perdues, puis « Annuler ». Une étape ou un module qui porte des heures communes ne se retire pas avant d'avoir changé l'étape qui porte.
 - Import : chaque point du fichier demande une réponse ; rien n'est importé avant.
+- Fichier d'une étape (bouton « Excel ») : un onglet par pas, distinct du fichier de l'université. Au retour, comparaison à trois (copie faite à l'export, planif, fichier) : changements avant et après à cocher ; choix demandé si les deux côtés ont changé, si une ligne manque ou si une valeur est fausse ; heures portées ailleurs non reprises ; import annulable.
 - Fichier définitif seulement s'il ne reste rien à corriger ni à remplir ; un brouillon est toujours possible.
 
 ## À maquetter plus tard
 
-- Import : détail avant et après, correction par soi-même, annulation de l'import.
+- Import du fichier de l'université : même détail avant et après, et même annulation, que pour le fichier d'une étape.
 - Saisie à plusieurs (présence sur l'étape et la case, conflit) et collage depuis Excel.
 - L'état « en projet » et le passage à « votée ».
 - Le travail personnel ne figure pas dans le fichier de l'université : gardé dans la planif seulement.

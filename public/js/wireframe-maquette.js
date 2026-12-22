@@ -141,7 +141,7 @@
             <div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Étape</th><th scope="col">Code</th><th scope="col" class="mq-d">Effectif prévu</th>${PAS.map(([, l], i) => `<th scope="col">${i + 1}. ${l}</th>`).join('')}<th scope="col" class="mq-d">HeTD portées</th><th scope="col"><span class="pm-sr">Actions</span></th></tr></thead><tbody>
             ${E.map((e) => `<tr><th scope="row"><button type="button" class="pm-lien mq-fort" data-e="${e.id}" data-p="ue">${esc(nomE(e))}</button></th><td><code>${esc(e.code)}</code></td><td class="mq-d">${num(`eff|${e.id}`, e.effectif, `Effectif prévu, ${nomE(e)}`)}</td>
                 ${PAS.map(([k, l]) => { const x = etatPas(e, k); return `<td><button type="button" class="mq-pas" data-e="${e.id}" data-p="${k}" data-sem="${semA(e, k)}" aria-label="${esc(`${l}, ${nomE(e)} : ${x.t}`)}">${pastille(x)}</button></td>`; }).join('')}
-                <td class="mq-d">${nbr(totalE(e))}</td><td>${lecture ? '' : `<span class="mq-act">${pasVide(e, 'modules') ? copier(e) : ''}<button type="button" class="pm-btn pm-petit" data-mod="${e.id}" aria-expanded="${ouvert === e.id}" aria-label="${esc(`Modifier ${nomE(e)}`)}">Modifier</button></span>`}</td></tr>${ouvert === e.id ? `<tr><td colspan="9">${formEtape(e)}</td></tr>` : ''}`).join('')}
+                <td class="mq-d">${nbr(totalE(e))}</td><td>${lecture ? '' : `<span class="mq-act">${pasVide(e, 'modules') ? copier(e) : ''}<button type="button" class="pm-btn pm-petit" data-mod="${e.id}" aria-expanded="${ouvert === e.id}" aria-label="${esc(`Modifier ${nomE(e)}`)}">Modifier</button><button type="button" class="pm-btn pm-petit" data-xl="${e.id}" aria-label="${esc(`Fichier Excel de ${nomE(e)}`)}">Excel…</button></span>`}</td></tr>${ouvert === e.id ? `<tr><td colspan="9">${formEtape(e)}</td></tr>` : ''}`).join('')}
             </tbody><tfoot><tr><th scope="row" colspan="7">Total de la maquette</th><td class="mq-d"><strong>${nbr(E.reduce((t, e) => t + totalE(e), 0))}</strong></td><td></td></tr></tfoot></table></div>
             <div class="mq-bas"><button type="button" class="pm-btn" data-a="ajout"${ro()}>+ Ajouter une étape</button>${suite && !lecture ? `<button type="button" class="pm-btn pm-principal mq-fin" data-e="${suite[0].id}" data-p="${suite[1]}" data-sem="${semA(...suite)}">Continuer${N}: ${esc(nomE(suite[0]))}, semestre ${suite[0].sem[semA(...suite)].s}, ${PAS.find(([k]) => k === suite[1])[1]} →</button>` : ''}</div>
             ${ouvert === 'ajout' ? formEtape() : ''}</section>`;
@@ -149,7 +149,7 @@
     const totalE = (e) => e.sem.reduce((t, s) => t + s.mod.reduce((u, m) => u + hetd(e, s, m), 0) + s.hors.reduce((u, x) => u + hetdHors(e, x), 0), 0);
     function copier(e) {
         const src = E.filter((x) => x.nom === e.nom && !pasVide(x, 'modules')).sort((a, b) => (b.parcours === e.parcours) - (a.parcours === e.parcours));
-        return src.length ? `<button type="button" class="pm-btn pm-petit" data-copie="${e.id}|${src[0].id}" aria-label="${esc(`Copier ${nomE(src[0])} dans ${nomE(e)}`)}">Copier «${N}${esc(court(src[0]))}${N}»</button>` : '';
+        return src.length ? `<button type="button" class="pm-btn pm-petit" data-copie="${e.id}|${src[0].id}" aria-label="${esc(`Copier ${nomE(src[0])} dans ${nomE(e)}`)}">Copier «${N}${esc(court(src[0]).replace('parcours ', ''))}${N}»</button>` : '';
     }
     const opt = (l, v) => l.map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
     const formEtape = (e) => `<form class="mq-form" id="f-etape" data-id="${e?.id || ''}" aria-label="${e ? esc(`Modifier ${nomE(e)}`) : 'Ajouter une étape'}">${e ? `<strong>${e.nom}</strong>` : `<label>Année <select name="nom">${opt([['BUT 1', 'BUT 1'], ['BUT 2', 'BUT 2'], ['BUT 3', 'BUT 3']])}</select></label>`}<label>Parcours <input name="parcours" size="4" placeholder="aucun" value="${esc(e?.parcours)}"></label><label>Modalité <select name="modalite">${opt([['', 'commune'], ['initial', 'initial'], ['alternance', 'alternance']], e?.modalite)}</select></label><label>Code Apogée <input name="code" size="12" value="${esc(e?.code)}"></label>${e ? '' : '<label>Effectif <input name="effectif" size="4" inputmode="numeric"></label>'}<button type="submit" class="pm-btn pm-principal">${e ? 'Valider' : 'Ajouter'}</button><button type="button" class="pm-btn" data-a="annuler">Annuler</button>${e ? `<span class="mq-fin">${suppr(`etape|${e.id}`, `Retirer ${nomE(e)}`, 'Retirer l\'étape')}</span>` : ''}<span class="mq-err" role="alert"></span></form>`;
@@ -273,17 +273,101 @@
             <div class="mq-bas"><button type="button" class="pm-btn" data-a="etapes">Abandonner</button>${reste ? '<button type="button" class="pm-btn" data-a="accepter">Accepter toutes les corrections</button>' : ''}<span class="mq-fin"><button type="button" class="pm-btn pm-principal" data-a="importer"${reste ? ' disabled' : ''}>Importer dans la maquette</button></span></div></section>`;
     }
 
+    // ---------- fichier Excel d'une étape : exporter, modifier, réimporter ----------
+    // À l'export, l'outil garde une copie de l'étape : au retour, il distingue ce qui a changé dans le fichier de ce qui a changé dans la planif.
+    const copies = {}; let lu = null;
+    const CHAMPS = {
+        ue: [['nom', 'libellé'], ['code', 'code Apogée'], ['ects', 'ECTS', 1]],
+        mod: [['nom', 'libellé'], ['code', 'code Apogée'], ['cnu', 'section CNU'], ['eval', 'évaluation'], ['type', 'type d\'enseignement'], ['com', 'commentaire'], ['perso', 'travail personnel', 1]],
+        hors: [['nom', 'libellé'], ['mode', 'calcul'], ['h', 'heures', 1]],
+    };
+    // toutes les cases d'une ligne : [chemin, libellé, valeur]
+    function cases(genre, x, s) {
+        const l = CHAMPS[genre].map(([k, lib]) => [[k], lib, x[k]]);
+        if (genre === 'mod') { s.ue.forEach((u, k) => l.push([['coef', k], `coefficient UE ${u.nom.split(' ')[0]}`, x.coef[k] || 0])); TYPES.forEach((t, i) => l.push([['h', i], `heures de ${t}`, x.h[i]], [['g', i], `groupes de ${t}`, x.g?.[i] ?? null])); }
+        return l;
+    }
+    const GENRES = ['ue', 'mod', 'hors'], cleL = (g, x) => g === 'mod' ? x.num : x.nom;
+    const val = (v) => v === '' || v === null || v === undefined ? 'vide' : typeof v === 'number' ? nbr(v) : v;
+    // comparaison à trois : copie de l'export, planif d'aujourd'hui, fichier
+    function comparer(e, base, fichier) {
+        const l = [];
+        e.sem.forEach((s, n) => GENRES.forEach((g) => {
+            const B = base[n][g], F = fichier[n][g];
+            s[g].forEach((x) => {
+                const b = B.find((y) => y.id === x.id), y = F.find((z) => z.id === x.id), ou = `Semestre ${s.s}, ${cleL(g, x)}`, d = {n, g, id: x.id, ou};
+                if (!y) { if (b) l.push(g === 'mod' && part(e, s, x)?.porte === e.id ? {...d, sorte: 'ignore', quoi: 'ligne absente du fichier', pourquoi: 'gardé : il porte des heures communes'} : {...d, sorte: 'retrait', quoi: 'ligne absente du fichier'}); return; }
+                const ca = cases(g, x, s), cb = b && cases(g, b, s);
+                cases(g, y, s).forEach(([ch, lib, vf], i) => {
+                    const va = ca[i][2], vb = cb ? cb[i][2] : va; if (String(vf ?? '') === String(vb ?? '') || String(vf ?? '') === String(va ?? '')) return;
+                    const c = {...d, ch, quoi: lib, avant: va, apres: vf};
+                    const porteur = ['h', 'g'].includes(ch[0]) && g === 'mod' && portePar(e, s, x, ch[1]);
+                    if (porteur) l.push({...c, sorte: 'ignore', pourquoi: `heures portées par ${nomE(porteur)}`});
+                    else if (typeof vf === 'string' && (typeof va === 'number' || ch[0] === 'g')) l.push({...c, sorte: 'erreur'});
+                    else l.push({...c, sorte: String(va ?? '') !== String(vb ?? '') ? 'conflit' : 'modif', prendre: true});
+                });
+            });
+            F.filter((y) => !s[g].some((x) => x.id === y.id)).forEach((y) => l.push(B.some((b) => b.id === y.id) ? {n, g, id: y.id, ou: `Semestre ${s.s}, ${cleL(g, y)}`, sorte: 'ignore', quoi: 'ligne encore dans le fichier', pourquoi: 'retirée de la planif depuis l\'export'} : {n, g, id: y.id, ou: `Semestre ${s.s}, ${cleL(g, y)}`, sorte: 'modif', quoi: 'nouvelle ligne', nouveau: y, prendre: true, apres: y.nom}));
+        }));
+        return l;
+    }
+    // fichier d'exemple : la copie de l'export, avec quelques modifications faites « dans Excel »
+    function exempleFichier(e) {
+        const base = structuredClone(copies[e.id].sem), fi = structuredClone(base), n = Math.max(0, fi.findIndex((s) => s.mod.length)), s = e.sem[n], m = fi[n].mod, libre = (x, i) => !portePar(e, s, x, i), propres = m.filter((x) => !part(e, s, x));
+        if (m.length > 2) {
+            m[0].h[1] += 3; m[1].com = 'TD en salle de projet'; fi[n].hors[0] && (fi[n].hors[0].h += 5);
+            s.ue.forEach((u, k) => { const t = somme(s, k); if (t && t < 100) { const x = m.filter((y) => y.coef[k]).at(-2) || m[0]; x.coef[k] += 100 - t; } });
+            const p = m.find((x) => !libre(x, 0)); if (p) p.h[0] += 2;
+            m[2].h[2] = 'dix'; const c = m[3]; c.h[1] += 4; base[n].mod[3].h[1] += 1; // Camille l'a changé dans la planif depuis l'export
+            if (propres.length > 1) fi[n].mod = m.filter((x) => x !== propres[0]);
+        }
+        fi[n].mod.push(M(`R${s.s}.15`, 'Atelier de professionnalisation', '27', s.ue.map(() => 0), [0, 6, 0]));
+        return comparer(e, base, fi);
+    }
+    const nomFichier = (e) => `maquette-2027-${nomE(e).toLowerCase().replace(/\s+/g, '-')}.xlsx`;
+    const aDecider = (x) => ['conflit', 'retrait', 'erreur'].includes(x.sorte);
+    function vueExcel() {
+        const e = etapeC(), c = copies[e.id];
+        const exporter = `<section class="mq-carte"><h2>1. Exporter</h2><p>Un classeur pour ${esc(nomE(e))}, avec un onglet par pas${N}: UE, Modules, Coefficients, Heures. Les deux semestres y sont, avec ce qui est déjà saisi. Ce n'est pas le fichier de l'université.</p>
+            <button type="button" class="pm-btn${c ? '' : ' pm-principal'}" data-a="exporter">Exporter ${esc(nomFichier(e))}</button> <span role="status">${c ? `✓ Exporté ${c.quand}.` : ''}</span></section>`;
+        if (!lu) return `${exporter}<section class="mq-carte"><h2>2. Réimporter</h2><p>Le fichier modifié est comparé à la planif. Vous voyez chaque changement avant de l'accepter, et ce que vos collègues ont saisi entre-temps n'est pas écrasé.</p>
+            ${lecture ? `<p class="pm-discret">Lecture seule${N}: vous pouvez exporter, pas réimporter.</p>` : `<div class="mq-depot"><button type="button" class="pm-btn${c ? ' pm-principal' : ''}" data-a="relire"${c ? '' : ' disabled aria-describedby="x-raison"'}>Choisir le fichier modifié…</button> <span class="pm-discret" id="x-raison">${c ? '(le wireframe simule des modifications)' : 'Exportez d\'abord l\'étape. Un fichier d\'une autre étape ou d\'un ancien modèle est refusé.'}</span></div>`}
+            <div class="mq-bas"><button type="button" class="pm-btn" data-e="${e.id}" data-p="${pas}">← Revenir à l'étape</button></div></section>`;
+        const dec = lu.filter(aDecider), reste = dec.filter((x) => !x.choix).length, mods = lu.filter((x) => x.sorte === 'modif'), ign = lu.filter((x) => x.sorte === 'ignore'), n = mods.filter((x) => x.prendre).length + dec.filter((x) => x.choix === 'fichier').length;
+        const bouton = (x, v, t) => `<button type="button" class="pm-btn" data-c="${lu.indexOf(x)}|${v}" aria-pressed="${x.choix === v}">${x.choix === v ? '✓ ' : ''}${t}</button>`;
+        const decision = (x) => `<li><div><strong>${esc(x.ou)}</strong><p>${x.sorte === 'conflit' ? `${esc(maj(x.quoi))}${N}: changé des deux côtés depuis l'export.` : x.sorte === 'retrait' ? 'Cette ligne n\'est plus dans le fichier.' : `${esc(maj(x.quoi))}${N}: «${N}${esc(x.apres)}${N}» n'est pas un nombre.`}</p></div>
+            <div class="mq-rep" role="group" aria-label="${esc(`${x.ou}, ${x.quoi}`)}">${x.sorte === 'conflit' ? bouton(x, 'planif', `Garder ${esc(val(x.avant))} (planif)`) + bouton(x, 'fichier', `Prendre ${esc(val(x.apres))} (fichier)`) : x.sorte === 'retrait' ? bouton(x, 'planif', 'Garder le module'.replace('le module', x.g === 'mod' ? 'le module' : 'la ligne')) + bouton(x, 'fichier', 'Retirer de la planif') : bouton(x, 'planif', `Garder ${esc(val(x.avant))} (planif)`)}</div></li>`;
+        return `<section class="mq-carte"><div class="mq-tete"><h2>${esc(nomFichier(e))}</h2><span class="pm-discret">${pl(mods.length + dec.length, 'changement trouvé', 'changements trouvés')}. Rien n'est enregistré avant «${N}Appliquer${N}».</span></div>
+            ${dec.length ? `<h3>${reste ? `${pl(reste, 'point à décider', 'points à décider')}` : '✓ Tout est décidé'}</h3><ul class="mq-imp">${dec.map(decision).join('')}</ul>${dec.some((x) => x.sorte === 'erreur') ? '<p class="pm-discret">Pour une valeur refusée, vous pouvez aussi corriger le fichier et le réimporter.</p>' : ''}` : ''}
+            <h3>Modifications du fichier</h3><div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col"><label class="mq-coche"><input type="checkbox" data-a="tous"${mods.every((x) => x.prendre) ? ' checked' : ''}> Prendre</label></th><th scope="col">Ligne</th><th scope="col">Donnée</th><th scope="col">Dans la planif</th><th scope="col">Dans le fichier</th></tr></thead><tbody>
+            ${mods.map((x) => `<tr><td><input type="checkbox" data-m="${lu.indexOf(x)}"${x.prendre ? ' checked' : ''} aria-label="Prendre${N}: ${esc(`${x.ou}, ${x.quoi}`)}"></td><th scope="row">${esc(x.ou)}</th><td>${esc(x.quoi)}</td><td>${x.nouveau ? '—' : esc(val(x.avant))}</td><td><strong>${esc(val(x.apres))}</strong></td></tr>`).join('')}</tbody></table></div>
+            ${ign.length ? `<h3>Non repris</h3><ul class="mq-alertes">${ign.map((x) => `<li>ⓘ ${esc(x.ou)}, ${esc(x.quoi)}${N}: ${esp(x.pourquoi)}.</li>`).join('')}</ul>` : ''}
+            <div class="mq-bas"><button type="button" class="pm-btn" data-a="abandon">Abandonner</button><span class="mq-fin">${reste ? `<span class="pm-discret">Répondez d'abord ${reste > 1 ? `aux ${reste} points` : 'au dernier point'}. </span>` : ''}<button type="button" class="pm-btn pm-principal" data-a="appliquer"${reste || !n ? ' disabled' : ''}>Appliquer ${pl(n, 'changement', 'changements')}</button></span></div></section>`;
+    }
+    function appliquer() {
+        const e = etapeC(), avant = structuredClone({E, PART, SEP}), pris = lu.filter((x) => (x.sorte === 'modif' && x.prendre) || x.choix === 'fichier');
+        pris.forEach((x) => {
+            const s = e.sem[x.n], o = s[x.g].find((y) => y.id === x.id);
+            if (x.nouveau) s[x.g].push(structuredClone(x.nouveau));
+            else if (x.sorte === 'retrait') { const p = x.g === 'mod' && part(e, s, o); if (p) { p.avec = p.avec.filter((y) => y !== e.id); PART = PART.filter((q) => q.avec.length > 1); } if (x.g === 'ue') { const k = s.ue.indexOf(o); s.mod.forEach((m) => m.coef.splice(k, 1)); } s[x.g] = s[x.g].filter((y) => y !== o); }
+            else if (x.ch.length > 1) { if (x.ch[0] === 'g') o.g = o.g || [null, null, null]; o[x.ch[0]][x.ch[1]] = x.apres; } else o[x.ch[0]] = x.apres;
+        });
+        lu = null; delete copies[e.id]; defait = {t: `${pl(pris.length, 'changement repris', 'changements repris')} du fichier, dans ${nomE(e)}.`, avant};
+        const n = Math.max(0, e.sem.findIndex((s) => PAS.some(([k]) => !etatPas(e, k, s).fini))), p = PAS.find(([k]) => !etatPas(e, k, e.sem[n]).fini);
+        aller('etape', {e: e.id, sem: n, pas: p ? p[0] : 'modules'}); $('etat').innerHTML = '<span class="pm-point ok"></span>Import terminé';
+    }
+
     // ---------- dessin ----------
     function dessiner() {
         const actif = document.activeElement?.dataset?.k, def = document.querySelector('.mq-fige'), pos = def && [def.scrollTop, def.scrollLeft], e = eid && etapeC();
         const lienM = '<button type="button" class="pm-lien" data-a="etapes">BUT Informatique 2027</button>';
-        $('fil').innerHTML = `<span>Maquettes</span> <span aria-hidden="true">›</span> ${vue === 'etapes' ? '<span aria-current="page">BUT Informatique 2027</span>' : `${lienM} <span aria-hidden="true">›</span> <span aria-current="page">${vue === 'etape' ? esc(nomE(e)) : vue === 'import' ? 'Importer' : 'Vérifier et générer'}</span>`}`;
-        $('titre').innerHTML = vue === 'etape' ? esc(nomE(e)) : 'Maquette BUT Informatique 2027';
+        $('fil').innerHTML = `<span>Maquettes</span> <span aria-hidden="true">›</span> ${vue === 'etapes' ? '<span aria-current="page">BUT Informatique 2027</span>' : `${lienM} <span aria-hidden="true">›</span> <span aria-current="page">${vue === 'etape' ? esc(nomE(e)) : vue === 'excel' ? `${esc(nomE(e))}, fichier Excel` : vue === 'import' ? 'Importer' : 'Vérifier et générer'}</span>`}`;
+        $('titre').innerHTML = ['etape', 'excel'].includes(vue) ? esc(nomE(e)) : 'Maquette BUT Informatique 2027';
         $('b-ro').hidden = !lecture; $('b-ro').textContent = `ⓘ Lecture seule${N}: vous n'avez pas la modification sur cette formation.`;
-        $('actions').innerHTML = `${vue === 'etapes' && E.length && !lecture ? '<button type="button" class="pm-btn" data-a="import">Importer…</button>' : ''}${vue !== 'verifier' && E.length ? '<button type="button" class="pm-btn" data-a="verifier">Vérifier et générer</button>' : ''}`;
+        $('actions').innerHTML = `${vue === 'etapes' && E.length && !lecture ? '<button type="button" class="pm-btn" data-a="import">Importer…</button>' : ''}${vue === 'etape' ? `<button type="button" class="pm-btn" data-xl="${e.id}">Excel${N}: exporter, réimporter…</button>` : ''}${vue !== 'verifier' && E.length ? '<button type="button" class="pm-btn" data-a="verifier">Vérifier et générer</button>' : ''}`;
         $('presents').hidden = !E.length; $('msg').textContent = '';
         $('defaire').hidden = !defait; if (defait) $('defaire').innerHTML = `${esp(defait.t)} <button type="button" class="pm-btn pm-petit" data-a="defaire">Annuler</button>`;
-        $('contenu').innerHTML = ({etapes: vueEtapes, etape: vueEtape, verifier: vueVerifier, import: vueImport})[vue]();
+        $('contenu').innerHTML = ({etapes: vueEtapes, etape: vueEtape, verifier: vueVerifier, import: vueImport, excel: vueExcel})[vue]();
         const nd = document.querySelector('.mq-fige'); if (pos && nd) [nd.scrollTop, nd.scrollLeft] = pos;
         if (actif) { const c = document.querySelector(`[data-k="${actif}"]`); c?.focus(); if (c?.matches('input')) c.select(); }
     }
@@ -310,8 +394,11 @@
         annuler: () => { const o = ouvert; ouvert = null; dessiner(); document.querySelector(typeof o === 'number' ? `[data-part="${o}"]` : parId(o) ? `[data-mod="${o}"]` : `[data-a="${o}"]`)?.focus(); }, partager: () => { ouvert = 'partager'; dessiner(); document.querySelector('.mq-form input, .mq-form button').focus(); },
         detail: () => { detail = !detail; dessiner(); document.querySelector('[data-a="detail"]').focus(); },
         garder: () => { const k = retrait.k; retrait = null; dessiner(); document.querySelector(`[data-x="${k}"]`)?.focus(); },
-        defaire: () => { ({E, PART, SEP} = defait.avant); defait = null; dessiner(); $('titre').focus(); $('annonce').textContent = 'Retrait annulé'; },
+        defaire: () => { ({E, PART, SEP} = defait.avant); defait = null; dessiner(); $('titre').focus(); $('annonce').textContent = 'Annulé'; },
         seul: () => { const e = etapeC(), s = semC(), id = ouvert, m = s.mod.find((x) => x.id === id); SEP.push([e.nom, e.modalite, s.s, m.num].join('|')); ouvert = null; dessiner(); document.querySelector(`[data-part="${id}"]`).focus(); },
+        exporter: () => { const e = etapeC(); copies[e.id] = {sem: structuredClone(e.sem), quand: 'à l\'instant'}; dessiner(); (document.querySelector('[data-a="relire"]') || document.querySelector('[data-a="exporter"]')).focus(); },
+        relire: () => { lu = exempleFichier(etapeC()); dessiner(); $('titre').focus(); }, abandon: () => { lu = null; dessiner(); $('titre').focus(); }, appliquer,
+        tous: () => { const l = lu.filter((x) => x.sorte === 'modif'), v = !l.every((x) => x.prendre); l.forEach((x) => { x.prendre = v; }); dessiner(); document.querySelector('[data-a="tous"]').focus(); },
         'ue+': () => { const s = semC(); s.ue.push({nom: '', code: '', ects: 0}); s.mod.forEach((m) => m.coef.push(0)); dessiner(); document.querySelector(`[data-k="un|${s.ue.length - 1}"]`).focus(); },
         'mod+': () => { const s = semC(), m = M(`R${s.s}.`, '', '', s.ue.map(() => 0), [0, 0, 0], {code: ''}); s.mod.push(m); dessiner(); document.querySelector(`[data-k="mn|${m.id}"]`).focus(); },
         'hors+': () => { const x = suivi('', 'forfait', 0); semC().hors.push(x); dessiner(); document.querySelector(`[data-k="hl|${x.id}"]`).focus(); },
@@ -323,9 +410,12 @@
 
     $('contenu').addEventListener('focusin', (ev) => { if (ev.target.matches('table input')) ev.target.select(); });
     document.addEventListener('click', (ev) => {
-        const b = ev.target.closest('button'); if (!b || !$('mq').contains(b) || b.disabled) return;
+        const m = ev.target.closest('[data-m]'); if (m) { lu[m.dataset.m].prendre = m.checked; dessiner(); document.querySelector(`[data-m="${m.dataset.m}"]`).focus(); return; }
+        const b = ev.target.closest('button, [data-a]'); if (!b || !$('mq').contains(b) || b.disabled) return;
         const d = b.dataset;
         if (d.a) ACTIONS[d.a]();
+        else if (d.xl) { lu = null; aller('excel', {e: d.xl, sem: d.xl === eid ? sem : 0}); }
+        else if (d.c) { const [i, v] = d.c.split('|'); lu[i].choix = v; dessiner(); document.querySelector(`[data-c="${d.c}"]`).focus(); }
         else if (d.part) { const id = Number(d.part); ouvert = ouvert === id ? null : id; dessiner(); (document.querySelector('#f-mod input') || document.querySelector(`[data-part="${id}"]`)).focus(); }
         else if (d.r) { const [i, v] = d.r.split('|'); imp[i] = v; dessiner(); b.isConnected || document.querySelector(`[data-r="${d.r}"]`).focus(); }
         else if (d.e) aller('etape', {e: d.e, pas: d.p, sem: d.sem !== undefined ? Number(d.sem) : d.e === eid ? sem : 0}, d.f);

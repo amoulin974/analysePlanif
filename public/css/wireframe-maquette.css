@@ -103,3 +103,7 @@
 .mq-act { flex-wrap: nowrap; } .mq-act .pm-btn { white-space: nowrap; }
 .mq-com { width: 100%; min-width: 150px; }
 .mq-table td > select { max-width: 150px; }
+.mq-carte + .mq-carte h2, .mq-carte > h2 { margin-bottom: var(--pl-espace-2); }
+.mq-carte > p { margin: 0 0 var(--pl-espace-3); }
+.mq-coche { display: inline-flex; align-items: center; gap: var(--pl-espace-1); }
+.mq-table input[type=checkbox] { min-height: 0; width: 16px; height: 16px; margin: 0; }
