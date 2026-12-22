@@ -63,7 +63,6 @@
 .pe-histo { margin: 0; padding-left: 0; list-style: none; }
 .pe-histo li { padding: var(--pl-espace-1) 0; border-bottom: 1px solid var(--pl-trait-fin); }
 .pe-date { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: var(--pl-espace-1); }
-.pe-provisoire { text-decoration-style: dashed; }
 
 /* page seule « pas encore accès » : barre de marque sans menu, carte centrée */
 .pe-variante { font-size: var(--pl-police-taille-xs); margin-left: var(--pl-espace-2); }

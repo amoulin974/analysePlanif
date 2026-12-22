@@ -5,17 +5,20 @@
 {% block stylesheets %}
 <link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
 {% endblock %}
 
 {% block body %}
 <main class="pm" id="pm">
     <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Écran d'un module <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 10/12 : <a href="{{ path('charte') }}">charte graphique</a> et revues d'ergonomie et de web design appliquées.</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'modules'} %}
 
     {# l'écran tient dans la fenêtre : la barre, l'entête et la barre de cellule restent en place, seule la grille défile #}
     <div class="pm-ecran" id="ecran">
     <div class="pm-collant" id="collant">
         <div class="pm-bandeau annee" id="b-annee" hidden></div>
         <header class="pm-barre">
+            <nav class="pm-fil-app" aria-label="Fil d'Ariane"><a href="{{ path('wireframe_liste-modules') }}" title="Revenir à la liste des modules, avec ses filtres">Modules</a> <span aria-hidden="true">›</span> <span aria-current="page">R3.01</span></nav>
             <div class="pm-barre-l1">
                 <span class="pm-couleur" id="pastille-couleur" title="Couleur du module"></span>
                 <h1>R3.01 — Dév web</h1>
@@ -67,6 +70,7 @@
                     <span><span class="pm-ex pm-grp-choisi"></span> groupes choisis à la main (sinon répartis dans l'ordre des colonnes)</span>
                     <span>cadre de couleur et initiales : case où travaille quelqu'un d'autre (nom au survol)</span>
                 </p>
+                <p class="pm-aide-plus"><a href="{{ path('wireframe_menu', {page: 'aide'}) }}">Aide complète de la planif ›</a> <span class="pm-discret">aussi dans le menu personnel, sous votre nom</span></p>
             </div>
         </header>
         <section class="pm-maquette" id="maq-panneau" aria-labelledby="maq-titre" tabindex="-1" hidden></section>
@@ -1900,7 +1904,8 @@
         $('b-annee').hidden = !(autreAnnee || lecture === 'close');
         $('b-annee').innerHTML = lecture === 'close'
             ? "Vous travaillez sur <strong>2025-2026</strong>, pas sur l'année en cours. <strong>Année close : lecture seule.</strong>"
-            : "Vous travaillez sur <strong>2028-2029</strong>, pas sur l'année en cours (2027-2028).";
+            : "Vous travaillez sur <strong>2027-2028</strong>, pas sur l'année en cours (2026-2027).";
+        window.menuPlanif?.annee(lecture === 'close' ? '2025-2026' : autreAnnee ? '2027-2028' : '2026-2027', !!(autreAnnee || lecture === 'close'));
         majGroupes(); dessinerPromos(); dessinerTypes(); dessinerEnseignants(); resume();
         ['id-pole', 'id-usuel', 'id-edt', 'id-couleur', 'id-hors', 'promo-choix', 'type-choix', 'duree-choix', 'type-ajout', 'ens-choix'].forEach((id) => { $(id).disabled = ro(); });
         if (ro()) $('entete-corps').querySelectorAll('.pm-ctrl').forEach((x) => { x.disabled = true; });

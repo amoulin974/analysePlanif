@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-personne.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
 {% endblock %}
 
 {% block body %}
@@ -13,7 +14,8 @@
    Repris de l'exemple validé de la page « Droits et rôles » : un arbre, deux colonnes Lecture et Modification.
    Version 2 (22/12/2026) : relectures de l'ergonome et du webdesigner appliquées (recommandations 1 à 9). #}
 <main class="pm pe" id="pe">
-    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › <a href="#" class="pe-provisoire" title="Lien provisoire : la liste des personnes reste à concevoir">Personnes</a> › Droits d'une personne <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 22/12 (itération 2).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Droits d'une personne (Administration › Gérer les droits) <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 22/12 (itération 2).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'admin-droits'} %}
 
     <div class="pm-bandeau annee" id="b-annee" hidden></div>
     <div class="pm-bandeau info" id="b-ro" hidden></div>
@@ -309,6 +311,7 @@
         const ro = lectureSeule(), a = ACTEURS[acteur], p = personne();
         $('b-ro').hidden = !ro; $('b-ro').textContent = ro ? nb(`ⓘ Lecture seule : ${ro}.`) : '';
         $('b-annee').hidden = annee === '2026-2027';
+        window.menuPlanif?.annee(annee, annee !== '2026-2027');
         $('b-annee').innerHTML = annee === '2025-2026' ? "Vous travaillez sur <strong>2025-2026</strong>, pas sur l'année en cours. <strong>Année close : lecture seule.</strong>"
             : nb(`Vous travaillez sur <strong>${annee}</strong>, pas sur l'année en cours (2026-2027).`);
         $('acteur').textContent = nb(scope() ? `Vous (${a.nom}) modifiez avec vos droits : ${a.txt}. Le reste est affiché sans pouvoir être changé.` : `Vous (${a.nom}) avez ${a.txt}.`);

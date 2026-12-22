@@ -6,11 +6,13 @@
 <link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-promotion.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
 {% endblock %}
 
 {% block body %}
 <main class="pm pp" id="pp">
     <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › <a href="{{ path('wireframe_liste-modules') }}">Modules</a> › Page d'une promotion <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 18/12 : découpages en groupes et identifiants Hyperplanning.</span></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'promotions'} %}
 
     <div class="pm-bandeau annee" id="b-ro" hidden></div>
     <header class="pm-barre pp-barre">

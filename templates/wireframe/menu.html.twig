@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %}
+
+{% set pages = {
+    tableau: ['Tableau de bord des problèmes à gérer', '0.2.7', "Page d'arrivée de qui a la modification sur au moins une formation : le nom « La planif » y mène."],
+    service: ['Mon service', '7.1, 0.2.4', 'Toujours accessible, toutes formations et départements réunis.'],
+    maquettes: ['Maquettes', '2.1, 2.2', 'Éléments de maquette et heures, par formation.'],
+    'edt-hp': ['Export vers Hyperplanning', '6.1', 'Fichier CSV à importer dans Hyperplanning (UC-5).'],
+    'edt-controles': ['Contrôles à exporter', '6.2', ''],
+    'services-tdb': ['Tableau de bord des services', '7.4', ''],
+    'services-fiches': ['Fiches à revoir', '7.3', 'Le nombre de fiches à revoir apparaît sur l\'entrée Services du menu.'],
+    'services-realise': ['Services réalisés', '9.1, 9.2', ''],
+    'services-paiement': ['Mises en paiement', '10.1 à 10.3', ''],
+    'bilan-etudiants': ['Charge des étudiants', '4.1', ''],
+    'bilan-enseignants': ['Charge des enseignants', '4.2', ''],
+    'bilan-salles': ['Occupation des salles', '4.3', ''],
+    'bilan-controles': ['Calendrier des contrôles', '4.4', ''],
+    'bilan-maquette': ['Planif et maquette', '5.1', ''],
+    'bilan-budget': ['Budget', '5.2', ''],
+    'admin-formations': ['Formations', '1.1, 1.2', ''],
+    'admin-calendrier': ['Calendrier', '1.3', ''],
+    'admin-droits': ['Gérer les droits', '0.3', 'Liste des personnes, d\'où l\'on ouvre la fiche des droits d\'une personne ; on y arrive aussi par le tableau de bord d\'une formation.'],
+    'admin-referentiels': ['Référentiels', '1.5', ''],
+    'admin-annee': ['Changer d\'année', '11.1', 'L\'année choisie vaut pour tous les écrans ; un bandeau violet le rappelle quand ce n\'est pas l\'année en cours.'],
+    aide: ['Aide de la planif', '', 'Dans le menu personnel, sous le nom (avis de l\'ergonome retenu le 22/12/2026) ; l\'aide propre à un écran reste dans l\'écran (« Raccourcis »), qui se termine par un lien vers cette aide complète.'],
+    deconnexion: ['Se déconnecter', '0.1', 'Ferme la session de la planif et celle du CAS de l\'université.'],
+} %}
+{% set p = pages[page] ?? pages.tableau %}
+
+{% block title %}Wireframe — menu principal — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
+{% endblock %}
+
+{% block body %}
+{# Menu principal (décidé le 22/12/2026) : chaque entrée encore sans écran mène ici, pour voir le menu sur chacune de ses pages. #}
+<main class="pm mn" id="mn">
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Menu principal <span class="pm-discret">— données fictives. Version du 22/12 (itération 2). Les entrées sans écran mènent à cette page.</span></p>
+
+    <section class="mn-simu" aria-labelledby="simu-titre">
+        <h2 id="simu-titre">Simuler</h2>
+        <label>Acteur <select id="s-acteur">
+            <option value="ens">enseignant (Bertrand Martin)</option>
+            <option value="resp">responsable de formation ou de département (Dominique Leroy)</option>
+        </select></label>
+        <label>Année <select id="s-annee">
+            <option value="">2026-2027, l'année en cours</option>
+            <option value="2027-2028">2027-2028, une autre année</option>
+        </select></label>
+        <label>Fiches à revoir <select id="s-fiches">
+            <option value="0">aucune</option>
+            <option value="3">3</option>
+        </select></label>
+        <span class="pm-discret">L'acteur vaut pour tous les wireframes. Pour l'affichage à 200 %, zoomez dans le navigateur ou rétrécissez la fenêtre (moins de 1340 px) : la liste passe derrière un bouton « Menu ».</span>
+    </section>
+
+    {% include 'wireframe/_menu.html.twig' with {courant: page} %}
+    <div class="pm-bandeau annee" id="b-annee" hidden></div>
+
+    <section class="mn-page" id="contenu" tabindex="-1" aria-labelledby="mn-titre">
+        <h1 id="mn-titre">{{ p[0] }}</h1>
+        <p class="mn-a-faire"><span aria-hidden="true">◌</span> Écran à concevoir{% if p[1] %} <span class="pm-ref">{{ p[1] }}</span>{% endif %}</p>
+        {% if p[2] %}<p>{{ p[2] }}</p>{% endif %}
+        {% if page == 'tableau' %}<p class="pm-bandeau info" id="n-ens" hidden>ⓘ Pour un enseignant, « La planif » mène à la liste des modules : ce tableau de bord ne le concerne pas. Choisissez « responsable » dans Simuler pour le voir.</p>{% endif %}
+        {% if page == 'admin-droits' %}<p>Exemple de fiche ouverte depuis cette liste : <a href="{{ path('wireframe_personne') }}">droits de Camille Martin</a>.</p>{% endif %}
+
+        {% if page == 'tableau' %}
+        <h2>Qui voit quoi</h2>
+        <table class="mn-table">
+            <caption class="pm-sr">Entrées du menu selon l'acteur</caption>
+            <thead><tr><th scope="col">Entrée</th><th scope="col">Enseignant</th><th scope="col">Responsable</th><th scope="col">Contenu</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">La planif</th><td>liste des modules</td><td>tableau de bord des problèmes à gérer</td><td>le nom de l'outil, à gauche</td></tr>
+                <tr><th scope="row">Modules</th><td>✓</td><td>✓</td><td>liste des modules (3.1) ; l'écran d'un module a son fil « Modules › R3.01 » au-dessus du titre</td></tr>
+                <tr><th scope="row">Mon service</th><td>✓</td><td>✓</td><td>7.1, toujours accessible (0.2.4)</td></tr>
+                <tr><th scope="row">Maquettes</th><td>✓</td><td>✓</td><td>2.1, 2.2</td></tr>
+                <tr><th scope="row">Promotions</th><td>—</td><td>✓</td><td>1.2, découpages en groupes</td></tr>
+                <tr><th scope="row">Export EDT</th><td>—</td><td>✓</td><td>vers Hyperplanning (6.1), contrôles à exporter (6.2)</td></tr>
+                <tr><th scope="row">Services</th><td>—</td><td>✓, avec le nombre de fiches à revoir</td><td>tableau de bord, fiches à revoir, réalisé, paiements (7 à 10)</td></tr>
+                <tr><th scope="row">Bilans</th><td>—</td><td>✓</td><td>charges, salles, calendrier des contrôles, planif et maquette, budget (4, 5)</td></tr>
+                <tr><th scope="row">Administration</th><td>—</td><td>✓</td><td>formations, calendrier, gérer les droits, référentiels, changer d'année</td></tr>
+                <tr><th scope="row">À droite</th><td>année en simple texte ; nom, avec « Aide de la planif » et « Se déconnecter »</td><td>année cliquable (vers « Changer d'année ») ; même menu personnel</td><td>une autre année que l'année en cours : fond violet, « · autre année » et le bandeau</td></tr>
+            </tbody>
+        </table>
+        <p class="pm-discret">Dans l'outil, les entrées sont construites selon les droits de chacun (0.3.1) ; « Enseignant » et « Responsable » en sont les deux cas types. Les sous-menus s'ouvrent au clic, jamais au seul survol, et se ferment par Échap.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(() => {
+    const $ = (id) => document.getElementById(id), M = window.menuPlanif, e = M.etat();
+    $('s-acteur').value = e.acteur; $('s-fiches').value = String(e.fiches);
+    const noteEns = () => { if ($('n-ens')) $('n-ens').hidden = M.etat().acteur !== 'ens'; };
+    $('s-acteur').addEventListener('change', (x) => { M.regler({acteur: x.target.value}); noteEns(); });
+    noteEns();
+    $('s-fiches').addEventListener('change', (x) => M.regler({fiches: Number(x.target.value)}));
+    $('s-annee').addEventListener('change', (x) => {
+        const a = x.target.value;
+        M.annee(a || '2026-2027', !!a);
+        $('b-annee').hidden = !a;
+        $('b-annee').textContent = a ? `Vous travaillez sur ${a}, pas sur l'année en cours (2026-2027).` : '';
+    });
+})();
+</script>
+{% endblock %}

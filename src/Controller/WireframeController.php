@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -44,6 +45,15 @@ class WireframeController extends AbstractController
     public function acces(): Response
     {
         return $this->render('wireframe/acces.html.twig');
+    }
+
+    /** Menu principal (22/12/2026) ; ?page= donne une page encore à concevoir, pour voir le menu sur chacune de ses entrées. */
+    #[Route('/wireframes/menu', name: 'wireframe_menu', methods: ['GET'])]
+    public function menu(Request $request): Response
+    {
+        $page = preg_replace('/[^a-z-]/', '', (string) $request->query->get('page', 'tableau'));
+
+        return $this->render('wireframe/menu.html.twig', ['page' => $page ?: 'tableau']);
     }
 
     #[Route('/wireframes/test-ergonomie', name: 'wireframe_test', methods: ['GET'])]

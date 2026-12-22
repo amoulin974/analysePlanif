@@ -50,10 +50,14 @@ Contrastes calculés avec la formule du WCAG 2.x (`contrastes.py`, résultats da
 | Nom (jeton) | Valeur | Rôle | Contraste | Usages autorisés | Usages interdits |
 |---|---|---|---|---|---|
 | marque | #14365c **(provisoire)** | Identité de l'outil | blanc sur marque : 12,27:1 | Fond de la barre d'application et de la première ligne d'en-tête des tableaux, avec texte blanc | Statuts, boutons d'action, grille |
+| marque-survol | #304e70 | Survol sur la marque (22/12/2026) | blanc dessus : 8,57:1 | Survol et volet ouvert dans la barre d'application | Texte |
+| marque-trait | #8a9bae | Trait sur la marque (22/12/2026) | 4,31:1 sur la marque | Liserés, séparateurs, bordures sur la barre d'application ou l'en-tête de marque | Texte |
+| marque-texte-2 | #c9d6e3 | Texte secondaire sur la marque (22/12/2026) | 8,30:1 sur la marque | Unités, précisions dans l'en-tête de marque | Fond |
 | texte | #1f2933 | Texte principal, nombres | 14,76:1 sur blanc ; 13,76:1 sur fond de page | Tout texte | — |
 | texte-2 | #52606d | Texte secondaire | 6,46:1 sur blanc ; 5,70:1 sur fond d'en-tête | Libellés, dates, aides (≥ 12 px) | Valeurs saisies |
 | texte-lecture-seule | #3e4c59 | Valeur non modifiable | 8,01:1 sur fond lecture seule | Cases et champs en lecture seule | — |
 | fond-page | #f6f7f9 | Fond derrière les surfaces | — | Page | Cases de la grille |
+| survol | #eef1f5 | Survol neutre (22/12/2026) | texte dessus : 13,02:1 | Survol des entrées de menus et de listes | Sélection (fond accent) |
 | surface | #ffffff | Cartes, tableaux, grille | — | — | — |
 | fond-entete / texte-entete | #eef1f5 / #334e68 | En-têtes de tableau | 7,63:1 | En-têtes figés, ligne de totaux | — |
 | fond-calcule | #f3f5f8 | Valeurs calculées | texte : 13,51:1 | Colonnes « séances par groupe », charge | Cases saisissables |
@@ -110,7 +114,14 @@ Notes :
 - **Pastilles d'état** : forme arrondie, icône et texte, couleur de statut. Exemples : promotion « ✓ ouverte », « ⓘ fermée », « 🔒 verrouillée » ; totaux « ✓ CM 9 / 9 h », « ⚠ TP 27 / 24 h · +3 h » ; compteurs d'alertes « ⛔ 1 bloque l'export », « ⚠ 2 à vérifier ».
 - **Jetons de valeur** (identifiants Hyperplanning d'un groupe, filtres actifs d'une liste) : neutres, fond d'en-tête, bordure trait-bloc, texte d'en-tête (7,63:1), croix de retrait de 24 px ; jamais la couleur info, réservée aux informations ⓘ (18/12/2026).
 - **Badges** (petits marqueurs dans un texte ou une case) : « É » (évaluation) en blanc sur info, « partagé avec … » en texte d'en-tête sur fond d'en-tête.
-- **Avatars de présence** : cercle de 26 px, initiales en blanc, couleur de présence, nom complet en infobulle et dans la liste des présents.
+- **Avatars de présence** : cercle de 26 px, initiales en blanc, couleur de présence, nom complet en infobulle et dans la liste des présents. Le cercle plein à initiales est réservé à la présence : ailleurs (menu personnel), le nom en texte, ou des initiales dans un cercle vide en fenêtre étroite (22/12/2026).
+- **Barre d'application et menus** (22/12/2026, menu principal) :
+  - **Une seule bande de marque par écran** : la barre d'application (44 px). Les barres d'écran (barre du module, d'une promotion) sont sur fond clair ; l'en-tête des tableaux garde sa première ligne de marque.
+  - Entrées en texte blanc ; survol et volet ouvert `marque-survol` ; page courante : `aria-current`, trait blanc de 3 px dessous et gras, la place du gras étant réservée (la barre ne bouge pas).
+  - Sous-menus : surface blanche, rayon 8 px, ombre « flottant », lignes d'environ 36 px, survol `survol`, focus avec l'anneau double ; ouverts au clic, jamais au seul survol ; la flèche ▾ pivote à l'ouverture.
+  - Compteur (« Fiches à revoir ») : pastille ronde, texte « attention » sur fond « attention » (6,76:1), chiffre doublé d'un texte pour les lecteurs d'écran.
+  - Année : simple texte, ou pastille blanche cliquable pour qui peut la changer ; autre année : fond `annee-autre`, liseré blanc de 2 px et « · autre année », avec le bandeau violet.
+  - **⚠ est réservé au statut « à vérifier »** : il ne sert pas à signaler l'année ni autre chose.
 - **Barre de cellule** : au-dessus de la grille, 40 px de haut. Elle donne la position (« S39 · B. Martin · TP 3 h »), le type de salle, l'évaluation, l'ordre des types de la semaine et un accès aux remarques. C'est le seul endroit où l'on règle le détail d'une case ; le double-clic n'en est qu'un raccourci.
 - **Icônes** : un seul jeu cohérent, en SVG, avec un texte alternatif. Les symboles de ce document (✓ ⚠ ⛔ ⓘ É) sont indicatifs.
 

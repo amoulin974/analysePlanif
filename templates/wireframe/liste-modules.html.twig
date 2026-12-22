@@ -6,11 +6,13 @@
 <link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
 <link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-liste-modules.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
 {% endblock %}
 
 {% block body %}
 <main class="pm lm" id="lm">
     <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Liste des modules <span class="pm-discret">— données fictives, rien n'est enregistré. Version du 18/12.</span></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'modules'} %}
 
     <div class="pm-bandeau info" id="b-bilan" hidden>Vous venez du bilan « Comparaison planif / maquette ». <a href="#" id="retour-bilan">← Revenir au bilan</a> <span class="pm-ref">3.1.2</span></div>
 
