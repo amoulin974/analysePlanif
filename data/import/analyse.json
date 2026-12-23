@@ -889,7 +889,7 @@
       "nom": "Ouvrir l'année : fixer le premier lundi",
       "qui": null,
       "v1": "Choix de la date dans un calendrier ; recalcul de toutes les semaines (numéro civil, du lundi au samedi)",
-      "v2": "v2 : génère les semaines d'une nouvelle année sans toucher aux années passées (voir T2)",
+      "v2": "v2 : génère les semaines d'une nouvelle année sans toucher aux années passées (voir T2) Règle (décidée le 23/12/2026) : on peut prolonger une année non close d'une ou plusieurs semaines, à la fin, même si des séances y sont planifiées. L'année suivante commence alors plus tard, si rien n'y est encore planifié ; sinon, refus. Aucune promotion n'a cours les semaines ajoutées tant qu'on ne les coche pas dans son calendrier (1.2.4). Une semaine ajoutée peut se retirer.",
       "tache": "1.3",
       "ordre": 1,
       "colonne": "v1",
@@ -910,7 +910,7 @@
       "nom": "Définir les jours fériés",
       "qui": null,
       "v1": "Aucune donnée : liste écrite dans le code pour griser le sélecteur de date, fériés fixes seulement, plusieurs libellés faux",
-      "v2": "v2 : fériés français calculés automatiquement pour l'année, y compris lundi de Pâques, Ascension et lundi de Pentecôte ; liste vérifiable et corrigeable. Règle (revue le 10/12/2026) : un férié ne change pas le volume maximal de sa semaine ; la semaine est signalée, et l'acteur ajuste le plafond à la main s'il le juge utile (1.2.5)",
+      "v2": "v2 : fériés français calculés automatiquement pour l'année, y compris lundi de Pâques, Ascension et lundi de Pentecôte ; liste vérifiable et corrigeable. Règle (revue le 10/12/2026) : un férié ne change pas le volume maximal de sa semaine ; la semaine est signalée, et l'acteur ajuste le plafond à la main s'il le juge utile (1.2.5) Règle (23/12/2026) : les jours fériés se corrigent au niveau de la composante seulement ; les corrections restent quand le premier lundi change.",
       "tache": "1.3",
       "ordre": 2,
       "colonne": "v2-minimum",
@@ -1121,7 +1121,7 @@
       "nom": "Définir les statuts et leurs obligations de service",
       "qui": null,
       "v1": "En base : 11 statuts, obligation de service et plafond sans dérogation ; aucune année",
-      "v2": "v2 : obligations et plafonds enregistrés pour une année (voir T2) ; un nouveau décret ne réécrit pas les services passés. Chaque statut indique aussi s'il compte dans le budget (les « gratuits » non), s'il est payé sur facture (voir 5.1.3) et s'il est permanent : pour un non-permanent, le prévisionnel déclaré ne peut pas être dépassé à la mise en paiement (10.2.1). Règle (04/12/2026) : valeur propre à chaque année, reprise de l'année précédente à l'ouverture d'une année (UC-30) ; une modification en cours d'année recalcule les services, mais ne touche pas les fiches déclarées verrouillées ni les mises en paiement transmises, qui sont seulement signalées quand le calcul actuel diffère Règle (10/12/2026) : réservé aux administrateurs, comme en v1 où seul le développeur le fait.",
+      "v2": "v2 : obligations et plafonds enregistrés pour une année (voir T2) ; un nouveau décret ne réécrit pas les services passés. Chaque statut indique aussi s'il compte dans le budget (les « gratuits » non), s'il est payé sur facture (voir 5.1.3) et s'il est permanent : pour un non-permanent, le prévisionnel déclaré ne peut pas être dépassé à la mise en paiement (10.2.1). Règle (04/12/2026) : valeur propre à chaque année, reprise de l'année précédente à l'ouverture d'une année (UC-30) ; une modification en cours d'année recalcule les services, mais ne touche pas les fiches déclarées verrouillées ni les mises en paiement transmises, qui sont seulement signalées quand le calcul actuel diffère Règle (10/12/2026) : réservé aux administrateurs, comme en v1 où seul le développeur le fait. Règle (décidée le 23/12/2026) : un statut utilisé peut se désactiver : il n'est plus proposé, les personnes qui l'ont le gardent ; jamais utilisé, il peut être supprimé.",
       "tache": "1.5",
       "ordre": 2,
       "colonne": "v1",
@@ -3135,7 +3135,7 @@
       "nom": "Ouvrir une nouvelle année",
       "qui": null,
       "v1": "Nouvelle base copiée de la précédente ; nouveau premier lundi ; réglages à refaire dans les fichiers",
-      "v2": "v2 : même base ; semaines et fériés générés automatiquement (1.3.1, 1.3.2) ; reprend de l'année précédente les paramètres de la composante (statuts, obligations, coefficients, nombre de salles par type, jours d'ouverture type et volume maximal de la composante), à ajuster ensuite (UC-18, UC-16) ; année déjà créée : refus ; premier lundi modifiable tant que rien n'est planifié (décidé le 04/12/2026)",
+      "v2": "v2 : même base ; semaines et fériés générés automatiquement (1.3.1, 1.3.2) ; reprend de l'année précédente les paramètres de la composante (statuts, obligations, coefficients, nombre de salles par type, jours d'ouverture type et volume maximal de la composante), à ajuster ensuite (UC-18, UC-16) ; année déjà créée : refus ; premier lundi modifiable tant que rien n'est planifié (décidé le 04/12/2026) Règle (23/12/2026) : si le premier lundi laisse des semaines entre deux années, l'outil demande de choisir : commencer plus tôt, ou prolonger l'année précédente (1.3.1). Deux années ne se recouvrent jamais.",
       "tache": "11.1",
       "ordre": 1,
       "colonne": "v1",
@@ -3776,7 +3776,7 @@
       "declencheur": "ouverture d'une nouvelle année (UC-30) ; nouveau décret ou nouvelle règle de l'université ; besoin d'un nouveau type, d'une nouvelle durée, d'un nouveau type de salle ou d'un nouveau pôle.",
       "preconditions": "la composante existe (UC-14) ; l'année est créée.",
       "scenario": "1. L'administrateur vérifie les statuts de l'année (1.5.2) : obligation de service, plafond sans dérogation, prise en compte dans le budget, paiement sur facture, permanent ou non.\n2. Il vérifie les coefficients d'équivalence TD de chaque statut, type par type (1.5.3), et précise s'ils s'appliquent à tout le service ou aux seules heures complémentaires.\n3. Il gère les types d'enseignement et leurs durées standard (1.5.4) : cours, TD, TP, contrôle…\n4. Il gère les types de salle avec le code Hyperplanning de leur famille (1.5.5) ; il saisit, pour chaque département, le nombre de salles de chaque type pour l'année.\n5. Au niveau de la formation, l'acteur gère ses pôles (1.5.1) : libellé, couleur, groupe de pôles.",
-      "variantes": "- types d'enseignement, durées, types de salle et pôles : communs à toutes les années, ils se créent et se modifient à tout moment ; un élément utilisé se désactive au lieu d'être supprimé (il n'est plus proposé, les années où il a servi le gardent) ; un élément jamais utilisé peut être supprimé ;\n- statuts, obligations, coefficients et nombres de salles : une valeur par année, reprise de l'année précédente à l'ouverture d'une année puis ajustée (UC-30) ; un nouveau décret ne réécrit pas les années passées (T2) ;\n- coefficient ou obligation modifié pour l'année en cours : les services sont recalculés ; les fiches déclarées verrouillées et les mises en paiement transmises ne bougent pas, l'outil signale celles dont le calcul actuel diffère (UC-7, UC-8) ;\n- année close : lecture seule ;\n- statut sans coefficient pour un type : alerte au moment du calcul du service (R1).",
+      "variantes": "- statut utilisé : il se désactive, n'est plus proposé, et les personnes qui l'ont le gardent ;\n- types d'enseignement, durées, types de salle et pôles : communs à toutes les années, ils se créent et se modifient à tout moment ; un élément utilisé se désactive au lieu d'être supprimé (il n'est plus proposé, les années où il a servi le gardent) ; un élément jamais utilisé peut être supprimé ;\n- statuts, obligations, coefficients et nombres de salles : une valeur par année, reprise de l'année précédente à l'ouverture d'une année puis ajustée (UC-30) ; un nouveau décret ne réécrit pas les années passées (T2) ;\n- coefficient ou obligation modifié pour l'année en cours : les services sont recalculés ; les fiches déclarées verrouillées et les mises en paiement transmises ne bougent pas, l'outil signale celles dont le calcul actuel diffère (UC-7, UC-8) ;\n- année close : lecture seule ;\n- statut sans coefficient pour un type : alerte au moment du calcul du service (R1).",
       "resultat": "les référentiels de l'année sont prêts pour la planification, les services et les paiements."
     },
     {
@@ -3958,7 +3958,7 @@
       "declencheur": "au printemps, pour préparer l'année suivante pendant que l'année en cours continue.",
       "preconditions": "l'année n'existe pas encore pour la composante.",
       "scenario": "1. L'acteur crée l'année (11.1.1) : libellé (par exemple 2027-2028) et premier lundi (1.3.1).\n2. L'outil génère les semaines de l'année et calcule les jours fériés (1.3.2), sans toucher aux années passées (T2).\n3. Il reprend de l'année précédente les paramètres de la composante : statuts, obligations et coefficients, nombre de salles par type, jours d'ouverture type et volume maximal de la composante ; l'administrateur ajuste ensuite les statuts, les coefficients et les nombres de salles (UC-18), l'acteur les jours d'ouverture et le volume maximal (UC-16).\n4. L'année est active à côté de l'année en cours : chacun peut la choisir (UC-11).\n5. Plus tard, en général à la rentrée, l'acteur en fait l'année ouverte par défaut à la connexion (11.1.5).",
-      "variantes": "- année déjà créée : refus ;\n- première année dans l'outil : aucun paramètre à reprendre, tout est à saisir (UC-18) ;\n- premier lundi modifié : les semaines sont régénérées tant que rien n'est planifié ; ensuite refus, la planification y étant accrochée ;\n- formations, promotions et modules : ils ne sont pas créés ici, ils viennent de la reconduction (UC-2) ou de la création (UC-15, UC-21).",
+      "variantes": "- le premier lundi laisse une ou plusieurs semaines entre deux années : l'outil demande de commencer plus tôt ou de prolonger l'année précédente ;\n- prolonger une année (1.3.1), même déjà planifiée : l'acteur ajoute des semaines à la fin ; l'année suivante commence plus tard si rien n'y est planifié, sinon refus ;\n- année déjà créée : refus ;\n- première année dans l'outil : aucun paramètre à reprendre, tout est à saisir (UC-18) ;\n- premier lundi modifié : les semaines sont régénérées tant que rien n'est planifié ; ensuite refus, la planification y étant accrochée ;\n- formations, promotions et modules : ils ne sont pas créés ici, ils viennent de la reconduction (UC-2) ou de la création (UC-15, UC-21).",
       "resultat": "une nouvelle année est ouverte, avec ses semaines, ses fériés et les paramètres de la composante, prête pour la reconduction."
     },
     {

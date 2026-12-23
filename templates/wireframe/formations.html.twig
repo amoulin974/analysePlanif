@@ -15,7 +15,7 @@
 {# Administration › Formations, et Promotions (UC-13, UC-14, UC-15 ; 1.1.1 à 1.1.3, 1.1.6, 1.2.1, 1.2.2, 1.2.6, 1.2.8), itération 3.
    Arbre composante › département › formation › semestre et détail à côté ; ou toutes les promotions (?vue=promotions). La page d'une promotion existe à part. Données fictives. #}
 {% set promos = app.request.query.get('vue') == 'promotions' %}
-<main class="pm lm en fo" id="fo" data-vue="{{ promos ? 'promotions' : 'formations' }}" data-promotion="{{ path('wireframe_promotion') }}" data-formations="{{ path('wireframe_formations') }}" data-maquette="{{ path('wireframe_maquette') }}">
+<main class="pm lm en fo" id="fo" data-vue="{{ promos ? 'promotions' : 'formations' }}" data-promotion="{{ path('wireframe_promotion') }}" data-formations="{{ path('wireframe_formations') }}" data-creer="{{ path('wireframe_creer-modules') }}" data-maquette="{{ path('wireframe_maquette') }}">
     <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Formations et promotions <span class="pm-discret">— données fictives, rien n'est enregistré. Version 3 du 23/12 (itération 3).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
     {% include 'wireframe/_menu.html.twig' with {courant: promos ? 'promotions' : 'admin-formations'} %}
     <div class="pm-bandeau annee" id="b-annee" hidden></div>

@@ -35,6 +35,27 @@ class WireframeController extends AbstractController
     }
 
     /** Protocole du test d'ergonomie et inventaire des fonctionnalités de l'écran d'un module */
+    /** Modules › Créer les modules d'un semestre depuis la maquette (UC-21). */
+    #[Route('/wireframes/creer-modules', name: 'wireframe_creer-modules', methods: ['GET'])]
+    public function creerModules(): Response
+    {
+        return $this->render('wireframe/creer-modules.html.twig');
+    }
+
+    /** Administration › Calendrier et Années (UC-30, UC-11, UC-16). */
+    #[Route('/wireframes/calendrier', name: 'wireframe_calendrier', methods: ['GET'])]
+    public function calendrier(): Response
+    {
+        return $this->render('wireframe/calendrier.html.twig');
+    }
+
+    /** Administration › Référentiels (UC-18). */
+    #[Route('/wireframes/referentiels', name: 'wireframe_referentiels', methods: ['GET'])]
+    public function referentiels(): Response
+    {
+        return $this->render('wireframe/referentiels.html.twig');
+    }
+
     /** Administration › Formations, et Promotions (UC-13, UC-14, UC-15). */
     #[Route('/wireframes/formations', name: 'wireframe_formations', methods: ['GET'])]
     public function formations(): Response

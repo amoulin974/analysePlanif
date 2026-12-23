@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wireframe — référentiels — La planif v2{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ app.request.basePath }}/charte/charte-planif.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-module.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-liste-modules.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-menu.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-enseignants.css">
+<link rel="stylesheet" href="{{ app.request.basePath }}/css/wireframe-iteration3.css">
+{% endblock %}
+
+{% block body %}
+{# Administration › Référentiels : statuts, coefficients, types d'enseignement, types de salle, pôles (UC-18 ; 1.5.1 à 1.5.5), itération 3. Données fictives. #}
+<main class="pm lm en i3" id="ecran" >
+    <p class="fil"><a href="{{ path('wireframes') }}">Wireframes</a> › Référentiels <span class="pm-discret">— données fictives, rien n'est enregistré. Version 2 du 23/12 (itération 3).</span> <button type="button" class="pm-lien" id="simu-btn" aria-expanded="false" aria-controls="simu">Simuler…</button></p>
+    {% include 'wireframe/_menu.html.twig' with {courant: 'admin-referentiels'} %}
+    <div class="pm-bandeau annee" id="b-annee" hidden></div>
+    <div class="pm-bandeau info" id="b-ro" hidden></div>
+    <header class="lm-tete">
+        <h1 id="titre" tabindex="-1">Référentiels <span class="lm-annee" id="annee-titre">2026-2027</span></h1>
+        <span class="pm-etat" id="etat"><span class="pm-point ok"></span>Enregistré</span>
+        <span class="en-actions" id="actions"></span>
+    </header>
+    <div class="pm-bandeau info" id="message" hidden></div>
+    <p class="pm-sr" id="annonce" role="status"></p>
+    <div id="contenu"></div>
+
+    <section class="pm-simu" id="simu" aria-labelledby="simu-titre" hidden>
+        <strong id="simu-titre">Simuler</strong> <span class="pm-discret">(propre au wireframe)</span>
+        <button type="button" class="pm-btn pm-petit pm-leger pm-simu-fermer" id="simu-fermer" aria-label="Fermer la simulation">×</button>
+        <label>Qui consulte <select id="s-acteur"><option value="admin">Administratrice</option><option value="but">Responsable du BUT Informatique (pôles seulement)</option><option value="lecture">Lecture seule</option></select></label>
+        <label>Année de travail <select id="s-annee"><option value="2026-2027">2026-2027 (en cours)</option><option value="2027-2028">2027-2028 (en préparation)</option><option value="2025-2026">2025-2026 (close)</option></select></label>
+    </section>
+</main>
+{% endblock %}
+
+{% block javascripts %}
+<script src="{{ app.request.basePath }}/js/wireframe-commun.js"></script>
+<script src="{{ app.request.basePath }}/js/wireframe-referentiels.js"></script>
+{% endblock %}
