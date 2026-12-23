@@ -14,7 +14,7 @@
             sems: {
                 'but|1': {maq: 2026, promos: [{id: '', nom: 'S1', gr: '2 TD, 4 TP'}], el: s1},
                 'but|2': {maq: 2026, promos: [{id: '', nom: 'S2', gr: '2 TD, 4 TP'}], el: [E('R2.01', 'Développement orienté objets', 'ressource', [12, 18, 27], ['']), E('R2.11', 'Introduction au droit', 'ressource', [8, 12, 0], ['']), E('S2.01', 'Développement d\'une application', 'SAÉ', [0, 6, 8], [''])]},
-                'but|3': {maq: 2022, promos: [{id: 'A', nom: 'S3 parcours A', gr: '1 TD, 2 TP'}, {id: 'D', nom: 'S3 parcours D', gr: '1 TD, 2 TP'}], el: [...s3, E('R3.12', 'Anglais', 'ressource', [0, 16, 6], ['A', 'D'], []), E('S3.A.01', 'Développement d\'une application', 'SAÉ', [0, 48, 33], ['A']), E('S3.D.01', 'Gestion de projet et développement logiciel', 'SAÉ', [0, 48, 33], ['D']), E('PORT3', 'Portfolio', 'portfolio', [0, 0, 3], ['A', 'D'], []), E('', 'Encadrement pédagogique (projet)', 'hors UE', [0, 50, 0], ['A', 'D'], [])]},
+                'but|3': {maq: 2022, promos: [{id: 'A', nom: 'S3 parcours A', gr: '1 TD, 2 TP'}, {id: 'D', nom: 'S3 parcours D', gr: '1 TD, 2 TP'}], el: [...s3, E('R3.12', 'Anglais', 'ressource', [0, 16, 6], ['A', 'D'], []), E('S3.A.01', 'Développement d\'une application', 'SAÉ', [0, 48, 33], ['A']), E('S3.D.01', 'Gestion de projet et développement logiciel', 'SAÉ', [0, 48, 33], ['D']), E('PORT3', 'Portfolio', 'portfolio', [0, 0, 3], ['A', 'D'], []), E('', 'Encadrement pédagogique (projet)', 'hors UE', [0, 50, 0], ['A']), E('', 'Encadrement pédagogique (projet)', 'hors UE', [0, 50, 0], ['D'])]},
                 'but|4': {maq: 2022, promos: [], el: []},
                 'but|6': {maq: null, promos: [], el: []},
                 'but|5': {maq: 2022, promos: [{id: 'A-FI', nom: 'S5 parcours A initial', gr: ''}, {id: 'A-FA', nom: 'S5 parcours A alternance', gr: '1 TD, 1 TP'}], el: [E('R5.A.05', 'Programmation avancée', 'ressource', [4, 0, 24], ['A-FI', 'A-FA'], []), E('R5.A.12', 'Modélisations mathématiques', 'ressource', [2, 27, 0], ['A-FI', 'A-FA'], []), E('R5.A.14 = R5.D.12', 'Anglais', 'ressource', [2, 20, 9], ['A-FI', 'A-FA'], []), E('S5.A.01', 'Développement avancé', 'SAÉ', [9, 32, 14], ['A-FI', 'A-FA'], [])]},
@@ -32,7 +32,7 @@
     const libres = (e) => e.pour.filter((p) => promo(p) && !mods().some((m) => m.el === e && m.promos.includes(p)));
     // préparation d'un semestre : tout est coché la première fois ; ensuite les choix restent, et un élément écarté n'est pas recoché
     function preparer() {
-        const a = D.br[cle()]; return (D.br[cle()] = S().el.map((e) => ({e, pour: libres(e)})).filter((x) => x.pour.length).map((x) => { const v = a?.find((y) => y.e.code === x.e.code && y.e.nom === x.e.nom); return {...x, pris: v ? v.pris : acteur !== 'pole', sep: v?.sep || false, pole: acteur === 'pole' ? MONPOLE : v?.pole || ''}; }));
+        const a = D.br[cle()]; return (D.br[cle()] = S().el.map((e) => ({e, pour: libres(e)})).filter((x) => x.pour.length).map((x) => { const v = a?.find((y) => y.e === x.e); return {...x, pris: v ? v.pris : acteur !== 'pole', sep: v?.sep || false, pole: acteur === 'pole' ? MONPOLE : v?.pole || ''}; }));
     }
     const nbM = (x) => x.sep ? x.pour.length : 1;
     const typesDe = (e) => TYPES.map((t, i) => e.h[i] ? `${t} ${DUREE[i]}` : '').filter(Boolean).join(' · ');

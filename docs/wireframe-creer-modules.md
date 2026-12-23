@@ -3,6 +3,10 @@
 Page `/wireframes/creer-modules`, ouverte depuis la liste des modules ou la page d'un semestre (23/12/2026, itération 3). Cas UC-21 ; actions 3.2.1 à 3.2.3.
 Fichiers : `templates/wireframe/creer-modules.html.twig`, `public/js/wireframe-creer-modules.js` ; communs aux écrans de l'itération 3 : `public/js/wireframe-commun.js`, `public/css/wireframe-iteration3.css`. Le responsable a accepté les douze recommandations des relectures.
 
+## Décision du responsable (23/12/2026)
+
+- L'encadrement pédagogique donne un module, un par semestre et par étape, « hors présence des élèves ».
+
 ## Décisions à garder
 
 - Les éléments de la maquette du semestre sans module, tout cochés ; on décoche, puis on crée en une fois. Un élément écarté n'est pas recoché ensuite.
@@ -12,7 +16,3 @@ Fichiers : `templates/wireframe/creer-modules.html.twig`, `public/js/wireframe-
 - Droit sur un seul pôle : on ne crée que dans ce pôle, et rien n'est coché au départ.
 - Maquette ou promotions absentes : l'écran le dit et mène au semestre.
 - Jumeau : seulement pour une promotion que l'élément concerne.
-
-## À vérifier
-
-- Les lignes hors UE (encadrement pédagogique) donnent un module « hors présence des élèves » : proposition, à confirmer.
