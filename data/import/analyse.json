@@ -889,7 +889,7 @@
       "nom": "Ouvrir l'année : fixer le premier lundi",
       "qui": null,
       "v1": "Choix de la date dans un calendrier ; recalcul de toutes les semaines (numéro civil, du lundi au samedi)",
-      "v2": "v2 : génère les semaines d'une nouvelle année sans toucher aux années passées (voir T2) Règle (décidée le 23/12/2026) : on peut prolonger une année non close d'une ou plusieurs semaines, à la fin, même si des séances y sont planifiées. L'année suivante commence alors plus tard, si rien n'y est encore planifié ; sinon, refus. Aucune promotion n'a cours les semaines ajoutées tant qu'on ne les coche pas dans son calendrier (1.2.4). Une semaine ajoutée peut se retirer.",
+      "v2": "v2 : génère les semaines d'une nouvelle année sans toucher aux années passées (voir T2) Règle (décidée le 23/12/2026) : on peut prolonger une année non close d'une ou plusieurs semaines, à la fin, même si des séances y sont planifiées. L'année suivante ne bouge pas : deux années peuvent se chevaucher, par exemple quand des alternants finissent en septembre. Une semaine commune existe dans les deux années, et chaque séance compte dans l'année de sa promotion (T2). Aucune promotion n'a cours les semaines ajoutées tant qu'on ne les coche pas dans son calendrier (1.2.4). Une semaine ajoutée peut se retirer.",
       "tache": "1.3",
       "ordre": 1,
       "colonne": "v1",
@@ -2179,7 +2179,7 @@
       "nom": "Consulter la charge d'un enseignant semaine par semaine",
       "qui": "Chaque enseignant pour lui-même ; la lecture sur un module donne ses vacataires et ATER, sur une formation ou au-dessus tous ses enseignants",
       "v1": "Bilan par semaine et par module ; les formations y figurent sans être séparées ; un non-titulaire ne voit que le sien",
-      "v2": "v2 : toutes les formations et tous les départements de la personne, séparés et totalisés. Règle (04/12/2026) : alerte au-delà d'un seuil hebdomadaire, paramètre de la composante réglable en cascade (R2) comme le plafond des promotions ; une valeur par défaut reste à définir Règle (21/12/2026, validation de UC-4 et UC-5) : dans l'écran d'un module, la charge de la semaine d'un enseignant, tous ses modules confondus, s'affiche au survol de son nom (en-tête de ses colonnes), pour la semaine de la case active.",
+      "v2": "v2 : toutes les formations et tous les départements de la personne, séparés et totalisés. Règle (04/12/2026) : alerte au-delà d'un seuil hebdomadaire, paramètre de la composante réglable en cascade (R2) comme le plafond des promotions ; une valeur par défaut reste à définir Règle (21/12/2026, validation de UC-4 et UC-5) : dans l'écran d'un module, la charge de la semaine d'un enseignant, tous ses modules confondus, s'affiche au survol de son nom (en-tête de ses colonnes), pour la semaine de la case active. Règle (décidée le 23/12/2026) : pendant les semaines communes à deux années (1.3.1), la charge de l'enseignant additionne les séances des deux années, en les distinguant.",
       "tache": "4.2",
       "ordre": 1,
       "colonne": "v1",
@@ -2260,7 +2260,7 @@
       "nom": "Consulter l'occupation par type de salle et par semaine",
       "qui": null,
       "v1": "Heures par salle et par semaine, détail au clic ; utilisation des salles de TP sur un écran à part, désactivé",
-      "v2": "v2 : occupation par type de salle, comparée à la capacité du type (nombre de salles × créneaux de la semaine, voir 1.5.5). Règle : les semaines où la demande dépasse la capacité sont signalées",
+      "v2": "v2 : occupation par type de salle, comparée à la capacité du type (nombre de salles × créneaux de la semaine, voir 1.5.5). Règle : les semaines où la demande dépasse la capacité sont signalées Règle (décidée le 23/12/2026) : pendant les semaines communes à deux années (1.3.1), l'occupation additionne les séances des deux années.",
       "tache": "4.3",
       "ordre": 1,
       "colonne": "v1",
@@ -3135,7 +3135,7 @@
       "nom": "Ouvrir une nouvelle année",
       "qui": null,
       "v1": "Nouvelle base copiée de la précédente ; nouveau premier lundi ; réglages à refaire dans les fichiers",
-      "v2": "v2 : même base ; semaines et fériés générés automatiquement (1.3.1, 1.3.2) ; reprend de l'année précédente les paramètres de la composante (statuts, obligations, coefficients, nombre de salles par type, jours d'ouverture type et volume maximal de la composante), à ajuster ensuite (UC-18, UC-16) ; année déjà créée : refus ; premier lundi modifiable tant que rien n'est planifié (décidé le 04/12/2026) Règle (23/12/2026) : si le premier lundi laisse des semaines entre deux années, l'outil demande de choisir : commencer plus tôt, ou prolonger l'année précédente (1.3.1). Deux années ne se recouvrent jamais.",
+      "v2": "v2 : même base ; semaines et fériés générés automatiquement (1.3.1, 1.3.2) ; reprend de l'année précédente les paramètres de la composante (statuts, obligations, coefficients, nombre de salles par type, jours d'ouverture type et volume maximal de la composante), à ajuster ensuite (UC-18, UC-16) ; année déjà créée : refus ; premier lundi modifiable tant que rien n'est planifié (décidé le 04/12/2026) Règle (23/12/2026) : si le premier lundi laisse des semaines entre deux années, l'outil demande de choisir : commencer plus tôt, ou prolonger l'année précédente (1.3.1). Une année peut commencer avant la fin de la précédente (1.3.1).",
       "tache": "11.1",
       "ordre": 1,
       "colonne": "v1",
@@ -3958,7 +3958,7 @@
       "declencheur": "au printemps, pour préparer l'année suivante pendant que l'année en cours continue.",
       "preconditions": "l'année n'existe pas encore pour la composante.",
       "scenario": "1. L'acteur crée l'année (11.1.1) : libellé (par exemple 2027-2028) et premier lundi (1.3.1).\n2. L'outil génère les semaines de l'année et calcule les jours fériés (1.3.2), sans toucher aux années passées (T2).\n3. Il reprend de l'année précédente les paramètres de la composante : statuts, obligations et coefficients, nombre de salles par type, jours d'ouverture type et volume maximal de la composante ; l'administrateur ajuste ensuite les statuts, les coefficients et les nombres de salles (UC-18), l'acteur les jours d'ouverture et le volume maximal (UC-16).\n4. L'année est active à côté de l'année en cours : chacun peut la choisir (UC-11).\n5. Plus tard, en général à la rentrée, l'acteur en fait l'année ouverte par défaut à la connexion (11.1.5).",
-      "variantes": "- le premier lundi laisse une ou plusieurs semaines entre deux années : l'outil demande de commencer plus tôt ou de prolonger l'année précédente ;\n- prolonger une année (1.3.1), même déjà planifiée : l'acteur ajoute des semaines à la fin ; l'année suivante commence plus tard si rien n'y est planifié, sinon refus ;\n- année déjà créée : refus ;\n- première année dans l'outil : aucun paramètre à reprendre, tout est à saisir (UC-18) ;\n- premier lundi modifié : les semaines sont régénérées tant que rien n'est planifié ; ensuite refus, la planification y étant accrochée ;\n- formations, promotions et modules : ils ne sont pas créés ici, ils viennent de la reconduction (UC-2) ou de la création (UC-15, UC-21).",
+      "variantes": "- le premier lundi laisse une ou plusieurs semaines entre deux années : l'outil demande de commencer plus tôt ou de prolonger l'année précédente ;\n- prolonger une année (1.3.1), même déjà planifiée : l'acteur ajoute des semaines à la fin, sans déplacer l'année suivante ; les semaines communes aux deux années sont signalées ;\n- année déjà créée : refus ;\n- première année dans l'outil : aucun paramètre à reprendre, tout est à saisir (UC-18) ;\n- premier lundi modifié : les semaines sont régénérées tant que rien n'est planifié ; ensuite refus, la planification y étant accrochée ;\n- formations, promotions et modules : ils ne sont pas créés ici, ils viennent de la reconduction (UC-2) ou de la création (UC-15, UC-21).",
       "resultat": "une nouvelle année est ouverte, avec ses semaines, ses fériés et les paramètres de la composante, prête pour la reconduction."
     },
     {
@@ -5553,7 +5553,7 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "toutes les semaines de l'année par défaut",
-      "regle": "Retirer une semaine qui contient des séances : l'outil montre ce qui serait perdu et demande confirmation ; annulable.",
+      "regle": "Retirer une semaine qui contient des séances : l'outil montre ce qui serait perdu et demande confirmation ; annulable. Une semaine ajoutée en prolongeant l'année n'est pas cochée (23/12/2026).",
       "actions": [
         "1.2.4"
       ]
@@ -6037,7 +6037,7 @@
       "code": "T2",
       "categorie": "transversale",
       "titre": "Plusieurs années dans la même base",
-      "texte": "Décidé le 27/11/2026 (tâche 1.1). En v1, chaque année a sa propre base de données (planif_2026-27) ; changer d'année revient à copier la base.\n\n**Règles v2.**\n\n- L'année universitaire devient une notion de l'outil : chaque écran travaille sur une année choisie, l'année en cours par défaut.\n- On distingue ce qui est **stable** (personne, département, formation, salle) de ce qui est **annuel** (promotions, groupes, calendrier, modules, planification, services, mises en paiement).\n- Un paramètre qui peut changer d'une année à l'autre est enregistré pour une année : modifier sa valeur en 2027-28 ne réécrit pas 2026-27. Exemples : volume horaire maximal par semaine d'une formation, statut et décharge d'un enseignant, obligation de service d'un statut, durées et coefficients des types d'enseignement, maquette votée.\n- La reconduction (1.1.5, 1.2.7, étape 11) copie les données annuelles d'une année vers la suivante, y compris ces paramètres, que l'on ajuste ensuite.\n- Une année close passe en lecture seule ; elle reste consultable et comparable avec les autres.",
+      "texte": "Décidé le 27/11/2026 (tâche 1.1). En v1, chaque année a sa propre base de données (planif_2026-27) ; changer d'année revient à copier la base.\n\n**Règles v2.**\n\n- L'année universitaire devient une notion de l'outil : chaque écran travaille sur une année choisie, l'année en cours par défaut.\n- On distingue ce qui est **stable** (personne, département, formation, salle) de ce qui est **annuel** (promotions, groupes, calendrier, modules, planification, services, mises en paiement).\n- Un paramètre qui peut changer d'une année à l'autre est enregistré pour une année : modifier sa valeur en 2027-28 ne réécrit pas 2026-27. Exemples : volume horaire maximal par semaine d'une formation, statut et décharge d'un enseignant, obligation de service d'un statut, durées et coefficients des types d'enseignement, maquette votée.\n- La reconduction (1.1.5, 1.2.7, étape 11) copie les données annuelles d'une année vers la suivante, y compris ces paramètres, que l'on ajuste ensuite.\n- Deux années peuvent se chevaucher (décidé le 23/12/2026) : l'année a les mêmes semaines pour toute la composante, chaque promotion y a son calendrier (1.2.4), et une semaine peut appartenir à deux années. Une séance compte dans l'année de sa promotion, pour le service comme pour le paiement ; elle ne se rattache donc jamais à une année d'après sa seule date.\n- Une année close passe en lecture seule ; elle reste consultable et comparable avec les autres.",
       "ordre": 2
     },
     {

@@ -50,3 +50,4 @@
 .i3 .lm-table thead .i3-sous th { border-top: 1px solid var(--pl-marque-trait); }
 .i3 .lm-table .en-actions { justify-content: flex-end; } .i3 .lm-table .pm-badge { white-space: nowrap; }
 .i3 .i3-lot { max-height: max(300px, calc(100vh - 390px)); }
+.i3-prol { margin: 0; white-space: normal; }

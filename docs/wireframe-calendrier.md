@@ -5,12 +5,12 @@ Fichiers : `templates/wireframe/calendrier.html.twig`, `public/js/wireframe-cal
 
 ## Décisions du responsable (23/12/2026)
 
-- On peut prolonger une année.
+- On peut prolonger une année, et deux années peuvent se chevaucher : l'année suivante ne bouge pas.
 - Semaine entre deux années : l'outil demande de commencer plus tôt ou de prolonger l'année précédente.
 
 ## Décisions à garder
 
-- **Prolonger** : de 1 à 4 semaines à la fin ; l'année suivante se décale si rien n'y est planifié, sinon refus. Une semaine ajoutée se retire.
+- **Prolonger** : de 1 à 4 semaines à la fin. Les semaines communes sont signalées dans les deux années (« aussi dans 2027-2028 »). Une semaine ajoutée se retire, sauf si cela laissait une semaine hors de toute année.
 - **Vocabulaire** : « Travailler sur 2027-2028 (moi seulement) » et « Définir par défaut pour tous ».
 - **Premier lundi** : validé en quittant le champ ou par Entrée ; un autre jour est refusé. Les corrections de fériés restent.
 - **Fériés** : modifiables pour toute la composante seulement ; en couleur neutre, ce n'est pas une anomalie. Un pont est une fermeture.
