@@ -14,6 +14,7 @@ Fichiers : `templates/wireframe/maquette.html.twig`, `public/js/wireframe-maque
 - Les heures de projet vont sur la ligne « Encadrement pédagogique », présente dans chaque semestre de chaque étape, hors UE ; elles ne sont pas forcément devant les étudiants. Pas d'heures de projet par module.
 - Pour chaque module : le type d'enseignement (présentiel par défaut, distanciel, hybride) et un commentaire facultatif, repris dans le fichier (23/12/2026).
 - Pour l'instant, toute maquette est considérée comme votée ; ses modifications sont tracées (23/12/2026).
+- Le formulaire a aussi les voies d'accès de l'étape, le caractère obligatoire ou optionnel des UE et des modules, les cours qui comptent pour l'obligation légale TEDS, et le code Apogée commun d'un module partagé, facultatif, saisi avec le partage. La colonne « Conférencier » du fichier reste vide ; le surplus de la v1 est abandonné (24/12/2026).
 - Chaque étape s'exporte dans un fichier Excel, que l'on modifie puis réimporte ; ses modifications sont prises en compte (23/12/2026).
 - Initiaux et alternants sont dans la même étape ou dans des étapes différentes, selon les années : le partage est possible entre toutes les étapes d'une même année.
 

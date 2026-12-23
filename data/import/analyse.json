@@ -1058,7 +1058,7 @@
       "nom": "Modifier la fiche d'un enseignant",
       "qui": null,
       "v1": "Statut, titulaire, décharge en heures équivalent TD, composante d'origine, mail, téléphone, codes Hyperplanning par formation",
-      "v2": "v2 : statut, décharge (avec son motif) et rattachement enregistrés pour une année (voir T2) ; un seul code Hyperplanning par personne ; modifications tracées. Le département de rattachement est prévenu de tout changement de statut ou de décharge fait par une autre formation. Règle (10/12/2026) : le login CAS n'est pas modifiable pour couper un accès ; l'accès se coupe de lui-même quand la personne n'a plus ni droit ni module (UC-10). Règle (23/12/2026) : quand une autre formation change le rattachement, l'ancien et le nouveau département sont prévenus.",
+      "v2": "v2 : statut, décharge (avec son motif) et rattachement enregistrés pour une année (voir T2) ; un seul code Hyperplanning par personne ; modifications tracées. Le département de rattachement est prévenu de tout changement de statut ou de décharge fait par une autre formation. Règle (10/12/2026) : le login CAS n'est pas modifiable pour couper un accès ; l'accès se coupe de lui-même quand la personne n'a plus ni droit ni module (UC-10). Règle (23/12/2026) : quand une autre formation change le rattachement, l'ancien et le nouveau département sont prévenus. Règle (24/12/2026) : le département est prévenu dans son tableau de bord, sans courriel.",
       "tache": "1.4",
       "ordre": 4,
       "colonne": "v1",
@@ -1356,7 +1356,7 @@
       "nom": "Générer le document de maquette demandé par l'université",
       "qui": null,
       "v1": null,
-      "v2": "v2 (demandé par le responsable le 22/12/2026) : la maquette se remplit dans la planif : on liste d'abord ses étapes (VET), puis on remplit chaque étape l'une après l'autre : UE, modules, coefficients de chaque module dans chaque UE, volumes horaires avec la mutualisation et le portage. L'outil en tire le fichier Excel demandé par l'université, rempli : un onglet par étape (VET), un module répété dans chaque UE où il compte, ses heures sur une seule ligne. Contrôles avant de générer : total des coefficients de chaque UE égal à 100, ECTS égaux à 30 par semestre, heures sans nombre de groupes, semestre ou section CNU absents, enseignement mutualisé porté deux fois ou jamais. Règle (22/12/2026) : l'outil propose la mutualisation entre parcours d'après le numéro du module : deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun (« R5.03 »), il est mutualisé ; un seul (« R5.A.05 »), il est propre au parcours. L'utilisateur peut corriger, et choisit les types d'heures communs (2.2.1). Dans le fichier, l'étape qui ne porte pas reçoit 0 groupe pour les types communs et le commentaire « CM porté par… » ; « Enseign. porté » reste à « oui » tant qu'elle garde un type à elle, sinon ses heures ne sont pas comptées. Le type d'enseignement et le commentaire de chaque module sont repris dans le fichier.",
+      "v2": "v2 (demandé par le responsable le 22/12/2026) : la maquette se remplit dans la planif : on liste d'abord ses étapes (VET), puis on remplit chaque étape l'une après l'autre : UE, modules, coefficients de chaque module dans chaque UE, volumes horaires avec la mutualisation et le portage. L'outil en tire le fichier Excel demandé par l'université, rempli : un onglet par étape (VET), un module répété dans chaque UE où il compte, ses heures sur une seule ligne. Contrôles avant de générer : total des coefficients de chaque UE égal à 100, ECTS égaux à 30 par semestre, heures sans nombre de groupes, semestre ou section CNU absents, enseignement mutualisé porté deux fois ou jamais. Règle (22/12/2026) : l'outil propose la mutualisation entre parcours d'après le numéro du module : deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun (« R5.03 »), il est mutualisé ; un seul (« R5.A.05 »), il est propre au parcours. L'utilisateur peut corriger, et choisit les types d'heures communs (2.2.1). Dans le fichier, l'étape qui ne porte pas reçoit 0 groupe pour les types communs et le commentaire « CM porté par… » ; « Enseign. porté » reste à « oui » tant qu'elle garde un type à elle, sinon ses heures ne sont pas comptées. Le type d'enseignement et le commentaire de chaque module sont repris dans le fichier. Règle (24/12/2026) : on saisit aussi les voies d'accès de chaque étape, les cours qui comptent pour l'obligation légale d'enseignement TEDS, le caractère obligatoire (par défaut) ou optionnel de chaque UE et de chaque module, et, pour un module partagé, son code Apogée commun, facultatif. La colonne « Conférencier ou convention » reste vide.",
       "tache": "2.1",
       "colonne": "v2-minimum",
       "pictos": [
@@ -1504,10 +1504,10 @@
       "nom": "Noter le surplus",
       "qui": null,
       "v1": "Colonne « surplus » par type, ajoutée aux totaux",
-      "v2": "Le surplus est l'écart entre les heures de la maquette et ce qui est réellement utilisable compte tenu des séances en heures entières et du nombre de groupes. Exemple : la maquette prévoit 5 h, les séances se font en heures entières à 3 groupes, on note 2 h de surplus. Il peut servir à rémunérer des heures non prévues par la maquette (soutien, soutenances…). Règle v2 : le logiciel calcule et propose le surplus à partir des heures de la maquette, de la durée des séances et du nombre de groupes ; l'utilisateur peut le corriger",
+      "v2": "Abandonné (décidé le 24/12/2026) : l'écran d'un module montre déjà l'écart avec la maquette (3.6.1), et le fichier de l'université n'a pas de surplus. À confirmer avec l'ancien développeur, qui dira à quoi servait la colonne en v1. Pour mémoire : le surplus est l'écart entre les heures de la maquette et ce qui est réellement utilisable compte tenu des séances en heures entières et du nombre de groupes. Exemple : la maquette prévoit 5 h, les séances se font en heures entières à 3 groupes, on note 2 h de surplus. Il peut servir à rémunérer des heures non prévues par la maquette (soutien, soutenances…). Règle v2 : le logiciel calcule et propose le surplus à partir des heures de la maquette, de la durée des séances et du nombre de groupes ; l'utilisateur peut le corriger",
       "tache": "2.2",
       "ordre": 2,
-      "colonne": "v1",
+      "colonne": "plus-tard",
       "pictos": [
         "revoir"
       ],
@@ -1518,7 +1518,7 @@
         "perimetre": "formation",
         "enseignant": false
       },
-      "iteration": 3
+      "iteration": null
     },
     {
       "code": "2.2.3",
@@ -2080,7 +2080,7 @@
       "nom": "Vérifier le coût selon le nombre de groupes",
       "qui": null,
       "v1": "Tableau « Vérification des coûts » CM / TD / TP : total divisé par le nombre de groupes de chaque type",
-      "v2": "Alerte si le total n'est pas un multiple du nombre de groupes (un groupe aurait moins de séances). Règle v2 : le surplus calculé (2.2.2) s'affiche ici Règle (10/12/2026) : le contrôle se fait avec les groupes du module (3.4.6), et non plus avec ceux d'une promotion. Règle (18/12/2026) : le nombre de groupes d'un type suit la case « Réunir les promotions » (3.4.6).",
+      "v2": "Alerte si le total n'est pas un multiple du nombre de groupes (un groupe aurait moins de séances). Règle (10/12/2026) : le contrôle se fait avec les groupes du module (3.4.6), et non plus avec ceux d'une promotion. Règle (18/12/2026) : le nombre de groupes d'un type suit la case « Réunir les promotions » (3.4.6).",
       "tache": "3.6",
       "ordre": 2,
       "colonne": "v1",
@@ -2302,7 +2302,7 @@
       "nom": "Voir le reste à planifier par élément pédagogique",
       "qui": null,
       "v1": "Par code Apogée : total disponible, total saisi, reste ; filtres semestre, promotion, nature",
-      "v2": "v2 (corrigé le 04/12/2026) : comparaison par élément et par promotion : pour chaque élément de la maquette et chaque promotion qui la suit, heures des modules de cet élément rattachés à la promotion ; un module commun compte pour chacune de ses promotions, un module jumeau pour la sienne ; deux modules du même élément rattachés à la même promotion sont signalés ; pour une année ; disponible = maquette + surplus ; filtres année, semestre, parcours, nature, pôle. Règle : les éléments en dépassement ou nettement en dessous sont signalés, type par type, sans compensation entre types (T3). Règle (03/12/2026) : les modules sans élément pédagogique sont listés à part, en alerte, avec leurs heures par type",
+      "v2": "v2 (corrigé le 04/12/2026) : comparaison par élément et par promotion : pour chaque élément de la maquette et chaque promotion qui la suit, heures des modules de cet élément rattachés à la promotion ; un module commun compte pour chacune de ses promotions, un module jumeau pour la sienne ; deux modules du même élément rattachés à la même promotion sont signalés ; pour une année ; disponible = heures de la maquette, sans surplus (24/12/2026) ; filtres année, semestre, parcours, nature, pôle. Règle : les éléments en dépassement ou nettement en dessous sont signalés, type par type, sans compensation entre types (T3). Règle (03/12/2026) : les modules sans élément pédagogique sont listés à part, en alerte, avec leurs heures par type",
       "tache": "5.1",
       "ordre": 1,
       "colonne": "v1",
@@ -3532,7 +3532,7 @@
       "acteurs": "l'enseignant, sur ses modules, si toutes les promotions du module sont ouvertes à la modification (1.2.8) ; toute personne qui a la modification en planification sur le module ou au-dessus, du côté de sa formation porteuse, même si des promotions sont fermées (droits hérités, 0.1.1) ; l'administrateur. Règle (21/12/2026, validation de UC-4 et UC-5) : un enseignant du module modifie toutes ses colonnes, celles de ses collègues comprises : on planifie le module ensemble.",
       "declencheur": "préparation d'un semestre, ajustement en cours d'année.",
       "preconditions": "module paramétré : types, durées, enseignants, promotions (UC-21) ; semaines travaillées des promotions définies (1.2.4).",
-      "scenario": "1. L'utilisateur ouvre le module. L'écran tient dans la fenêtre : en haut, la barre du module (titre, formation porteuse, état d'enregistrement, présence des autres, totaux face à la maquette, compteurs d'alertes), l'entête repliée, le détail de la case active, puis la grille, seule à défiler. La grille compte une ligne par semaine travaillée commune aux promotions, une colonne par enseignant et par type de séance qu'il assure, plus une colonne « À pourvoir » (3.5.11) et une colonne « Autonomie » (3.5.3), les colonnes calculées (séances par groupe, charge de la promotion) et une colonne Remarques. En-têtes, colonne Semaine et charge restent visibles pendant le défilement ; la ligne des totaux est en bas de la grille et ne reste pas affichée en permanence : sur un semestre long, la vue d'ensemble des semaines prime (décision du 18/12/2026) ; les semaines sans cours (vacances) apparaissent en bande hachurée ; une semaine avec un férié ou une fermeture porte sa note.\n2. L'outil montre qui d'autre est sur le module (pastilles) et la case où chacun travaille (cadre de couleur et initiales, nom au survol) (T1).\n3. L'utilisateur saisit comme dans un tableur : un clic ou les flèches sélectionnent une case ; taper remplace la valeur ; F2 modifie sans effacer ; Entrée valide et descend, Tab passe à droite, Échap annule la saisie en cours, Suppr vide la case ; la virgule décimale est acceptée ; une valeur qui n'est pas un nombre est refusée avec un message, la valeur précédente est conservée. La ligne et la colonne de la case active sont surlignées jusqu'aux totaux. La valeur est enregistrée sans bouton, à la sortie de la case (pas à chaque frappe), avec une marque pendant l'envoi ; elle apparaît chez les autres en quelques secondes. Ctrl+Z annule ses dernières saisies (3.5.9).\n4. L'outil recalcule aussitôt les totaux par colonne, les séances par groupe de chaque semaine, le reste à planifier par élément pédagogique, tous ses modules confondus (3.6.1), le surplus (3.6.2), la charge de la semaine pour la promotion et pour l'enseignant ; la charge d'un enseignant (tous ses modules) s'affiche au survol de son nom, pour la semaine de la case active (4.2.1). Les alertes sont rangées en « bloque l'export » et « à vérifier », comptées dans la barre du module ; chacune mène à sa case ou à sa semaine.\n5. Le détail, au-dessus de la grille, ne cache aucune case. Pour une case : la salle (3.5.2) et l'évaluation (3.5.8 : le contrôle sera payé à cet enseignant selon le type de la case). Pour une semaine, depuis la colonne Remarques : l'ordre entre les types (3.5.4), la remarque de planification (3.5.5) et la remarque pédagogique (3.5.6). Le double-clic ouvre le détail sans déplacer le curseur ; Alt+Entrée y amène au clavier, Échap ramène à la grille ; le détail se ferme par une croix. Le détail a la largeur de la grille et une hauteur fixe, sur le fond de la sélection ; une pointe désigne la colonne active et le type de séance y est rappelé (avis de l'ergonome, 16/12/2026). La liste des raccourcis clavier s'ouvre par le bouton « Raccourcis » de la barre du module ou la touche « ? » ; elle s'affiche d'elle-même à la première visite.\n6. Au besoin, il sélectionne plusieurs cases (plage, cases non adjacentes, colonne, enseignant, semaine) pour leur donner la même salle, la même évaluation ou les mêmes groupes, ou les vider ; ou plusieurs semaines pour leur donner le même ordre entre les types (3.5.10).\n7. Il règle l'affichage (3.5.7) : nom des salles changées dans les cases, largeur de la colonne Remarques, détail fermé, mode « Grille seule ».",
+      "scenario": "1. L'utilisateur ouvre le module. L'écran tient dans la fenêtre : en haut, la barre du module (titre, formation porteuse, état d'enregistrement, présence des autres, totaux face à la maquette, compteurs d'alertes), l'entête repliée, le détail de la case active, puis la grille, seule à défiler. La grille compte une ligne par semaine travaillée commune aux promotions, une colonne par enseignant et par type de séance qu'il assure, plus une colonne « À pourvoir » (3.5.11) et une colonne « Autonomie » (3.5.3), les colonnes calculées (séances par groupe, charge de la promotion) et une colonne Remarques. En-têtes, colonne Semaine et charge restent visibles pendant le défilement ; la ligne des totaux est en bas de la grille et ne reste pas affichée en permanence : sur un semestre long, la vue d'ensemble des semaines prime (décision du 18/12/2026) ; les semaines sans cours (vacances) apparaissent en bande hachurée ; une semaine avec un férié ou une fermeture porte sa note.\n2. L'outil montre qui d'autre est sur le module (pastilles) et la case où chacun travaille (cadre de couleur et initiales, nom au survol) (T1).\n3. L'utilisateur saisit comme dans un tableur : un clic ou les flèches sélectionnent une case ; taper remplace la valeur ; F2 modifie sans effacer ; Entrée valide et descend, Tab passe à droite, Échap annule la saisie en cours, Suppr vide la case ; la virgule décimale est acceptée ; une valeur qui n'est pas un nombre est refusée avec un message, la valeur précédente est conservée. La ligne et la colonne de la case active sont surlignées jusqu'aux totaux. La valeur est enregistrée sans bouton, à la sortie de la case (pas à chaque frappe), avec une marque pendant l'envoi ; elle apparaît chez les autres en quelques secondes. Ctrl+Z annule ses dernières saisies (3.5.9).\n4. L'outil recalcule aussitôt les totaux par colonne, les séances par groupe de chaque semaine, le reste à planifier par élément pédagogique, tous ses modules confondus (3.6.1), le coût selon le nombre de groupes (3.6.2), la charge de la semaine pour la promotion et pour l'enseignant ; la charge d'un enseignant (tous ses modules) s'affiche au survol de son nom, pour la semaine de la case active (4.2.1). Les alertes sont rangées en « bloque l'export » et « à vérifier », comptées dans la barre du module ; chacune mène à sa case ou à sa semaine.\n5. Le détail, au-dessus de la grille, ne cache aucune case. Pour une case : la salle (3.5.2) et l'évaluation (3.5.8 : le contrôle sera payé à cet enseignant selon le type de la case). Pour une semaine, depuis la colonne Remarques : l'ordre entre les types (3.5.4), la remarque de planification (3.5.5) et la remarque pédagogique (3.5.6). Le double-clic ouvre le détail sans déplacer le curseur ; Alt+Entrée y amène au clavier, Échap ramène à la grille ; le détail se ferme par une croix. Le détail a la largeur de la grille et une hauteur fixe, sur le fond de la sélection ; une pointe désigne la colonne active et le type de séance y est rappelé (avis de l'ergonome, 16/12/2026). La liste des raccourcis clavier s'ouvre par le bouton « Raccourcis » de la barre du module ou la touche « ? » ; elle s'affiche d'elle-même à la première visite.\n6. Au besoin, il sélectionne plusieurs cases (plage, cases non adjacentes, colonne, enseignant, semaine) pour leur donner la même salle, la même évaluation ou les mêmes groupes, ou les vider ; ou plusieurs semaines pour leur donner le même ordre entre les types (3.5.10).\n7. Il règle l'affichage (3.5.7) : nom des salles changées dans les cases, largeur de la colonne Remarques, détail fermé, mode « Grille seule ».",
       "variantes": "- deux personnes modifient la même case (décidé le 10/12/2026, remplace « la dernière valeur saisie l'emporte ») : la valeur d'un autre s'affiche dans sa case sans interrompre la saisie en cours (mise à jour ciblée, le curseur ne bouge pas) ; si elle arrive dans la case que l'utilisateur est en train de saisir, l'outil montre les deux valeurs et le laisse choisir (« Garder la mienne » ou « Prendre la sienne ») ; jamais d'écrasement silencieux ; l'historique permet de revenir en arrière (3.5.9) ;\n- quelqu'un modifie l'entête pendant la saisie : la grille se met à jour sous les yeux en gardant la case active et la saisie en cours ; un retrait qui ferait perdre des séances est annoncé aux présents avant confirmation et reste annulable (3.4.2, 3.4.4, 3.4.5) ;\n- module sans élément pédagogique : la planification est possible, sans reste à planifier ; le module est signalé dans la comparaison planif / maquette (5.1.1) ;\n- volume maximal de la semaine dépassé, ou enseignant au-delà du seuil (4.2) : alerte « à vérifier » (icône et texte, pas seulement la couleur), sans blocage ;\n- séances d'un type qui ne se répartissent pas également entre les groupes du module (3.4.6) : la case « séances par groupe » de la semaine est signalée, et une alerte « à vérifier » est levée (3.6.2) ;\n- groupes d'une séance : par défaut répartis dans l'ordre des colonnes (règle de la v1, visible au survol) ; l'enseignant peut les choisir dans le tableau du détail (une ligne par séance par groupe, une colonne par groupe ; désactivé si les séances par groupe ne sont pas un nombre entier) ou par le clic droit, pour une ou plusieurs cases, sans que le nombre de séances change, puis revenir à l'ordre des colonnes par « Réinitialiser » ; un nombre de groupes cochés différent du nombre de séances est signalé (3.4.6, décidé le 18/12/2026) ; un groupe plus chargé qu'un autre dans la semaine lève une alerte « à vérifier » ;\n- nombre de séances non entier : accepté et signalé dans la case (icône, soulignement) et dans les alertes « bloque l'export » (UC-5) ;\n- lecture seule : l'écran dit pourquoi et à qui s'adresser (pas de droit de modification ; promotion fermée, et seuls ceux qui ont la modification au-dessus gardent la main ; promotion verrouillée (1.2.9), lecture seule pour tous ; année close) ; les cases restent lisibles et parcourables au clavier, les commandes de modification sont masquées, « Modifier l'entête » devient « Voir l'entête » ; si une promotion est fermée pendant la saisie, la dernière saisie de l'enseignant est conservée ;\n- autre année que l'année par défaut : bandeau de couleur avec le texte « Vous travaillez sur …, pas sur l'année en cours » ;\n- module déjà exporté : son état passe à « modifié depuis l'export », affiché dans la barre du module ;\n- connexion coupée (T1) : bandeau permanent « la saisie est suspendue », état « Non connecté » dans la barre du module, cases en lecture seule ; les saisies qui n'ont pas reçu de confirmation sont listées et marquées dans la grille ; à la reconnexion, elles sont renvoyées et l'outil le confirme ;\n- revenir en arrière (3.5.9, décidé le 10/12/2026) : Ctrl+Z annule ses propres saisies récentes, sauf si quelqu'un a changé la cellule entre-temps (l'outil prévient) ; une modification groupée (3.5.10) ou un retrait s'annule d'un coup, par le bandeau « Annuler » qui suit ; le panneau « Historique du module » montre toutes les modifications, filtrables par personne et par date, et permet d'en restaurer une ou un ensemble ; chaque retour en arrière est lui-même une modification, journalisée et diffusée aux autres ;\n- utilisation au clavier seul (T4) : une seule entrée dans la grille au clavier, puis tout se fait avec les flèches, Entrée, Tab, F2, Alt+Entrée et Échap ; chaque case annonce sa semaine, son enseignant, son type et ses marques.",
       "resultat": "la planification du module à jour, chaque modification tracée."
     },
@@ -3802,13 +3802,12 @@
         "2.1.4",
         "2.1.5",
         "2.2.1",
-        "2.2.2",
         "2.2.3"
       ],
       "acteurs": "toute personne qui a la modification en planification sur la formation.",
       "declencheur": "un élément manque ou est faux après l'import (UC-3), ou une modification votée ne touche que quelques éléments.",
       "preconditions": "la maquette existe (UC-33).",
-      "scenario": "1. L'acteur ouvre la maquette : la liste de ses éléments avec leurs heures par type, filtrée par semestre, parcours et nature (2.2.3).\n2. Il crée un élément (2.1.3) : nature, code Apogée puis Pégase, libellé, semestres, parcours, modalités, UE, compétences ; plusieurs semestres ou parcours se déclarent explicitement.\n3. Il modifie un élément (2.1.4) ou ses heures par type (2.2.1), en co-édition en temps réel (T1) : chaque modification est enregistrée sans bouton.\n4. L'outil propose le surplus de chaque élément et de chaque type (2.2.2), calculé à partir des heures, de la durée des séances et du nombre de groupes ; l'acteur peut le corriger.\n5. Il retire un élément créé par erreur (2.1.5).",
+      "scenario": "1. L'acteur ouvre la maquette : la liste de ses éléments avec leurs heures par type, filtrée par semestre, parcours et nature (2.2.3).\n2. Il crée un élément (2.1.3) : nature, code Apogée puis Pégase, libellé, semestres, parcours, modalités, UE, compétences ; plusieurs semestres ou parcours se déclarent explicitement.\n3. Il modifie un élément (2.1.4) ou ses heures par type (2.2.1), en co-édition en temps réel (T1) : chaque modification est enregistrée sans bouton.\n4. Il retire un élément créé par erreur (2.1.5).",
       "variantes": "- maquette en projet : modifications libres ; maquette votée : chaque modification est tracée (2.1.9) ;\n- retirer un élément auquel un module est rattaché : refus, l'outil liste les modules (promotion, année) pour qu'on les traite d'abord ;\n- changer le semestre, le parcours ou la modalité d'un élément alors que des modules rattachés relèvent de promotions qui ne correspondent plus : alerte, avec la liste des modules ;\n- code déjà utilisé dans la maquette : refus ;\n- modifier une maquette copiée : la maquette d'origine n'est pas touchée et le lien « copié de » reste ;\n- les heures modifiées se répercutent aussitôt sur la comparaison planif / maquette (5.1).",
       "resultat": "les éléments de la maquette et leurs heures sont à jour."
     },
@@ -3882,7 +3881,7 @@
       "acteurs": "toute personne qui a la lecture en planification sur le pôle ou au-dessus.",
       "declencheur": null,
       "preconditions": "la maquette est saisie (UC-3, UC-20) ; des modules sont planifiés (UC-4).",
-      "scenario": "1. L'acteur choisit l'année et la formation ; il peut filtrer par semestre, parcours, nature et pôle.\n2. L'outil affiche, pour chaque élément de la maquette et chaque promotion qui la suit, type par type : le disponible (heures de la maquette plus surplus), le planifié et le reste ; un module commun compte pour chacune de ses promotions, un module jumeau pour la sienne.\n3. Il signale les dépassements et les éléments nettement en dessous, type par type, sans compensation entre types (T3).\n4. Il liste à part, en alerte, les modules sans élément pédagogique, avec leurs heures par type.\n5. L'acteur ouvre le module en cause (5.1.4), corrige, puis revient à la comparaison, recalculée.",
+      "scenario": "1. L'acteur choisit l'année et la formation ; il peut filtrer par semestre, parcours, nature et pôle.\n2. L'outil affiche, pour chaque élément de la maquette et chaque promotion qui la suit, type par type : le disponible (heures de la maquette), le planifié et le reste ; un module commun compte pour chacune de ses promotions, un module jumeau pour la sienne.\n3. Il signale les dépassements et les éléments nettement en dessous, type par type, sans compensation entre types (T3).\n4. Il liste à part, en alerte, les modules sans élément pédagogique, avec leurs heures par type.\n5. L'acteur ouvre le module en cause (5.1.4), corrige, puis revient à la comparaison, recalculée.",
       "variantes": "- autre vue : par enseignant, ou par enseignant et module (5.1.2) ;\n- intervenants gratuits et intervenants sur facture : montrés à part, selon les propriétés de leur statut (5.1.3) ;\n- élément sans aucun module : signalé comme non planifié ;\n- deux modules du même élément rattachés à la même promotion : signalés, les heures étant comptées deux fois ;\n- seuil de « nettement en dessous » : pourcentage, paramètre de la composante (R2).",
       "resultat": "les écarts entre planification et maquette sont repérés et corrigés."
     },
@@ -4069,7 +4068,7 @@
       "taille": 120,
       "nature": "elementaire",
       "contraintes": "unique",
-      "regle": null,
+      "regle": "Refusé s'il appartient déjà à une autre personne, sans tenir compte des majuscules.",
       "actions": [
         "0.1.1",
         "1.4.3"
@@ -4108,7 +4107,7 @@
       "taille": null,
       "nature": "parametre",
       "contraintes": "obligatoire, une par composante",
-      "regle": "Fixée par la composante. L'année choisie au sélecteur (11.1.3) ne dure que la session : elle est oubliée à la déconnexion, à la fermeture du navigateur ou après une période d'inactivité ; la connexion suivante rouvre l'année par défaut.",
+      "regle": "Fixée par la composante. L'année choisie au sélecteur (11.1.3) ne dure que la session : elle est oubliée à la déconnexion, à la fermeture du navigateur ou après une période d'inactivité ; la connexion suivante rouvre l'année par défaut.",
       "actions": [
         "0.1.1",
         "11.1.3",
@@ -4148,7 +4147,7 @@
       "taille": null,
       "nature": "parametre",
       "contraintes": "obligatoire, un par composante",
-      "regle": "Comportement par défaut choisi par la composante ; chaque utilisateur peut le changer pour sa session (3.5.7).",
+      "regle": "Comportement par défaut choisi par la composante ; chaque utilisateur peut le changer pour sa session (3.5.7).",
       "actions": [
         "3.5.7"
       ]
@@ -4160,7 +4159,7 @@
       "taille": null,
       "nature": "parametre",
       "contraintes": "obligatoire, un par composante",
-      "regle": "Comportement par défaut choisi par la composante ; chaque utilisateur peut le changer pour sa session (3.5.7).",
+      "regle": "Comportement par défaut choisi par la composante ; chaque utilisateur peut le changer pour sa session (3.5.7).",
       "actions": [
         "3.5.7"
       ]
@@ -4172,7 +4171,7 @@
       "taille": null,
       "nature": "parametre",
       "contraintes": "obligatoire, un par composante",
-      "regle": "Comportement par défaut choisi par la composante ; chaque utilisateur peut le changer pour sa session ; le filtre ne change que l'affichage, jamais les droits (0.2.3). Ne vaut qu'à la première visite : ensuite, la liste reprend les filtres laissés par la personne (filtres_liste_par_page).",
+      "regle": "Comportement par défaut choisi par la composante ; chaque utilisateur peut le changer pour sa session ; le filtre ne change que l'affichage, jamais les droits (0.2.3). Ne vaut qu'à la première visite : ensuite, la liste reprend les filtres laissés par la personne (filtres_liste_par_page).",
       "actions": [
         "3.1.1",
         "3.1.3"
@@ -4185,7 +4184,7 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "obligatoire, oui par défaut",
-      "regle": "Porté par l'affectation ; le retirer à un enseignant, c'est modifier ou clore son affectation.",
+      "regle": "Porté par l'affectation ; le retirer à un enseignant, c'est modifier ou clore son affectation.",
       "actions": [
         "0.3.1"
       ],
@@ -4211,7 +4210,7 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "facultatif",
-      "regle": "Retirer un rôle clôt l'affectation à cette date ; elle reste dans l'historique.",
+      "regle": "Retirer un rôle clôt l'affectation à cette date ; elle reste dans l'historique.",
       "actions": [
         "0.3.1"
       ],
@@ -4224,7 +4223,7 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "obligatoire",
-      "regle": "Jamais la personne affectée elle-même : pas d'auto-attribution.",
+      "regle": "Jamais la personne affectée elle-même : pas d'auto-attribution.",
       "actions": [
         "0.3.1"
       ],
@@ -4237,12 +4236,11 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "obligatoire, unique par formation",
-      "regle": null,
+      "regle": "Une nouvelle version est une nouvelle maquette, copiée de la précédente (2.1.8).",
       "actions": [
         "2.1.8",
         "2.1.9"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "annee_application_maquette",
@@ -4251,42 +4249,69 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "obligatoire",
-      "regle": "Indicative : c'est le rattachement des promotions (maquette_suivie) qui dit quelle maquette s'applique.",
+      "regle": "Indicative : la maquette qui s'applique se choisit pour chaque semestre et chaque année (maquette_semestre).",
       "actions": [
         "2.1.8",
         "2.1.9"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "code_element",
-      "libelle": "code de l'élément pédagogique",
+      "libelle": "numéro de l'élément pédagogique (ex. R3.01)",
       "type": "texte",
-      "taille": null,
+      "taille": 40,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": null,
+      "contraintes": "obligatoire, sauf hors UE ; unique dans la maquette",
+      "regle": "Deux numéros de parcours (« R5.A.14 = R5.D.12 ») ou aucun : commun aux parcours par défaut ; un seul : propre au parcours (2.1.11). Le code Apogée est à part (code_apogee_element).",
       "actions": [
         "2.1.2",
         "2.1.3",
-        "2.1.4"
-      ],
-      "aCompleter": true
+        "2.1.4",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "code_apogee_element",
+      "libelle": "code Apogée d'un élément dans une étape",
+      "type": "texte",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "un par élément et par étape ; obligatoire pour le fichier définitif",
+      "regle": "Le même élément peut avoir un code différent dans chaque étape. Le module choisit parmi eux celui à saisir (code_apogee_element_module).",
+      "actions": [
+        "2.1.2",
+        "2.1.3",
+        "2.1.11",
+        "3.4.1"
+      ]
+    },
+    {
+      "code": "code_apogee_commun",
+      "libelle": "code Apogée commun d'un élément partagé entre étapes",
+      "type": "texte",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; un par élément partagé",
+      "regle": "Code de l'enseignement partagé, en plus du code propre à chaque étape ; il se saisit une fois, avec le partage (24/12/2026). En BUT 2, il finit par K dans le fichier 2026-2027.",
+      "actions": [
+        "2.1.2",
+        "2.1.3",
+        "2.1.11"
+      ]
     },
     {
       "code": "libelle_element",
       "libelle": "libellé de l'élément pédagogique",
       "type": "texte",
-      "taille": null,
+      "taille": 120,
       "nature": "elementaire",
       "contraintes": "obligatoire",
-      "regle": null,
+      "regle": "Nom officiel, repris dans le module et non modifiable dans celui-ci (3.4.1).",
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "nature_element",
@@ -4294,14 +4319,41 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
+      "contraintes": "obligatoire ; ressource, SAÉ, stage ou projet",
       "regle": null,
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
-      ],
-      "aCompleter": true
+      ]
+    },
+    {
+      "code": "element_hors_ue",
+      "libelle": "élément hors UE (encadrement pédagogique, suivi de stage, suivi d'alternants)",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; non par défaut",
+      "regle": "L'encadrement pédagogique est présent dans chaque semestre de chaque étape et porte les heures de projet. Son module est « hors présence des élèves » (3.2.3).",
+      "actions": [
+        "2.1.3",
+        "2.2.1",
+        "3.2.3"
+      ]
+    },
+    {
+      "code": "etapes_element",
+      "libelle": "étapes qui suivent l'élément",
+      "type": "liste de références à des étapes de la maquette",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins une",
+      "regle": "Un élément suivi par plusieurs étapes est mutualisé : types_communs_element dit quelles heures sont communes.",
+      "actions": [
+        "2.1.3",
+        "2.1.4",
+        "2.2.1"
+      ]
     },
     {
       "code": "semestres_element",
@@ -4309,93 +4361,114 @@
       "type": "liste de semestres",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "au moins un",
+      "contraintes": "au moins un ; choisis parmi les semestres de ses étapes",
       "regle": "Plusieurs semestres se déclarent explicitement, plus par une valeur vide (2.1.3).",
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "parcours_element",
       "libelle": "parcours concernés par l'élément pédagogique",
-      "type": "liste de parcours",
+      "type": "liste de parcours de la maquette",
       "taille": null,
       "nature": "elementaire",
       "contraintes": "au moins un, ou « tous les parcours » déclaré explicitement",
-      "regle": "Une valeur vide ne veut plus dire « tous » (2.1.3).",
+      "regle": "Proposés d'après ses étapes. Une valeur vide ne veut plus dire « tous » (2.1.3).",
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "ue_element",
       "libelle": "UE de l'élément pédagogique",
-      "type": "liste de références à des UE de la maquette",
+      "type": "liste de références à des UE",
       "taille": null,
-      "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": "UE structurées (décidé le 22/12/2026).",
+      "nature": "calculee",
+      "contraintes": "au moins une, sauf élément hors UE",
+      "regle": "Les UE où l'élément a un coefficient (coefficient_module_ue).",
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "competences_element",
       "libelle": "compétences de l'élément pédagogique",
       "type": "liste de références à des compétences de la maquette",
       "taille": null,
-      "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": "Compétences structurées (décidé le 22/12/2026).",
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Les compétences de ses UE (competence_ue).",
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "heures_maquette",
-      "libelle": "heures de maquette d'un élément pour un type d'enseignement",
-      "type": "décimal",
+      "libelle": "heures de maquette d'un élément, pour une étape et un type",
+      "type": "décimal (heures étudiant)",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
-      "regle": "Une valeur par élément et par type ; modifiable après import, car le fichier peut contenir des erreurs.",
+      "contraintes": "positif ; une valeur par élément, étape et type : CM, TD, TP, travail personnel, suivi",
+      "regle": "Se saisissent une fois par élément et par étape ; modifiables après import. Un type commun se saisit chez l'étape qui porte ; ailleurs il est en lecture seule.",
       "actions": [
         "2.1.2",
         "2.2.1",
         "2.2.3",
         "2.1.11"
-      ],
-      "aCompleter": true
+      ]
     },
     {
-      "code": "surplus_heures_maquette",
-      "libelle": "surplus d'heures d'un élément pour un type d'enseignement",
-      "type": "décimal",
+      "code": "types_communs_element",
+      "libelle": "types d'heures communs d'un élément partagé",
+      "type": "liste de valeurs : CM, TD, TP",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": null,
-      "regle": null,
+      "contraintes": "au moins un si l'élément est partagé ; CM par défaut",
+      "regle": "Les types communs ne se comptent que chez l'étape qui porte ; les autres restent à chaque étape, avec ses groupes (22/12/2026).",
       "actions": [
-        "2.1.2",
-        "2.2.2"
-      ],
-      "aCompleter": true
+        "2.2.1",
+        "2.1.11",
+        "3.2.3"
+      ]
+    },
+    {
+      "code": "etape_porteuse_element",
+      "libelle": "étape qui porte les types communs",
+      "type": "référence à l'une des étapes de l'élément",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire si l'élément est partagé ; une seule",
+      "regle": "Les autres étapes ont 0 groupe pour ces types dans le fichier, avec le commentaire « CM porté par… » (2.1.11).",
+      "actions": [
+        "2.2.1",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "partage_ecarte",
+      "libelle": "élément commun d'après son numéro, mais gardé séparé",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "non par défaut",
+      "regle": "Garde la réponse « garder séparé », pour que l'outil ne repose pas la question.",
+      "actions": [
+        "2.1.11",
+        "2.2.1"
+      ]
     },
     {
       "code": "date_import_maquette",
-      "libelle": "date de l'import du fichier de maquette",
+      "libelle": "date et heure d'un import de maquette",
       "type": "date et heure",
       "taille": null,
       "nature": "elementaire",
@@ -4403,8 +4476,69 @@
       "regle": "Chaque import est gardé dans un journal.",
       "actions": [
         "2.1.2"
-      ],
-      "aCompleter": true
+      ]
+    },
+    {
+      "code": "auteur_import_maquette",
+      "libelle": "personne qui a fait l'import",
+      "type": "référence à une personne",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "2.1.2"
+      ]
+    },
+    {
+      "code": "source_import_maquette",
+      "libelle": "fichier importé : sorte et nom",
+      "type": "liste de valeurs (fichier de l'université, fichier d'une étape), et texte",
+      "taille": 255,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Le fichier d'une autre étape ou d'un ancien modèle est refusé.",
+      "actions": [
+        "2.1.2"
+      ]
+    },
+    {
+      "code": "etat_avant_import",
+      "libelle": "copie de la maquette avant l'import",
+      "type": "ensemble de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Permet d'annuler l'import en une fois.",
+      "actions": [
+        "2.1.2"
+      ]
+    },
+    {
+      "code": "export_etape",
+      "libelle": "export Excel d'une étape : numéro, date et auteur",
+      "type": "numéro, date et heure, référence à une personne",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "numéro unique, écrit dans le fichier",
+      "regle": "Le numéro relie le fichier réimporté à la copie faite à l'export.",
+      "actions": [
+        "2.1.1",
+        "2.1.2"
+      ]
+    },
+    {
+      "code": "copie_etape_exportee",
+      "libelle": "copie de l'étape au moment de l'export",
+      "type": "ensemble de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; une par export",
+      "regle": "Comparée au fichier et à la planif pour savoir ce qui a changé de chaque côté (2.1.2).",
+      "actions": [
+        "2.1.1",
+        "2.1.2"
+      ]
     },
     {
       "code": "nombre_seances",
@@ -4417,7 +4551,8 @@
       "actions": [
         "3.5.1",
         "3.5.3",
-        "3.5.10"
+        "3.5.10",
+        "3.3.1"
       ]
     },
     {
@@ -4563,31 +4698,29 @@
       "code": "code_hyperplanning_personne",
       "libelle": "code Hyperplanning de la personne",
       "type": "texte",
-      "taille": null,
+      "taille": 30,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatif ; unique ; nécessaire à l'export",
+      "regle": "Un seul code par personne, pour toutes les années.",
       "actions": [
         "6.1.1",
         "6.1.2",
         "1.4.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "code_hyperplanning_type_salle",
       "libelle": "code Hyperplanning du type de salle",
       "type": "texte",
-      "taille": null,
+      "taille": 30,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatif ; nécessaire à l'export",
+      "regle": "Code de la famille de salles ; la salle précise se choisit dans Hyperplanning.",
       "actions": [
         "6.1.1",
         "6.1.2",
         "1.5.5"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "nom_decoupage",
@@ -4736,11 +4869,12 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "au moins une",
-      "regle": "Ajouter une promotion qui n'a pas cours certaines semaines grise ces semaines dans la grille ; leurs séances sont à replacer (3.4.5).",
+      "regle": "Ajouter une promotion qui n'a pas cours certaines semaines grise ces semaines dans la grille ; leurs séances sont à replacer (3.4.5). Une promotion rattachée à un module ne se supprime pas (1.2.6).",
       "actions": [
         "3.4.5",
         "3.2.1",
-        "3.2.3"
+        "3.2.3",
+        "1.2.6"
       ]
     },
     {
@@ -4803,28 +4937,28 @@
       "type": "référence à un statut",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": null,
+      "contraintes": "obligatoire pour calculer un service ; un par personne et par année",
+      "regle": "Sans statut, la personne est signalée « à compléter ». Repris de l'année précédente quand on ajoute ou reprend la personne (1.4.2).",
       "actions": [
         "7.1.1",
-        "1.4.4"
-      ],
-      "aCompleter": true
+        "1.4.4",
+        "1.4.2"
+      ]
     },
     {
       "code": "obligation_service",
       "libelle": "obligation de service du statut pour une année",
-      "type": "décimal",
+      "type": "décimal (heures équivalent TD)",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": null,
+      "contraintes": "obligatoire ; positif ou nul ; une valeur par statut et par année",
+      "regle": "Reprise de l'année précédente à l'ouverture d'une année ; la modifier recalcule les services, pas les fiches verrouillées (1.5.2).",
       "actions": [
         "7.1.1",
         "7.1.2",
-        "1.5.2"
-      ],
-      "aCompleter": true
+        "1.5.2",
+        "11.1.1"
+      ]
     },
     {
       "code": "coefficient_equivalence",
@@ -4843,31 +4977,29 @@
     {
       "code": "heures_decharge",
       "libelle": "heures de décharge d'une personne pour une année",
-      "type": "décimal",
+      "type": "décimal (heures équivalent TD)",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatif ; positif ou nul ; une valeur par personne et par année",
+      "regle": "0 veut dire « pas de décharge » ; vide veut dire « pas encore saisi ».",
       "actions": [
         "7.1.1",
         "7.1.2",
         "1.4.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "motif_decharge",
       "libelle": "motif de la décharge",
       "type": "texte",
-      "taille": null,
+      "taille": 120,
       "nature": "elementaire",
-      "contraintes": "obligatoire si heures de décharge",
+      "contraintes": "obligatoire si la décharge est supérieure à 0",
       "regle": null,
       "actions": [
         "7.1.1",
         "1.4.4"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "duree_seance_type",
@@ -5034,7 +5166,7 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "obligatoire",
-      "regle": "Avec la date, l'heure de début et l'enseignant, identifie la séance : la même séance lue dans le flux de deux promotions n'est enregistrée qu'une fois.",
+      "regle": "Avec la date, l'heure de début et l'enseignant, identifie la séance : la même séance lue dans le flux de deux promotions n'est enregistrée qu'une fois.",
       "actions": [
         "8.1.1"
       ],
@@ -5100,7 +5232,7 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "obligatoire",
-      "regle": "Nature de la correspondance : matière, enseignant ou type.",
+      "regle": "Nature de la correspondance : matière, enseignant ou type.",
       "actions": [
         "8.1.2"
       ],
@@ -5180,14 +5312,14 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": null,
+      "contraintes": "obligatoire ; en préparation, active ou close",
+      "regle": "Deux années peuvent être actives en même temps (11.1.3). Une année close est en lecture seule.",
       "actions": [
         "11.1.1",
         "11.1.2",
-        "11.1.4"
-      ],
-      "aCompleter": true
+        "11.1.4",
+        "11.1.3"
+      ]
     },
     {
       "code": "reconduit_de",
@@ -5206,15 +5338,26 @@
       "code": "nom_maquette",
       "libelle": "nom de la maquette",
       "type": "texte",
-      "taille": null,
+      "taille": 80,
       "nature": "elementaire",
       "contraintes": "obligatoire, unique par formation",
       "regle": null,
       "actions": [
         "2.1.8",
         "2.1.9"
-      ],
-      "aCompleter": true
+      ]
+    },
+    {
+      "code": "formation_maquette",
+      "libelle": "formation de la maquette",
+      "type": "référence à une formation",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; une seule",
+      "regle": "Une maquette couvre toute la formation, par exemple les trois années d'un BUT.",
+      "actions": [
+        "2.1.8"
+      ]
     },
     {
       "code": "parcours_maquette",
@@ -5237,27 +5380,25 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire, en projet à la création",
-      "regle": "En projet, librement modifiable ; votée, modifications tracées.",
+      "contraintes": "obligatoire ; en projet ou votée",
+      "regle": "Votée, chaque modification est tracée. Pour l'instant (23/12/2026), toute maquette est créée « votée ».",
       "actions": [
         "2.1.8",
         "2.1.9"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "lien_document_vote",
       "libelle": "lien vers le document voté de la maquette",
       "type": "texte (URL)",
-      "taille": null,
+      "taille": 255,
       "nature": "elementaire",
       "contraintes": "facultatif",
       "regle": null,
       "actions": [
         "2.1.8",
         "2.1.9"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "element_copie_de",
@@ -5269,8 +5410,7 @@
       "regle": "Permet de reconnaître le même enseignement d'une maquette à l'autre (comparaisons entre années, reconduction).",
       "actions": [
         "2.1.8"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "modalite_element",
@@ -5279,11 +5419,85 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "au moins une, ou « toutes les modalités » déclaré explicitement",
-      "regle": "Avec le semestre et le parcours, dit quelles promotions l'élément concerne.",
+      "regle": "Proposées d'après ses étapes ; à préciser quand une étape réunit initiaux et alternants et que l'élément n'en concerne qu'une partie.",
       "actions": [
         "2.1.2",
         "2.1.3",
         "2.1.4"
+      ]
+    },
+    {
+      "code": "modification_objet",
+      "libelle": "objet et champ modifiés",
+      "type": "référence à un objet (module, maquette, personne, promotion…) et nom du champ",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoires",
+      "regle": "Journal des modifications, tenu par le serveur (T1). Sert aussi à restaurer une valeur (3.5.9).",
+      "actions": [
+        "2.1.4",
+        "2.1.9",
+        "1.4.4",
+        "3.5.9"
+      ]
+    },
+    {
+      "code": "modification_valeurs",
+      "libelle": "ancienne et nouvelle valeur",
+      "type": "deux textes",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "l'une des deux peut être vide",
+      "regle": "Revenir en arrière est une nouvelle modification, tracée elle aussi.",
+      "actions": [
+        "2.1.4",
+        "2.1.9",
+        "1.4.4",
+        "3.5.9"
+      ]
+    },
+    {
+      "code": "modification_auteur",
+      "libelle": "auteur, date et heure de la modification",
+      "type": "référence à une personne, et date et heure",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoires ; non modifiables",
+      "regle": "Le journal d'une année est supprimé à sa clôture (11.1.4).",
+      "actions": [
+        "2.1.4",
+        "2.1.9",
+        "1.4.4",
+        "3.5.9"
+      ]
+    },
+    {
+      "code": "identifiant_v1",
+      "libelle": "identifiant de l'objet dans la base v1",
+      "type": "texte",
+      "taille": 30,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; unique par sorte d'objet",
+      "regle": "Permet de relancer la reprise sans créer de doublon. À préciser avec l'ancien développeur (tables à lire).",
+      "actions": [
+        "11.3.1",
+        "11.3.2",
+        "11.3.3"
+      ],
+      "aCompleter": true
+    },
+    {
+      "code": "rapport_reprise",
+      "libelle": "ligne du rapport de reprise : objet, résultat, raison",
+      "type": "objet, liste de valeurs, texte",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "résultat : repris, ignoré ou à vérifier",
+      "regle": "La reprise à blanc produit le même rapport sans rien enregistrer ; le rapport final est gardé (UC-35).",
+      "actions": [
+        "11.3.1",
+        "11.3.2",
+        "11.3.3"
       ],
       "aCompleter": true
     },
@@ -5293,12 +5507,11 @@
       "type": "référence à une maquette",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "l'une des maquettes de la formation qui comptent ce semestre ; obligatoire pour créer des promotions",
+      "contraintes": "l'une des maquettes de la formation qui ont ce semestre ; une par formation, semestre et année ; obligatoire pour créer des promotions",
       "regle": "Choisie, jamais déduite (23/12/2026). Les promotions du semestre en héritent, sauf exception.",
       "actions": [
         "1.2.1"
-      ],
-      "aCompleter": true
+      ]
     },
     {
       "code": "maquette_suivie",
@@ -5306,14 +5519,40 @@
       "type": "référence à une maquette",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": "Le semestre de la promotion est l'un de ceux de la maquette ; à la reconduction (1.2.7), l'outil propose la même maquette, sauf si une nouvelle s'applique à ce semestre.",
+      "contraintes": "obligatoire ; une maquette de la formation qui a le semestre de la promotion",
+      "regle": "Héritée du semestre (maquette_semestre) ; on peut en changer une par exception (23/12/2026). Une maquette suivie par une promotion ne se supprime pas (2.1.10).",
       "actions": [
         "1.2.1",
         "1.2.2",
-        "1.2.7"
-      ],
-      "aCompleter": true
+        "1.2.7",
+        "2.1.10"
+      ]
+    },
+    {
+      "code": "etape_promotion",
+      "libelle": "étape de la maquette suivie par la promotion",
+      "type": "référence à une étape de la maquette suivie",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; une étape qui a le semestre de la promotion",
+      "regle": "Une seule promotion par semestre et par étape, même si l'étape réunit initiaux et alternants (23/12/2026). Son parcours, sa modalité, son effectif et ses groupes en viennent.",
+      "actions": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "formation_promotion",
+      "libelle": "formation et année de la promotion",
+      "type": "référence à une formation et à une année",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoires ; ne changent pas",
+      "regle": "Une promotion est propre à une année ; c'est elle qui rend la formation présente cette année-là (1.1.2).",
+      "actions": [
+        "1.2.1",
+        "1.1.1"
+      ]
     },
     {
       "code": "perimetre_affectation",
@@ -5399,7 +5638,7 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
+      "contraintes": "obligatoire ; BUT, licence professionnelle, DU ou autre",
       "regle": null,
       "actions": [
         "1.1.2",
@@ -5438,8 +5677,8 @@
       "type": "référence à une composante et, s'il existe, à un département",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "composante obligatoire",
-      "regle": "Changer de rattachement ne réécrit pas les années passées : services et paiements déjà faits restent à l'ancien département (1.1.6).",
+      "contraintes": "composante obligatoire ; une valeur par année",
+      "regle": "Changer de rattachement ne réécrit pas les années passées : services et paiements déjà faits restent à l'ancien département (1.1.6). Il faut donc le garder pour chaque année.",
       "actions": [
         "1.1.2",
         "1.1.3",
@@ -5456,6 +5695,33 @@
       "regle": "Commun à toutes les années ; utilisé, il se désactive au lieu d'être supprimé.",
       "actions": [
         "1.5.1"
+      ]
+    },
+    {
+      "code": "formation_pole",
+      "libelle": "formation du pôle",
+      "type": "référence à une formation",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; une seule",
+      "regle": null,
+      "actions": [
+        "1.5.1"
+      ]
+    },
+    {
+      "code": "referentiel_desactive",
+      "libelle": "pôle, statut, type d'enseignement ou type de salle désactivé",
+      "type": "booléen",
+      "taille": null,
+      "nature": "parametre",
+      "contraintes": "non par défaut",
+      "regle": "Utilisé : il se désactive, n'est plus proposé, et les années où il a servi le gardent. Jamais utilisé : il se supprime (23/12/2026 pour les statuts).",
+      "actions": [
+        "1.5.1",
+        "1.5.2",
+        "1.5.4",
+        "1.5.5"
       ]
     },
     {
@@ -5488,7 +5754,7 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire ; l'un des semestres de la maquette suivie",
+      "contraintes": "obligatoire ; l'un des semestres de l'étape",
       "regle": "Semestre, parcours et modalité identifient la promotion dans sa formation pour une année : un doublon est refusé (UC-15).",
       "actions": [
         "1.2.1",
@@ -5498,11 +5764,11 @@
     {
       "code": "parcours_promotion",
       "libelle": "parcours de la promotion",
-      "type": "liste de valeurs",
+      "type": "référence à un parcours de la maquette",
       "taille": null,
       "nature": "elementaire",
       "contraintes": "facultatif : promotion sans parcours",
-      "regle": null,
+      "regle": "Repris de l'étape.",
       "actions": [
         "1.2.1",
         "1.2.2"
@@ -5514,8 +5780,8 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
-      "regle": null,
+      "contraintes": "obligatoire ; initial, alternance, ou les deux ensemble",
+      "regle": "Reprise de l'étape.",
       "actions": [
         "1.2.1",
         "1.2.2"
@@ -5532,6 +5798,33 @@
       "actions": [
         "1.2.1",
         "1.2.2"
+      ]
+    },
+    {
+      "code": "effectif_promotion",
+      "libelle": "effectif de la promotion",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; positif",
+      "regle": "Proposé d'après la prévision de l'étape ; modifiable.",
+      "actions": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "code": "etat_promotion",
+      "libelle": "état de la promotion et date du dernier changement",
+      "type": "liste de valeurs, et date",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; ouverte (à la création), fermée ou verrouillée",
+      "regle": "Fermée : lecture seule pour les enseignants (1.2.8) ; verrouillée : pour tous (1.2.9, itération 7).",
+      "actions": [
+        "1.2.1",
+        "1.2.8",
+        "1.2.9"
       ]
     },
     {
@@ -5564,7 +5857,7 @@
       "type": "décimal (heures étudiant)",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif à chaque niveau ; 33 h par défaut pour la composante",
+      "contraintes": "facultatif à chaque niveau ; positif ; 33 h par défaut pour la composante",
       "regle": "Une valeur par année, en cascade composante › département › formation › promotion : un niveau sans valeur hérite du niveau au-dessus (R2).",
       "actions": [
         "1.2.5"
@@ -5596,6 +5889,31 @@
       ]
     },
     {
+      "code": "nombre_semaines_annee",
+      "libelle": "nombre de semaines de l'année",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ; 52 ou 53 à l'ouverture, puis semaines ajoutées comprises",
+      "regle": "Aucune semaine ne reste hors de toute année ; deux années peuvent en avoir en commun (T2).",
+      "actions": [
+        "1.3.1",
+        "11.1.1"
+      ]
+    },
+    {
+      "code": "semaines_ajoutees_annee",
+      "libelle": "semaines ajoutées à la fin de l'année",
+      "type": "entier",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "positif ou nul ; 0 par défaut ; de 1 à 4 à la fois",
+      "regle": "Seules les semaines ajoutées peuvent se retirer (1.3.1).",
+      "actions": [
+        "1.3.1"
+      ]
+    },
+    {
       "code": "date_ferie",
       "libelle": "jour férié",
       "type": "date",
@@ -5608,13 +5926,37 @@
       ]
     },
     {
+      "code": "nom_ferie",
+      "libelle": "nom du jour férié",
+      "type": "texte",
+      "taille": 60,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "1.3.2"
+      ]
+    },
+    {
+      "code": "correction_ferie",
+      "libelle": "correction d'un jour férié",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "calculé, retiré ou ajouté ; calculé par défaut",
+      "regle": "Les jours calculés se recalculent quand le premier lundi change ; les retraits et les ajouts restent (23/12/2026). Pour toute la composante.",
+      "actions": [
+        "1.3.2"
+      ]
+    },
+    {
       "code": "commentaire_semaine",
       "libelle": "commentaire d'une semaine",
       "type": "texte",
       "taille": 255,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": "Un commentaire pour toute la composante, un par promotion.",
+      "contraintes": "facultatif ; un par semaine pour la composante, un par semaine et par promotion",
+      "regle": null,
       "actions": [
         "1.3.5"
       ]
@@ -5709,7 +6051,7 @@
     {
       "code": "plafond_service_statut",
       "libelle": "plafond de service du statut sans dérogation, pour une année",
-      "type": "décimal",
+      "type": "décimal (heures équivalent TD)",
       "taille": null,
       "nature": "elementaire",
       "contraintes": "facultatif",
@@ -5821,11 +6163,13 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "au plus un par maquette ; aucun pour un module hors maquette",
-      "regle": "Le code, le libellé et les heures en sont repris à la création.",
+      "regle": "Le code, le libellé et les heures en sont repris à la création. Un élément qui a un module ne se retire pas (2.1.5).",
       "actions": [
         "3.2.1",
         "3.2.2",
-        "3.2.3"
+        "3.2.3",
+        "2.1.5",
+        "2.1.10"
       ]
     },
     {
@@ -5847,46 +6191,59 @@
       "taille": null,
       "nature": "elementaire",
       "contraintes": "un par personne et par année",
-      "regle": "Le département de rattachement est prévenu de tout changement de statut ou de décharge fait par une autre formation (1.4.4).",
+      "regle": "Le département de rattachement est prévenu de tout changement fait par une autre formation ; si le rattachement lui-même change, l'ancien et le nouveau sont prévenus (1.4.4).",
       "actions": [
         "1.4.5",
         "1.4.4"
       ]
     },
     {
-      "code": "etape_maquette",
-      "libelle": "étape de la maquette (VET) : année, parcours, modalité, libellé, code Apogée",
-      "type": "enregistrement",
+      "code": "avis_departement",
+      "libelle": "avis au département d'un changement fait ailleurs",
+      "type": "personne concernée, valeurs avant et après, auteur, date, avis lu ou non",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "au moins une par maquette ; code unique",
-      "regle": "Un onglet du fichier de l'université. Les promotions se rattachent à un semestre d'une étape.",
+      "contraintes": "un par changement et par département prévenu",
+      "regle": "Affiché dans le tableau de bord du département, sans courriel (24/12/2026).",
       "actions": [
-        "2.1.8",
-        "2.1.9",
-        "2.1.11"
+        "1.4.4"
       ]
     },
     {
       "code": "effectif_etape",
-      "libelle": "effectif d'une étape (inscrits, prévision)",
-      "type": "entier",
+      "libelle": "effectifs d'une étape : inscrits de l'année précédente et prévision",
+      "type": "deux entiers",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "facultatif",
-      "regle": null,
+      "contraintes": "facultatifs ; positifs",
+      "regle": "Une valeur par année. La prévision est proposée comme effectif de la promotion (1.2.1).",
       "actions": [
         "2.1.8",
-        "2.1.11"
+        "2.1.11",
+        "1.2.1"
       ]
     },
     {
-      "code": "ue_maquette",
-      "libelle": "UE d'un semestre d'une étape : libellé, code Apogée",
-      "type": "enregistrement",
+      "code": "groupes_etape",
+      "libelle": "nombre de groupes de l'étape, pour CM, TD et TP",
+      "type": "trois entiers",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "code unique dans la maquette",
+      "contraintes": "obligatoires ; au moins 1",
+      "regle": "Proposés à chaque module de l'étape (groupes_type_etape), et à la promotion pour ses découpages (1.2.3).",
+      "actions": [
+        "2.1.8",
+        "2.2.1",
+        "1.2.3"
+      ]
+    },
+    {
+      "code": "libelle_ue",
+      "libelle": "libellé de l'UE",
+      "type": "texte",
+      "taille": 120,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
       "regle": "En BUT, une UE par compétence et par semestre.",
       "actions": [
         "2.1.8",
@@ -5895,15 +6252,67 @@
       ]
     },
     {
+      "code": "code_ue",
+      "libelle": "code Apogée de l'UE",
+      "type": "texte",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "obligatoire pour le fichier définitif ; unique dans l'étape",
+      "regle": "Le même code peut servir dans plusieurs étapes, par exemple en initial et en alternance (fichier 2026-2027).",
+      "actions": [
+        "2.1.2",
+        "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "semestre_ue",
+      "libelle": "étape et semestre de l'UE",
+      "type": "référence à une étape et à l'un de ses semestres",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": null,
+      "actions": [
+        "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "competence_ue",
+      "libelle": "compétence de l'UE",
+      "type": "référence à une compétence de la maquette",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif",
+      "regle": "Les compétences d'un élément se lisent par ses UE.",
+      "actions": [
+        "2.1.8",
+        "2.1.3"
+      ]
+    },
+    {
       "code": "ects_ue",
       "libelle": "ECTS d'une UE",
       "type": "décimal",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire",
+      "contraintes": "obligatoire ; positif",
       "regle": "Total attendu : 30 par semestre.",
       "actions": [
         "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "total_ects_semestre",
+      "libelle": "total des ECTS d'un semestre d'une étape",
+      "type": "décimal",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Somme des ECTS des UE ; attendu : 30, sinon « à corriger » (2.1.11).",
+      "actions": [
         "2.1.11"
       ]
     },
@@ -5913,7 +6322,7 @@
       "type": "décimal",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "positif ; vide = le module ne compte pas dans cette UE",
+      "contraintes": "positif ; vide = l'élément ne compte pas dans cette UE ; un par élément et par UE",
       "regle": "Total attendu : 100 par UE. Remplace la décision « pas de coefficients » de 2.1.3 : le fichier de l'université les demande.",
       "actions": [
         "2.1.3",
@@ -5922,23 +6331,48 @@
       ]
     },
     {
+      "code": "total_coefficients_ue",
+      "libelle": "total des coefficients d'une UE",
+      "type": "décimal",
+      "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Somme des coefficients de ses éléments ; attendu : 100, sinon « à corriger » (2.1.11).",
+      "actions": [
+        "2.1.11"
+      ]
+    },
+    {
       "code": "groupes_type_etape",
-      "libelle": "nombre de groupes d'un type d'enseignement, pour un module et une étape",
+      "libelle": "nombre de groupes propre à un élément, pour une étape et un type",
       "type": "entier",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "proposé d'après l'étape ; obligatoire s'il y a des heures",
-      "regle": "Sert au volume en heures équivalent TD : heures × groupes (CM × 1,5).",
+      "contraintes": "facultatif ; positif ; vide = groupes de l'étape",
+      "regle": "Heures × groupes donne les heures équivalent TD (CM × 1,5). Un type porté par une autre étape compte 0 groupe.",
       "actions": [
         "2.2.1",
         "2.1.11"
       ]
     },
     {
-      "code": "section_cnu",
-      "libelle": "section CNU d'un module (principale, secondaire)",
-      "type": "liste de valeurs",
+      "code": "hetd_etape",
+      "libelle": "heures équivalent TD d'une étape",
+      "type": "décimal",
       "taille": null,
+      "nature": "calculee",
+      "contraintes": null,
+      "regle": "Somme, par élément et par type, des heures × groupes × coefficient du type, sans les types portés ailleurs.",
+      "actions": [
+        "2.1.11",
+        "2.2.3"
+      ]
+    },
+    {
+      "code": "section_cnu",
+      "libelle": "sections CNU d'un élément (principale, secondaire)",
+      "type": "deux codes de section",
+      "taille": 2,
       "nature": "elementaire",
       "contraintes": "principale obligatoire pour un module porté",
       "regle": null,
@@ -5953,7 +6387,7 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "contrôle continu intégral par défaut",
+      "contraintes": "contrôle continu intégral par défaut ; sinon rapport et soutenance, ou examen terminal",
       "regle": null,
       "actions": [
         "2.1.3",
@@ -5966,7 +6400,7 @@
       "type": "liste de valeurs",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "présentiel (par défaut), distanciel ou hybride",
+      "contraintes": "présentiel par défaut ; distanciel ou hybride",
       "regle": null,
       "actions": [
         "2.1.3",
@@ -5977,12 +6411,40 @@
       "code": "commentaire_module_maquette",
       "libelle": "commentaire d'un module pour le fichier de l'université",
       "type": "texte",
-      "taille": null,
+      "taille": 255,
       "nature": "elementaire",
       "contraintes": "facultatif",
       "regle": null,
       "actions": [
         "2.1.3",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "element_teds",
+      "libelle": "cours qui compte pour l'obligation légale d'enseignement TEDS",
+      "type": "booléen",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "non par défaut",
+      "regle": "Repris dans la colonne « Ens. TEDS ? » du fichier de l'université. Montre quels cours remplissent l'obligation (24/12/2026).",
+      "actions": [
+        "2.1.3",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "element_optionnel",
+      "libelle": "caractère d'un élément ou d'une UE : obligatoire ou optionnel",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire ou optionnel ; obligatoire par défaut",
+      "regle": "Repris dans la colonne « Obligatoire ou optionnel » du fichier de l'université (24/12/2026).",
+      "actions": [
+        "2.1.3",
+        "2.1.4",
+        "2.1.8",
         "2.1.11"
       ]
     },
@@ -5993,7 +6455,7 @@
       "taille": null,
       "nature": "calculee",
       "contraintes": null,
-      "regle": "Oui si le module compte dans plusieurs UE ou s'il est partagé avec une autre étape ; déduit, jamais saisi.",
+      "regle": "Oui si l'élément compte dans plusieurs UE ou s'il est partagé avec une autre étape ; déduit, jamais saisi.",
       "actions": [
         "2.1.11"
       ]
@@ -6013,12 +6475,95 @@
       ]
     },
     {
-      "code": "mode_calcul_suivi",
-      "libelle": "mode de calcul des heures de suivi pédagogique d'un élément",
-      "type": "liste de valeurs : forfait, par groupe, par étudiant",
+      "code": "libelle_etape",
+      "libelle": "libellé de l'étape (VET)",
+      "type": "texte",
+      "taille": 80,
+      "nature": "elementaire",
+      "contraintes": "obligatoire",
+      "regle": "Une étape est un onglet du fichier de l'université : par exemple « BUT 3 parcours A alternance ».",
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "code_etape",
+      "libelle": "code Apogée de l'étape",
+      "type": "texte",
+      "taille": 20,
+      "nature": "elementaire",
+      "contraintes": "obligatoire pour le fichier définitif ; unique dans la maquette avec la modalité",
+      "regle": "L'initial et l'alternance peuvent avoir le même code : c'est le cas en BUT 3 dans le fichier 2026-2027.",
+      "actions": [
+        "2.1.2",
+        "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "semestres_etape",
+      "libelle": "semestres de l'étape",
+      "type": "liste de semestres",
       "taille": null,
       "nature": "elementaire",
-      "contraintes": "obligatoire si l'élément a des heures de suivi",
+      "contraintes": "au moins un ; deux en général",
+      "regle": "L'outil n'a pas de notion d'année d'études (23/12/2026) : seuls les semestres comptent.",
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "1.2.1"
+      ]
+    },
+    {
+      "code": "parcours_etape",
+      "libelle": "parcours de l'étape",
+      "type": "référence à un parcours de la maquette (parcours_maquette)",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "facultatif ; vide = étape commune à tous les parcours",
+      "regle": null,
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "1.2.1"
+      ]
+    },
+    {
+      "code": "modalite_etape",
+      "libelle": "modalité de l'étape",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "initial, alternance, ou les deux ensemble",
+      "regle": "Selon les années, initiaux et alternants sont dans la même étape ou dans deux étapes (22/12/2026).",
+      "actions": [
+        "2.1.8",
+        "2.1.9",
+        "1.2.1"
+      ]
+    },
+    {
+      "code": "voies_acces_etape",
+      "libelle": "voies d'accès de l'étape",
+      "type": "quatre booléens : étudiants, apprentis, contrats de professionnalisation, autres formations continues",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "au moins une",
+      "regle": "Proposées d'après la modalité, à corriger si besoin ; reprises en tête de l'onglet dans le fichier de l'université (24/12/2026).",
+      "actions": [
+        "2.1.8",
+        "2.1.11"
+      ]
+    },
+    {
+      "code": "mode_calcul_suivi",
+      "libelle": "mode de calcul des heures de suivi pédagogique d'un élément",
+      "type": "liste de valeurs",
+      "taille": null,
+      "nature": "elementaire",
+      "contraintes": "obligatoire pour un élément qui a des heures de suivi ; forfait, par groupe ou par étudiant",
       "regle": "Se choisit sur chaque élément (décidé le 22/12/2026).",
       "actions": [
         "2.2.1"
@@ -6197,7 +6742,7 @@
     },
     {
       "terme": "Surplus",
-      "definition": "écart entre les heures de la maquette et ce qui est réellement utilisable compte tenu des séances en heures entières et du nombre de groupes ; utilisable pour des heures non prévues (soutien, soutenances)."
+      "definition": "écart entre les heures de la maquette et ce qui est réellement utilisable compte tenu des séances en heures entières et du nombre de groupes ; utilisable pour des heures non prévues (soutien, soutenances) ; colonne de la v1, abandonnée en v2 (24/12/2026)."
     },
     {
       "terme": "Pôle",
@@ -7205,9 +7750,9 @@
     {
       "texte": "Le surplus (2.2.2) se calcule avec le nombre de groupes : l'étape de la maquette en porte un, la promotion aussi. Garde-t-on le surplus, et avec quels groupes ?",
       "destinataire": "a-trancher",
-      "statut": "ouverte",
-      "dateDecision": null,
-      "reponse": null,
+      "statut": "tranchee",
+      "dateDecision": "2026-12-24",
+      "reponse": "Non : le surplus est abandonné. Son rôle en v1 est demandé à l'ancien développeur.",
       "actions": [
         "2.2.2"
       ]
@@ -7234,6 +7779,16 @@
         "2.2.1",
         "2.1.11",
         "3.4.6"
+      ]
+    },
+    {
+      "texte": "En v1, à quoi servait la colonne « surplus » de la maquette, ajoutée aux totaux, et qui la remplissait ? On pense l'abandonner en v2, car l'écran d'un module montre déjà l'écart avec la maquette : y voyez-vous un inconvénient, par exemple pour payer du soutien ou des soutenances ?",
+      "destinataire": "ancien-developpeur",
+      "statut": "ouverte",
+      "dateDecision": null,
+      "reponse": null,
+      "actions": [
+        "2.2.2"
       ]
     }
   ],

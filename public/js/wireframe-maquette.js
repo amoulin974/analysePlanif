@@ -11,15 +11,19 @@
 
     // ---------- données fictives ----------
     const COMP = ['Réaliser un développement d\'application', 'Optimiser des applications', 'Administrer des systèmes informatiques communicants complexes', 'Gérer des données de l\'information', 'Conduire un projet', 'Collaborer au sein d\'une équipe informatique'];
+    const OBL = 'obligatoire', CARACTERE = [OBL, 'optionnel'];
     let nid = 1;
     // module : num, nom, section CNU, coefficients dans l'ordre des UE, heures CM TD TP
-    const M = (num, nom, cnu, coef, h, plus) => ({id: nid++, num, nom, code: 'MX' + num.replace(/\W/g, ''), cnu, eval: 'CC intégral', coef: [...coef], h: [...h], type: 'présentiel', com: '', perso: 0, g: null, ...plus});
+    const M = (num, nom, cnu, coef, h, plus) => ({id: nid++, num, nom, code: 'MX' + num.replace(/\W/g, ''), cnu, eval: 'CC intégral', coef: [...coef], h: [...h], type: 'présentiel', com: '', opt: OBL, teds: 'non', perso: 0, g: null, ...plus});
+    // voies d'accès proposées d'après la modalité, à corriger si besoin
+    const VOIES = [['etudiant', 'étudiants'], ['apprenti', 'apprentis'], ['pro', 'contrats pro'], ['fc', 'autre formation continue']];
+    const voies = (mod) => mod === 'initial' ? ['etudiant', 'fc'] : mod === 'alternance' ? ['apprenti', 'pro'] : VOIES.map(([k]) => k);
     const suivi = (nom, mode, h) => ({id: nid++, nom, mode, h});
     // heures de projet : une ligne par semestre et par étape, pas forcément devant les étudiants
     const ENCADR = 'Encadrement pédagogique (projet)';
     function etape(id, nom, parcours, modalite, sems, effectif, comps, g) {
-        return {id, nom, parcours, modalite, code: 'MXVET' + id.toUpperCase(), effectif, g: [...g],
-            sem: sems.map((s) => ({s, ue: comps.map((c) => ({nom: `${s}.${c} ${COMP[c - 1]}`, code: `MXUE${s}${c}`, ects: 30 / comps.length})), mod: [], hors: [suivi(ENCADR, 'forfait', 0)]}))};
+        return {id, nom, parcours, modalite, code: 'MXVET' + id.toUpperCase(), effectif, voies: voies(modalite), g: [...g],
+            sem: sems.map((s) => ({s, ue: comps.map((c) => ({nom: `${s}.${c} ${COMP[c - 1]}`, code: `MXUE${s}${c}`, ects: 30 / comps.length, opt: OBL})), mod: [], hors: [suivi(ENCADR, 'forfait', 0)]}))};
     }
     // PART : partages entre étapes { s, num, avec: [étapes], types: [0 CM, 1 TD, 2 TP], porte }
     let E = [], PART = [], SEP = [], lecture = false;
@@ -50,7 +54,7 @@
         d2.sem[0].mod[5].type = 'hybride'; d2.sem[0].mod[5].com = '9 h de TD en autonomie, encadrées par l\'enseignant de CM';
         a2.sem[0].mod[4].coef[3] = 25; // total à 95 : à corriger
         [d2, a2].forEach((e) => { e.sem[0].hors = [suivi(ENCADR, 'forfait', 50)]; e.sem[1].hors = [suivi(ENCADR, 'forfait', 25), suivi('Suivi de stage', 'etudiant', 3), suivi('Suivi d\'alternants', 'etudiant', 8)]; });
-        ['R3.01', 'R3.02', 'R3.04', 'R3.05', 'R3.07', 'R3.08', 'R3.10'].forEach((n) => { PART.push({s: 3, num: n, avec: ['d2', 'a2'], types: [0], porte: 'd2'}); });
+        ['R3.01', 'R3.02', 'R3.04', 'R3.05', 'R3.07', 'R3.08', 'R3.10'].forEach((n) => { PART.push({s: 3, num: n, avec: ['d2', 'a2'], types: [0], porte: 'd2', code: `MXC${n.replace(/\W/g, '')}`}); });
         a3.sem[0].mod = [
             M('R5.A.05', 'Programmation avancée', '27', [30, 20, 0], [4, 0, 24]), M('R5.A.12', 'Modélisations mathématiques', '26', [0, 40, 0], [2, 27, 0]),
             M('R5.A.08 = R5.D.07', 'Qualité de développement', '27', [30, 0, 0], [5, 8, 10]), M('R5.A.14 = R5.D.12', 'Anglais', '11', [0, 0, 30], [2, 20, 9]),
@@ -61,6 +65,7 @@
             M('R5.03', 'Politique de communication', '71', [0, 0, 30], [2, 6, 9]), M('S5.D.01', 'Adaptation d\'un système d\'information', '27', [40, 40, 40], [9, 32, 14])];
         [a3, d3].forEach((e) => { e.sem[0].hors = [suivi(ENCADR, 'forfait', 60)]; });
         ['R5.A.08 = R5.D.07', 'R5.A.14 = R5.D.12', 'R5.03'].forEach((n) => { PART.push({s: 5, num: n, avec: ['a3', 'd3'], types: /D\.07/.test(n) ? [0, 1] : [0], porte: 'a3'}); });
+        b1.sem[0].mod.at(-1).teds = 'oui'; [a3, d3].forEach((e) => { e.sem[0].mod.find((m) => m.num === 'R5.03').teds = 'oui'; });
         E = [b1, d2, a2, a3, d3, a3a, d3a];
         E.forEach((e) => e.sem.forEach((s) => s.mod.forEach((m) => { if (m.num[0] === 'S') m.perso = 10; })));
     }
@@ -152,7 +157,7 @@
         return src.length ? `<button type="button" class="pm-btn pm-petit" data-copie="${e.id}|${src[0].id}" aria-label="${esc(`Copier ${nomE(src[0])} dans ${nomE(e)}`)}">Copier «${N}${esc(court(src[0]).replace('parcours ', ''))}${N}»</button>` : '';
     }
     const opt = (l, v) => l.map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
-    const formEtape = (e) => `<form class="mq-form" id="f-etape" data-id="${e?.id || ''}" aria-label="${e ? esc(`Modifier ${nomE(e)}`) : 'Ajouter une étape'}">${e ? `<strong>${e.nom}</strong>` : `<label>Année <select name="nom">${opt([['BUT 1', 'BUT 1'], ['BUT 2', 'BUT 2'], ['BUT 3', 'BUT 3']])}</select></label>`}<label>Parcours <input name="parcours" size="4" placeholder="aucun" value="${esc(e?.parcours)}"></label><label>Modalité <select name="modalite">${opt([['', 'commune'], ['initial', 'initial'], ['alternance', 'alternance']], e?.modalite)}</select></label><label>Code Apogée <input name="code" size="12" value="${esc(e?.code)}"></label>${e ? '' : '<label>Effectif <input name="effectif" size="4" inputmode="numeric"></label>'}<button type="submit" class="pm-btn pm-principal">${e ? 'Valider' : 'Ajouter'}</button><button type="button" class="pm-btn" data-a="annuler">Annuler</button>${e ? `<span class="mq-fin">${suppr(`etape|${e.id}`, `Retirer ${nomE(e)}`, 'Retirer l\'étape')}</span>` : ''}<span class="mq-err" role="alert"></span></form>`;
+    const formEtape = (e) => `<form class="mq-form" id="f-etape" data-id="${e?.id || ''}" aria-label="${e ? esc(`Modifier ${nomE(e)}`) : 'Ajouter une étape'}">${e ? `<strong>${e.nom}</strong>` : `<label>Année <select name="nom">${opt([['BUT 1', 'BUT 1'], ['BUT 2', 'BUT 2'], ['BUT 3', 'BUT 3']])}</select></label>`}<label>Parcours <input name="parcours" size="4" placeholder="aucun" value="${esc(e?.parcours)}"></label><label>Modalité <select name="modalite">${opt([['', 'commune'], ['initial', 'initial'], ['alternance', 'alternance']], e?.modalite)}</select></label><label>Code Apogée <input name="code" size="12" value="${esc(e?.code)}"></label><fieldset class="mq-ligne"><legend>Voies d'accès</legend>${VOIES.map(([k, t]) => `<label><input type="checkbox" name="voie" value="${k}"${(e ? e.voies : voies('')).includes(k) ? ' checked' : ''}> ${t}</label>`).join('')}</fieldset>${e ? '' : '<label>Effectif <input name="effectif" size="4" inputmode="numeric"></label>'}<button type="submit" class="pm-btn pm-principal">${e ? 'Valider' : 'Ajouter'}</button><button type="button" class="pm-btn" data-a="annuler">Annuler</button>${e ? `<span class="mq-fin">${suppr(`etape|${e.id}`, `Retirer ${nomE(e)}`, 'Retirer l\'étape')}</span>` : ''}<span class="mq-err" role="alert"></span></form>`;
 
     function vueEtape() {
         const e = etapeC(), s = semC(), i = PAS.findIndex(([k]) => k === pas), ie = E.indexOf(e);
@@ -176,17 +181,18 @@
     const suppr = (k, aria, lib) => lecture ? '' : retrait?.k === k ? `<span class="mq-confirme" role="group" aria-label="${esc(aria)}">${esp(retrait.t)} ${retrait.non ? '' : `<button type="button" class="pm-btn pm-petit pm-danger" data-oui="${k}">Retirer</button>`}<button type="button" class="pm-btn pm-petit" data-a="garder">${retrait.non ? 'Fermer' : 'Annuler'}</button></span>`
         : `<button type="button" class="pm-btn pm-petit${lib ? '' : ' pm-leger'}" data-x="${k}" aria-label="${esc(aria)}" title="${esc(aria)}">${lib || '×'}</button>`;
 
-    const pasUE = (e, s) => `<div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">UE</th><th scope="col">Code Apogée</th><th scope="col" class="mq-d">ECTS</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
-        ${s.ue.map((u, k) => `<tr><td>${champ(`un|${k}`, u.nom, 'mq-l', `Libellé de l'UE ${k + 1}`)}</td><td>${champ(`uc|${k}`, u.code, 'mq-c', `Code, ${u.nom}`)}</td><td class="mq-d">${num(`ects|${k}`, u.ects, `ECTS, ${u.nom}`)}</td><td>${suppr(`ue|${k}`, `Retirer ${u.nom}`)}</td></tr>`).join('')}
-        </tbody><tfoot><tr><th scope="row" colspan="2">Total</th><td class="mq-d">${total(s.ue.reduce((t, u) => t + u.ects, 0), 30)}</td><td></td></tr></tfoot></table></div>${lecture ? '' : '<button type="button" class="pm-btn" data-a="ue+">+ Ajouter une UE</button>'}`;
+    const caractere = (k, v, nom) => `<select data-k="${k}" aria-label="${esc(`Obligatoire ou optionnel, ${nom}`)}"${ro()}>${CARACTERE.map((x) => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
+    const pasUE = (e, s) => `<div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">UE</th><th scope="col">Code Apogée</th><th scope="col">Caractère</th><th scope="col" class="mq-d">ECTS</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
+        ${s.ue.map((u, k) => `<tr><td>${champ(`un|${k}`, u.nom, 'mq-l', `Libellé de l'UE ${k + 1}`)}</td><td>${champ(`uc|${k}`, u.code, 'mq-c', `Code, ${u.nom}`)}</td><td>${caractere(`uo|${k}`, u.opt, u.nom)}</td><td class="mq-d">${num(`ects|${k}`, u.ects, `ECTS, ${u.nom}`)}</td><td>${suppr(`ue|${k}`, `Retirer ${u.nom}`)}</td></tr>`).join('')}
+        </tbody><tfoot><tr><th scope="row" colspan="3">Total</th><td class="mq-d">${total(s.ue.reduce((t, u) => t + u.ects, 0), 30)}</td><td></td></tr></tfoot></table></div>${lecture ? '' : '<button type="button" class="pm-btn" data-a="ue+">+ Ajouter une UE</button>'}`;
     const total = (t, but) => Math.abs(t - but) < 0.01 ? `<span class="mq-ok">✓ ${nbr(t)}</span>` : `<span class="mq-ko">⛔ ${nbr(t)} / ${but}</span>`;
 
     const CNU = {'06': 'Sciences de gestion', '11': 'Études anglophones', '26': 'Mathématiques appliquées', '27': 'Informatique', '71': 'Information et communication'};
-    const pasModules = (e, s) => `<div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Numéro</th><th scope="col">Libellé</th><th scope="col">Code Apogée</th><th scope="col">Section CNU</th><th scope="col">Évaluation</th><th scope="col">Enseignement</th><th scope="col">Commentaire</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
-        ${s.mod.map((m) => `<tr><td>${champ(`mn|${m.id}`, m.num, 'mq-num', `Numéro, ${m.nom}`)}</td><td>${champ(`ml|${m.id}`, m.nom, 'mq-l', `Libellé, ${m.num}`)}</td><td>${champ(`mc|${m.id}`, m.code, 'mq-c', `Code Apogée, ${m.num}`)}</td>
+    const pasModules = (e, s) => `<div class="mq-defile"><table class="mq-table mq-modules"><thead><tr><th scope="col">Numéro</th><th scope="col">Libellé</th><th scope="col">Code Apogée</th><th scope="col">Caractère</th><th scope="col"><abbr title="Le cours compte pour l'obligation légale d'enseignement TEDS">TEDS</abbr></th><th scope="col">Section CNU</th><th scope="col">Évaluation</th><th scope="col">Enseignement</th><th scope="col">Commentaire</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
+        ${s.mod.map((m) => `<tr><td>${champ(`mn|${m.id}`, m.num, 'mq-num', `Numéro, ${m.nom}`)}</td><td>${champ(`ml|${m.id}`, m.nom, 'mq-l', `Libellé, ${m.num}`)}</td><td>${champ(`mc|${m.id}`, m.code, 'mq-c', `Code Apogée, ${m.num}`)}</td><td>${caractere(`mo|${m.id}`, m.opt, m.num)}</td><td class="mq-teds"><label><input type="checkbox" data-k="te|${m.id}"${m.teds === 'oui' ? ' checked' : ''}${ro()}><span class="pm-sr">Compte pour l'obligation TEDS, ${esc(m.num)}</span></label></td>
         <td><select data-k="cnu|${m.id}" aria-label="Section CNU, ${esc(m.num)}"${ro()}><option value="">à choisir</option>${Object.entries(CNU).map(([k, v]) => `<option value="${k}"${k === m.cnu ? ' selected' : ''}>${k} ${v}</option>`).join('')}</select></td>
         <td><select data-k="ev|${m.id}" aria-label="Évaluation, ${esc(m.num)}"${ro()}>${['CC intégral', 'Rapport et soutenance', 'Examen terminal'].map((v) => `<option${v === m.eval ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
-        <td><select data-k="ty|${m.id}" aria-label="Type d'enseignement, ${esc(m.num)}"${ro()}>${['présentiel', 'distanciel', 'hybride'].map((v) => `<option${v === m.type ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td>${champ(`co|${m.id}`, m.com, 'mq-com', `Commentaire, ${m.num}`, ` title="${esc(m.com)}"`)}</td><td>${suppr(`mod|${m.id}`, `Retirer ${m.num}`)}</td></tr>`).join('') || '<tr><td colspan="8" class="pm-discret">Aucun module pour ce semestre.</td></tr>'}
+        <td><select data-k="ty|${m.id}" aria-label="Type d'enseignement, ${esc(m.num)}"${ro()}>${['présentiel', 'distanciel', 'hybride'].map((v) => `<option${v === m.type ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td>${champ(`co|${m.id}`, m.com, 'mq-com', `Commentaire, ${m.num}`, ` title="${esc(m.com)}"`)}</td><td>${suppr(`mod|${m.id}`, `Retirer ${m.num}`)}</td></tr>`).join('') || '<tr><td colspan="10" class="pm-discret">Aucun module pour ce semestre.</td></tr>'}
         </tbody></table></div>${lecture ? '' : '<button type="button" class="pm-btn" data-a="mod+">+ Ajouter un module</button>'}
         <h3>Hors UE${N}: encadrement pédagogique (heures de projet) et suivis</h3><div class="mq-defile"><table class="mq-table"><thead><tr><th scope="col">Libellé</th><th scope="col">Calcul</th><th scope="col" class="mq-d">Heures</th><th scope="col" class="mq-d">HeTD</th><th scope="col"><span class="pm-sr">Retirer</span></th></tr></thead><tbody>
         ${s.hors.map((x) => `<tr><td>${champ(`hl|${x.id}`, x.nom, 'mq-l', 'Libellé')}</td><td><select data-k="hm|${x.id}" aria-label="Calcul, ${esc(x.nom)}"${ro()}>${[['forfait', 'forfait'], ['groupe', 'par groupe'], ['etudiant', 'par étudiant']].map(([k, v]) => `<option value="${k}"${k === x.mode ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td class="mq-d">${num(`hh|${x.id}`, x.h, `Heures, ${x.nom}`)}</td><td class="mq-d">${nbr(hetdHors(e, x))}${x.mode === 'etudiant' ? ` <span class="pm-discret">× ${e.effectif} étudiants</span>` : ''}</td><td>${suppr(`hors|${x.id}`, `Retirer ${x.nom}`)}</td></tr>`).join('') || '<tr><td colspan="5" class="pm-discret">Aucun.</td></tr>'}
@@ -222,14 +228,14 @@
         const p = part(e, s, m), v = voisines(e, s, m), avec = p ? p.avec : [e.id, v[0].id];
         return `<form class="mq-form" id="f-mod" data-m="${m.id}" aria-label="${esc(`Partage de ${m.num}`)}">${casesTypes(p ? p.types : [0])}
             <fieldset class="mq-ligne"><legend>Suivi aussi par</legend>${v.map((x) => `<label><input type="checkbox" name="avec" value="${x.id}"${avec.includes(x.id) ? ' checked' : ''}> ${esc(nomE(x))}</label>`).join('')}</fieldset>
-            ${choixPorte([e, ...v], p ? p.porte : e.id)}<button type="submit" class="pm-btn pm-principal">Valider</button>${p ? '<button type="button" class="pm-btn" data-a="separer">Ne plus partager</button>' : parNumero(m.num) && !sep(e, s, m) && soeurs(e).some((x) => jumeau(x, s, m)) ? '<button type="button" class="pm-btn" data-a="seul">Garder séparé</button>' : ''}<button type="button" class="pm-btn" data-a="annuler">Annuler</button><span class="mq-err" role="alert"></span></form>`;
+            ${choixPorte([e, ...v], p ? p.porte : e.id)}<label>Code Apogée commun <input name="commun" size="12" placeholder="facultatif" value="${esc(p?.code)}"></label><button type="submit" class="pm-btn pm-principal">Valider</button>${p ? '<button type="button" class="pm-btn" data-a="separer">Ne plus partager</button>' : parNumero(m.num) && !sep(e, s, m) && soeurs(e).some((x) => jumeau(x, s, m)) ? '<button type="button" class="pm-btn" data-a="seul">Garder séparé</button>' : ''}<button type="button" class="pm-btn" data-a="annuler">Annuler</button><span class="mq-err" role="alert"></span></form>`;
     }
     // enregistre un partage ; si le porteur change, les heures communes suivent chez le nouveau porteur
-    function partager(e, s, m, avec, types, porte) {
+    function partager(e, s, m, avec, types, porte, code = part(e, s, m)?.code || '') {
         const p = part(e, s, m), h = TYPES.map((_, i) => heure(e, s, m, i));
         PART = PART.filter((x) => x.s !== s.s || x.num !== m.num || !x.avec.some((a) => avec.includes(a) || a === e.id));
         const jp = jumeau(parId(porte), s, m); if (p) p.types.forEach((i) => { jp.h[i] = h[i]; });
-        PART.push({s: s.s, num: m.num, avec, types, porte});
+        PART.push({s: s.s, num: m.num, avec, types, porte, code});
     }
     // proposition d'après les numéros : deux numéros de parcours ou aucun
     const aPartager = (e, s) => s.mod.filter((m) => parNumero(m.num) && !part(e, s, m) && !sep(e, s, m)).map((m) => [m, soeurs(e).find((x) => jumeau(x, s, m))]).filter(([, x]) => x);
@@ -246,11 +252,12 @@
         const ligne = (e, s, k, l) => { const x = c.filter((y) => y.e === e && y.s === s.s && y.pas === k); if (!x.length) return ''; const v = etatPas(e, k, s);
             return `<li><span class="mq-ico ${v.c}" aria-hidden="true">${v.i}</span> <button type="button" class="pm-lien" data-e="${e.id}" data-p="${k}" data-sem="${e.sem.indexOf(s)}" data-f="${esc(x[0].k || '')}">Semestre ${s.s}, ${l}</button>${N}: ${compte(x).map(([n]) => `${n === 'remplir' && x[0].txt !== 'aucun module' ? 'à remplir, ' : ''}${esp(x.filter((y) => y.niv === n).slice(0, 3).map((y) => y.txt).join(' ; '))}${x.filter((y) => y.niv === n).length > 3 ? ` et ${x.filter((y) => y.niv === n).length - 3} de plus` : ''}`).join(`${N}; `)}</li>`; };
         // semestre sans module : une seule ligne
+        const teds = (e) => { const l = e.sem.flatMap((x) => x.mod.filter((m) => m.teds === 'oui').map((m) => m.num)); return `<p class="pm-discret">Cours TEDS${N}: ${esc(l.join(', ')) || 'aucun'}</p>`; };
         const lignes = (e) => e.sem.map((s) => PAS.filter(([k]) => s.mod.length || ['ue', 'modules'].includes(k)).map(([k, l]) => ligne(e, s, k, l)).join('')).join('');
         return `<section class="mq-carte"><div class="mq-tete"><h2>Vérifier et générer</h2><span class="pm-discret">Le fichier a un onglet par étape${N}; chaque module y est répété dans les UE où il compte, avec ses heures une seule fois.</span></div>
             <div class="mq-gen"><button type="button" class="pm-btn pm-principal" data-a="generer"${pret ? '' : ' disabled aria-describedby="gen-raison"'}>Générer le fichier Excel de l'université</button>
             <span id="gen-raison">${pret ? pastille({c: 'succes', i: '✓', t: 'prêt'}) : `${b.map(([n, k]) => pastille({c: NIV[n][2], i: NIV[n][1], t: `${k} ${NIV[n][0]}`})).join(' ')} avant le fichier définitif.`}</span>${pret ? '' : '<button type="button" class="pm-btn" data-a="generer">Générer un brouillon quand même</button>'}</div>
-            <p class="mq-info" id="gen-ok" role="status"></p><ul class="mq-verif">${[...E.filter((e) => !fini(e)), ...E.filter(fini)].map((e) => `<li><h3>${esc(nomE(e))} ${fini(e) ? pastille({c: 'succes', i: '✓', t: 'complet'}) : ''}</h3>${fini(e) ? '' : `<ul class="mq-alertes">${lignes(e)}</ul>`}</li>`).join('')}</ul></section>`;
+            <p class="mq-info" id="gen-ok" role="status"></p><ul class="mq-verif">${[...E.filter((e) => !fini(e)), ...E.filter(fini)].map((e) => `<li><h3>${esc(nomE(e))} ${fini(e) ? pastille({c: 'succes', i: '✓', t: 'complet'}) : ''}</h3>${fini(e) ? '' : `<ul class="mq-alertes">${lignes(e)}</ul>`}${teds(e)}</li>`).join('')}</ul></section>`;
     }
 
     // ---------- import : le fichier de l'université, avec des corrections proposées ----------
@@ -277,8 +284,8 @@
     // À l'export, l'outil garde une copie de l'étape : au retour, il distingue ce qui a changé dans le fichier de ce qui a changé dans la planif.
     const copies = {}; let lu = null;
     const CHAMPS = {
-        ue: [['nom', 'libellé'], ['code', 'code Apogée'], ['ects', 'ECTS', 1]],
-        mod: [['nom', 'libellé'], ['code', 'code Apogée'], ['cnu', 'section CNU'], ['eval', 'évaluation'], ['type', 'type d\'enseignement'], ['com', 'commentaire'], ['perso', 'travail personnel', 1]],
+        ue: [['nom', 'libellé'], ['code', 'code Apogée'], ['ects', 'ECTS', 1], ['opt', 'caractère']],
+        mod: [['nom', 'libellé'], ['code', 'code Apogée'], ['cnu', 'section CNU'], ['eval', 'évaluation'], ['type', 'type d\'enseignement'], ['com', 'commentaire'], ['opt', 'caractère'], ['teds', 'TEDS'], ['perso', 'travail personnel', 1]],
         hors: [['nom', 'libellé'], ['mode', 'calcul'], ['h', 'heures', 1]],
     };
     // toutes les cases d'une ligne : [chemin, libellé, valeur]
@@ -380,7 +387,8 @@
         defait = null;
         const f = {
             x: () => { m.perso = lire(v); }, eff: () => { parId(a).effectif = lire(v); }, eg: () => { e.g[a] = lire(v); }, un: () => { s.ue[a].nom = v; }, uc: () => { s.ue[a].code = v; }, ects: () => { s.ue[a].ects = lire(v); },
-            mn: () => { const p = part(e, s, m); if (p) { p.avec.forEach((x) => { if (x !== e.id) jumeau(parId(x), s, m).num = v; }); p.num = v; } m.num = v; }, ml: () => { m.nom = v; }, mc: () => { m.code = v; }, cnu: () => { m.cnu = v; }, ev: () => { m.eval = v; }, ty: () => { m.type = v; }, co: () => { m.com = v; }, c: () => { m.coef[b] = lire(v); }, h: () => { m.h[b] = lire(v); },
+            mn: () => { const p = part(e, s, m); if (p) { p.avec.forEach((x) => { if (x !== e.id) jumeau(parId(x), s, m).num = v; }); p.num = v; } m.num = v; }, ml: () => { m.nom = v; }, mc: () => { m.code = v; }, cnu: () => { m.cnu = v; }, ev: () => { m.eval = v; }, ty: () => { m.type = v; }, co: () => { m.com = v; }, uo: () => { s.ue[a].opt = v; }, mo: () => { m.opt = v; },
+            te: () => { m.teds = v; part(e, s, m)?.avec.forEach((x) => { if (x !== e.id) jumeau(parId(x), s, m).teds = v; }); }, c: () => { m.coef[b] = lire(v); }, h: () => { m.h[b] = lire(v); },
             g: () => { m.g = m.g || [null, null, null]; m.g[b] = v.trim() === '' ? null : lire(v); }, hl: () => { h.nom = v; }, hm: () => { h.mode = v; }, hh: () => { h.h = lire(v); },
         }[t];
         f?.();
@@ -399,7 +407,7 @@
         exporter: () => { const e = etapeC(); copies[e.id] = {sem: structuredClone(e.sem), quand: 'à l\'instant'}; dessiner(); (document.querySelector('[data-a="relire"]') || document.querySelector('[data-a="exporter"]')).focus(); },
         relire: () => { lu = exempleFichier(etapeC()); dessiner(); $('titre').focus(); }, abandon: () => { lu = null; dessiner(); $('titre').focus(); }, appliquer,
         tous: () => { const l = lu.filter((x) => x.sorte === 'modif'), v = !l.every((x) => x.prendre); l.forEach((x) => { x.prendre = v; }); dessiner(); document.querySelector('[data-a="tous"]').focus(); },
-        'ue+': () => { const s = semC(); s.ue.push({nom: '', code: '', ects: 0}); s.mod.forEach((m) => m.coef.push(0)); dessiner(); document.querySelector(`[data-k="un|${s.ue.length - 1}"]`).focus(); },
+        'ue+': () => { const s = semC(); s.ue.push({nom: '', code: '', ects: 0, opt: OBL}); s.mod.forEach((m) => m.coef.push(0)); dessiner(); document.querySelector(`[data-k="un|${s.ue.length - 1}"]`).focus(); },
         'mod+': () => { const s = semC(), m = M(`R${s.s}.`, '', '', s.ue.map(() => 0), [0, 0, 0], {code: ''}); s.mod.push(m); dessiner(); document.querySelector(`[data-k="mn|${m.id}"]`).focus(); },
         'hors+': () => { const x = suivi('', 'forfait', 0); semC().hors.push(x); dessiner(); document.querySelector(`[data-k="hl|${x.id}"]`).focus(); },
         separer: () => { const e = etapeC(), s = semC(), id = ouvert, m = s.mod.find((x) => x.id === id), p = part(e, s, m); p.types.forEach((i) => { p.avec.forEach((x) => { const y = parId(x); if (x !== p.porte) jumeau(y, s, m).h[i] = heure(y, s, m, i); }); }); PART = PART.filter((x) => x !== p); ouvert = null; dessiner(); document.querySelector(`[data-part="${id}"]`).focus(); },
@@ -410,7 +418,7 @@
 
     $('contenu').addEventListener('focusin', (ev) => { if (ev.target.matches('table input')) ev.target.select(); });
     document.addEventListener('click', (ev) => {
-        const m = ev.target.closest('[data-m]'); if (m) { lu[m.dataset.m].prendre = m.checked; dessiner(); document.querySelector(`[data-m="${m.dataset.m}"]`).focus(); return; }
+        const m = ev.target.closest('input[data-m]'); if (m) { lu[m.dataset.m].prendre = m.checked; dessiner(); document.querySelector(`[data-m="${m.dataset.m}"]`).focus(); return; }
         const b = ev.target.closest('button, [data-a]'); if (!b || !$('mq').contains(b) || b.disabled) return;
         const d = b.dataset;
         if (d.a) ACTIONS[d.a]();
@@ -443,7 +451,9 @@
         else { n = s.hors.find((x) => x.id === Number(id)).nom; s.hors = s.hors.filter((x) => x.id !== Number(id)); }
         retrait = null; defait = {t: `${n || 'Ligne'} : retrait fait.`, avant}; dessiner(); document.querySelector('[data-a="defaire"]').focus();
     }
-    $('contenu').addEventListener('change', (ev) => { if (ev.target.dataset.k) changer(ev.target.dataset.k, ev.target.value); });
+    $('contenu').addEventListener('change', (ev) => { // la modalité d'une étape propose ses voies d'accès
+        if (ev.target.matches('#f-etape [name=modalite]')) document.querySelectorAll('#f-etape [name=voie]').forEach((c) => { c.checked = voies(ev.target.value).includes(c.value); });
+        if (ev.target.dataset.k) changer(ev.target.dataset.k, ev.target.type === 'checkbox' ? (ev.target.checked ? 'oui' : 'non') : ev.target.value); });
     const cle = (x) => x.dataset.k.replace(/\|\w+/, '|#');
     // Entrée, flèches haut et bas : même colonne, ligne suivante ou précédente
     $('contenu').addEventListener('keydown', (ev) => {
@@ -459,9 +469,10 @@
         if (ev.target.id === 'f-etape') {
             const x = parId(ev.target.dataset.id), nom = x ? x.nom : d.get('nom'), parcours = d.get('parcours').trim().toUpperCase(), modalite = d.get('modalite'), a = Number(nom.slice(-1)) * 2 - 1;
             if (E.some((y) => y !== x && y.nom === nom && y.parcours === parcours && y.modalite === modalite)) { ev.target.querySelector('.mq-err').textContent = 'Cette étape existe déjà.'; return; }
+            if (!d.getAll('voie').length) { ev.target.querySelector('.mq-err').textContent = 'Cochez au moins une voie d\'accès.'; return; }
             const e = x || etape('n' + nid++, nom, '', '', [a, a + 1], lire(d.get('effectif')), [1, 2, 3, 4, 5, 6], [1, 1, 2]);
             if (!x) { e.sem.forEach((s) => s.ue.forEach((u) => { u.code = ''; })); E.push(e); }
-            Object.assign(e, {parcours, modalite, code: d.get('code')}); ouvert = null; dessiner(); document.querySelector(`[data-e="${e.id}"]`).focus();
+            Object.assign(e, {parcours, modalite, voies: d.getAll('voie'), code: d.get('code')}); ouvert = null; dessiner(); document.querySelector(`[data-e="${e.id}"]`).focus();
         }
         if (ev.target.id === 'f-part' || ev.target.id === 'f-mod') {
             const e = etapeC(), s = semC(), types = d.getAll('type').map(Number), porte = d.get('porte'), un = ev.target.dataset.m, err = (t) => { ev.target.querySelector('.mq-err').textContent = t; };
@@ -469,7 +480,7 @@
             if (!types.length) return err('Cochez au moins un type commun.');
             if (avec.length < 2) return err('Cochez au moins une autre étape.');
             if (!avec.includes(porte)) return err('L\'étape qui porte doit suivre le module.');
-            (un ? [un] : d.getAll('m')).forEach((id) => partager(e, s, s.mod.find((y) => y.id === Number(id)), avec, types, porte));
+            (un ? [un] : d.getAll('m')).forEach((id) => partager(e, s, s.mod.find((y) => y.id === Number(id)), avec, types, porte, un ? d.get('commun').trim() : undefined));
             ouvert = null; dessiner(); document.querySelector(un ? `[data-part="${un}"]` : '[data-a="partager"]').focus();
         }
     });

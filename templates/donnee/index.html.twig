@@ -15,6 +15,17 @@
         {% for cle, groupe in parNature %}<a href="#{{ cle }}" class="lettre">{{ titres[cle] ?? groupe.nature.libelle }}</a>{% endfor %}
     </p>
 
+    <form method="get" action="{{ path('donnees') }}" class="filtres">
+        <label>Itération <select name="iteration">
+            <option value="">Toutes</option>
+            {% for i in iterations %}<option value="{{ i.numero }}"{{ i.numero == iteration ? ' selected' }}>{{ i.numero }}. {{ i.nom }}</option>{% endfor %}
+        </select></label>
+        <label><input type="checkbox" name="a-completer" value="1"{{ aCompleter ? ' checked' }}> À compléter seulement</label>
+        <button type="submit">Filtrer</button>
+        {% if iteration or aCompleter %}<a href="{{ path('donnees') }}">Tout afficher</a>{% endif %}
+    </form>
+    {% if not parNature %}<p>Aucune donnée ne correspond à ce filtre.</p>{% endif %}
+
     {% for cle, groupe in parNature %}
         <h2 id="{{ cle }}">{{ titres[cle] ?? groupe.nature.libelle }} <span class="discret">({{ groupe.donnees|length }})</span></h2>
         <table class="actions">

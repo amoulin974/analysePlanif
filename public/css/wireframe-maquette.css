@@ -107,3 +107,5 @@
 .mq-carte > p { margin: 0 0 var(--pl-espace-3); }
 .mq-coche { display: inline-flex; align-items: center; gap: var(--pl-espace-1); }
 .mq-table input[type=checkbox] { min-height: 0; width: 16px; height: 16px; margin: 0; }
+.mq-teds { text-align: center; } .mq-teds label { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; } .mq-teds input { min-height: 0; width: 16px; height: 16px; }
+.mq-modules th, .mq-modules td { padding: 2px 6px; } .mq-modules .mq-l { min-width: 200px; } .mq-modules .mq-c { width: 92px; } .mq-modules .mq-num { width: 132px; } .mq-modules select[data-k^="cnu"] { width: 150px; } .mq-modules select[data-k^="ev"] { width: 124px; }
