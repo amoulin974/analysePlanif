@@ -71,3 +71,6 @@
 .mn-table { border-collapse: collapse; font-size: var(--pl-police-taille-s); }
 .mn-table th, .mn-table td { padding: var(--pl-espace-1) var(--pl-espace-3); border-bottom: 1px solid var(--pl-trait-fin); text-align: left; vertical-align: top; }
 .mn-table thead th { background: var(--pl-fond-entete); color: var(--pl-texte-entete); }
+/* titres de groupe dans un volet (24/12/2026) */
+.mp-groupe { padding: var(--pl-espace-2) var(--pl-espace-3) 2px; font-size: 12px; font-weight: var(--pl-police-graisse-forte); color: var(--pl-texte-2); }
+.mp-groupe:not(:first-child) { margin-top: var(--pl-espace-1); border-top: 1px solid var(--pl-trait-fin); }

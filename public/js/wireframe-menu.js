@@ -1,6 +1,6 @@
 /* Menu principal de la planif (wireframe, décidé le 22/12/2026).
-   Barre horizontale de 44 px, regroupée par objet ; un enseignant voit Modules · Mon service · Maquettes,
-   un responsable voit en plus Promotions, Export EDT, Services, Bilans et Administration.
+   Barre horizontale de 44 px, en cinq entrées au plus (24/12/2026) : Modules, Services, Formations, Bilans et exports, Administration ;
+   un enseignant voit Modules · Mon service · Maquettes, en liens directs.
    Sous-menus ouverts au clic (motif « navigation à volets » : boutons avec aria-expanded, pas de rôle menu),
    page courante repérée par aria-current, un trait et la graisse ; menu masqué en « Grille seule ».
    Relu par l'ergonome et le webdesigner (22/12/2026) : aide dans le menu personnel, année cliquable pour le responsable,
@@ -21,15 +21,13 @@
     };
     const NOMS = {ens: ['Bertrand Martin', 'BM'], resp: ['Dominique Leroy', 'DL']};
 
+    // cinq entrées au plus (24/12/2026) ; sous-entrée : identifiant, libellé, réservée au responsable, groupe. Un volet réduit à une entrée devient son lien direct.
     const ENTREES = [
-        {id: 'modules', lib: 'Modules', url: U.modules},
-        {id: 'service', lib: 'Mon service', url: page('service')},
-        {id: 'maquettes', lib: 'Maquettes', url: U.maquettes},
-        {id: 'promotions', lib: 'Promotions', url: U.promotions, resp: true},
-        {id: 'edt', lib: 'Export EDT', resp: true, sous: [['edt-hp', 'Vers Hyperplanning (fichier CSV)'], ['edt-controles', 'Contrôles à exporter']]},
-        {id: 'services', lib: 'Services', resp: true, compteur: true, sous: [['services-tdb', 'Tableau de bord des services'], ['services-enseignants', 'Enseignants'], ['services-fiches', 'Fiches à revoir'], ['services-realise', 'Services réalisés'], ['services-paiement', 'Mises en paiement']]},
-        {id: 'bilans', lib: 'Bilans', resp: true, sous: [['bilan-etudiants', 'Charge des étudiants'], ['bilan-enseignants', 'Charge des enseignants'], ['bilan-salles', 'Occupation des salles'], ['bilan-controles', 'Calendrier des contrôles'], ['bilan-maquette', 'Planif et maquette'], ['bilan-budget', 'Budget']]},
-        {id: 'admin', lib: 'Administration', resp: true, sous: [['admin-formations', 'Formations'], ['admin-calendrier', 'Calendrier'], ['admin-droits', 'Gérer les droits'], ['admin-referentiels', 'Référentiels'], ['admin-annee', "Changer d'année"]]},
+        {id: 'modules', lib: 'Modules', sous: [['modules', 'Modules']]},
+        {id: 'services', lib: 'Services', compteur: true, sous: [['service', 'Mon service'], ...[['services-tdb', 'Tableau de bord des services'], ['services-enseignants', 'Enseignants'], ['services-fiches', 'Fiches à revoir'], ['services-realise', 'Services réalisés'], ['services-paiement', 'Mises en paiement']].map((x) => [...x, true, 'Département'])]},
+        {id: 'offre', lib: 'Formations', sous: [['maquettes', 'Maquettes'], ['promotions', 'Promotions', true], ['admin-formations', 'Liste des formations', true]]},
+        {id: 'bilans', lib: 'Bilans et exports', sous: [...[['bilan-etudiants', 'Charge des étudiants'], ['bilan-enseignants', 'Charge des enseignants'], ['bilan-salles', 'Occupation des salles'], ['bilan-controles', 'Calendrier des contrôles'], ['bilan-maquette', 'Planif et maquette'], ['bilan-budget', 'Budget']].map((x) => [...x, true, 'Bilans']), ['edt-hp', 'Vers Hyperplanning (fichier CSV)', true, 'Export EDT'], ['edt-controles', 'Contrôles à exporter', true, 'Export EDT']]},
+        {id: 'admin', lib: 'Administration', sous: [['admin-calendrier', 'Calendrier', true], ['admin-droits', 'Gérer les droits', true], ['admin-referentiels', 'Référentiels', true], ['admin-annee', 'Années', true]]},
     ];
     const urlDe = (id) => (id !== 'page' && U[id]) || page(id);
 
@@ -40,13 +38,13 @@
     const txt = (lib) => `<span class="mp-txt" data-t="${esc(lib)}">${esc(lib)}</span>`;
     function dessiner() {
         const resp = etat.acteur === 'resp', [nom, ini] = NOMS[etat.acteur] || NOMS.resp;
-        const entrees = ENTREES.filter((e) => resp || !e.resp);
+        const entrees = ENTREES.map((e) => ({...e, sous: e.sous.filter(([, , r]) => resp || !r)})).filter((e) => e.sous.length);
         const li = entrees.map((e) => {
-            const ici = e.id === courant || (e.sous || []).some(([id]) => id === courant);
-            if (!e.sous) return `<li><a class="mp-lien${ici ? ' ici' : ''}" href="${esc(e.url)}"${ici ? ' aria-current="page"' : ''}>${txt(e.lib)}</a></li>`;
+            const ici = e.sous.some(([id]) => id === courant);
+            if (e.sous.length === 1) return `<li><a class="mp-lien${ici ? ' ici' : ''}" href="${esc(urlDe(e.sous[0][0]))}"${ici ? ' aria-current="page"' : ''}>${txt(e.sous[0][1])}</a></li>`;
             const n = e.compteur ? etat.fiches : 0;
             return `<li class="mp-volet"><button type="button" class="mp-lien${ici ? ' ici' : ''}" aria-expanded="false" aria-controls="mp-s-${e.id}">${txt(e.lib)}${compteur(n)}${ici ? '<span class="mp-sr"> (rubrique actuelle)</span>' : ''} <span class="mp-fleche" aria-hidden="true">▾</span></button>
-                <ul class="mp-sous" id="mp-s-${e.id}" hidden>${e.sous.map(([id, lib]) => `<li><a href="${esc(urlDe(id))}"${id === courant ? ' aria-current="page" class="ici"' : ''}>${esc(lib)}${id === 'services-fiches' ? compteur(n, true) : ''}</a></li>`).join('')}</ul></li>`;
+                <ul class="mp-sous" id="mp-s-${e.id}" hidden>${e.sous.map(([id, lib, , g], i) => `${g && g !== e.sous[i - 1]?.[3] ? `<li class="mp-groupe" role="presentation">${esc(g)}</li>` : ''}<li><a href="${esc(urlDe(id))}"${id === courant ? ' aria-current="page" class="ici"' : ''}>${esc(lib)}${id === 'services-fiches' ? compteur(n, true) : ''}</a></li>`).join('')}</ul></li>`;
         }).join('');
         nav.innerHTML = `
             <a class="mp-marque" href="${esc(resp ? page('tableau') : U.modules)}" title="${resp ? 'Tableau de bord des problèmes à gérer' : 'Liste des modules'}">La planif</a>

@@ -1,6 +1,6 @@
 # Wireframe « Formations et promotions »
 
-Pages `/wireframes/formations` (Administration › Formations) et `/wireframes/formations?vue=promotions` (Promotions), 23/12/2026, itération 3. Cas UC-13, UC-14 et UC-15 ; actions 1.1.1 à 1.1.3, 1.1.6, 1.2.1 à 1.2.3, 1.2.6, 1.2.8.
+Pages `/wireframes/formations` (Formations › Liste des formations) et `/wireframes/formations?vue=promotions` (Promotions), 23/12/2026, itération 3. Cas UC-13, UC-14 et UC-15 ; actions 1.1.1 à 1.1.3, 1.1.6, 1.2.1 à 1.2.3, 1.2.6, 1.2.8.
 Fichiers : `templates/wireframe/formations.html.twig`, `public/js/wireframe-formations.js`, `public/css/wireframe-formations.css`, qui complète `wireframe-enseignants.css`. La page d'une promotion : `docs/wireframe-promotion.md`.
 
 ## Décisions du responsable (23/12/2026)
