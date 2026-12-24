@@ -17,6 +17,7 @@ Wireframe cliquable de l'écran le plus important de la v2 (itération 1). Fichi
 - Enregistrement à la sortie de la case, pas à chaque frappe. Croix de surlignage de la ligne et de la colonne actives.
 - **Double-clic** : affiche le détail sans déplacer le curseur (décision du responsable). `Alt+Entrée` va dans le détail ; `Échap` revient à la grille.
 - Sélection multiple : `Maj` (plage), `Ctrl` (non adjacent), clic sur un en-tête (colonne, enseignant, semaine). Salle et évaluation s'appliquent aux seules cases qui contiennent une séance, en une action annulable. Dans la colonne Remarques, plusieurs semaines se sélectionnent pour l'ordre entre les types ; les remarques restent une semaine à la fois.
+- Taper un nombre avec plusieurs cases sélectionnées le met dans toutes (demandé par le responsable le 24/12/2026) ; `Échap` abandonne, `Ctrl+Z` annule l'ensemble.
 
 ## Affichage
 
@@ -29,6 +30,7 @@ Wireframe cliquable de l'écran le plus important de la v2 (itération 1). Fichi
 - Les saisies des autres s'affichent sans déplacer le curseur ; conflit sur la même case : l'outil montre les deux valeurs et laisse choisir.
 - Retrait (type, enseignant, promotion) qui ferait perdre des séances : confirmation à côté de l'élément, avec séances et semaines perdues, « Vider d'abord » / « Retirer quand même » / « Annuler », puis bandeau « Annuler ». Dans toute confirmation, le focus est d'abord sur « Annuler » : un Entrée réflexe n'applique rien (18/12/2026, ergonome). Changer de découpage montre l'effet en heures étudiant face à la maquette. « Remplacer… » change un enseignant en gardant ses séances.
 - Lecture seule (pas de droit, promotion fermée, promotion verrouillée, année close) : la raison et à qui s'adresser ; autre année : bandeau violet ; coupure de connexion : saisie suspendue, saisies non confirmées listées et renvoyées.
+- Entête et grille ont des droits différents (décidé par le responsable le 24/12/2026) : l'enseignant choisi dans le module modifie la grille et voit l'entête en lecture seule, avec la raison ; l'entête demande un droit donné sur le module ou au-dessus.
 - La zone « Simuler » (propre au wireframe) déclenche ces situations, charge un « Gros module » (8 enseignants, septembre à janvier).
 
 ## Groupes de chaque séance (décidé le 18/12/2026 par le responsable, tel que maquetté)
